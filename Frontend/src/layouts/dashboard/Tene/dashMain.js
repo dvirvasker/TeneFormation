@@ -1,0 +1,69 @@
+/* eslint-disable react/function-component-definition */
+/* eslint-disable no-nested-ternary */
+/* eslint-disable no-return-assign */
+/* eslint-disable prefer-const */
+/* eslint-disable react/jsx-boolean-value */
+/* eslint-disable prettier/prettier */
+/* eslint-disable no-unused-vars */
+/**
+=========================================================
+* Material Dashboard 2 React - v2.1.0
+=========================================================
+
+* Product Page: https://www.creative-tim.com/product/material-dashboard-react
+* Copyright 2022 Creative Tim (https://www.creative-tim.com)
+
+Coded by www.creative-tim.com
+
+ =========================================================
+
+* The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+*/
+
+// @mui material components
+import Card from "@mui/material/Card";
+import Grid from "@mui/material/Grid";
+
+// Material Dashboard 2 React components
+import MDBox from "components/MDBox";
+import MDTypography from "components/MDTypography";
+
+// Material Dashboard 2 React example components
+import Footer from "examples/Footer";
+import DashboardLayout from "examples/LayoutContainers/DashboardLayout";
+import DashboardNavbar from "examples/Navbars/DashboardNavbar";
+import DataTable from "examples/Tables/DataTable";
+
+// Data
+import { Dialog, DialogContent, FormControl, InputLabel, MenuItem, Select } from "@mui/material";
+import adminManagementData from "layouts/tables/data/userManagementTable";
+import { useEffect, useState } from "react";
+
+import { authenticate, isAuthenticated, signin } from "auth/index";
+import axios from "axios";
+import { Navigate, Outlet } from "react-router-dom";
+import { CardBody, Col, Container, Form, FormGroup, FormText, Input, Label, Row } from "reactstrap";
+
+const MainDashbord = () => {
+  const dashbord = () => (
+    <MDBox pt={6} pb={3}>
+      <Grid container spacing={6}>
+        <Grid item xs={12}>
+          <Card>
+            <h1>כאן יהיה דף ראשי</h1>
+          </Card>
+        </Grid>
+      </Grid>
+    </MDBox>
+  );
+  return (
+    <DashboardLayout>
+      <DashboardNavbar />
+      {dashbord()}
+      <Outlet />
+      <Footer />
+    </DashboardLayout>
+  );
+};
+
+export default MainDashbord;
