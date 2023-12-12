@@ -52,7 +52,7 @@ import HoliyaRequestForm from "layouts/Forms/HoliyaRequestForms/HoliyaRequestFor
 import EditUser from "layouts/authentication/editUser/editUser";
 import { Outlet, useParams } from "react-router-dom";
 import { CardBody, Col, Container, Form, FormGroup, FormText, Input, Label, Row } from "reactstrap";
-import { HDate, months } from "@hebcal/core";
+// import { HDate, months } from "@hebcal/core";
 
 const casualtiesFamilyTable = (props) => {
   const params = useParams();
@@ -537,10 +537,10 @@ const casualtiesFamilyTable = (props) => {
       tempdata_to_excel.push({ ...pRows[i] });
     }
 
-  //   let arry_hal=[]
-  //   for (let j = 0; j < currentViewer.length; i++) {
-  //     arry_hal.push({ ...currentViewer[j] });
-  // }
+    //   let arry_hal=[]
+    //   for (let j = 0; j < currentViewer.length; i++) {
+    //     arry_hal.push({ ...currentViewer[j] });
+    // }
 
     for (let i = 0; i < tempdata_to_excel.length; i++) {
       let idhalal = tempdata_to_excel[i].casualties;
@@ -548,7 +548,7 @@ const casualtiesFamilyTable = (props) => {
       console.log(idhalal);
       console.log(currentViewer);
       for (let j = 0; j < currentViewer.length; j++) {
-        if(currentViewer[j]._id === idhalal){
+        if (currentViewer[j]._id === idhalal) {
           arr.push({ ...currentViewer[j] });
         }
       }
@@ -563,15 +563,14 @@ const casualtiesFamilyTable = (props) => {
       tempdata_to_excel[i].pikod_kashak_m = getname(arr[0].pikod_kashak, pikods);
       tempdata_to_excel[i].date_death_m = arr[0].date_death;
       tempdata_to_excel[i].date_death_heb_m = new HDate(
-          new Date(arr[0].date_death_heb)
-        ).renderGematriya();
-        tempdata_to_excel[i].what_happend_m = getname(arr[0].what_happend, mainFall);
-        tempdata_to_excel[i].Description_death_m = arr[0].Description_death;
-        tempdata_to_excel[i].cemetery_m = getname(arr[0].cemetery, cemeterys);
-        tempdata_to_excel[i].plot_m = arr[0].plot;
-        tempdata_to_excel[i].row_m = arr[0].row;
-        tempdata_to_excel[i].grave_m = arr[0].grave;
-  
+        new Date(arr[0].date_death_heb)
+      ).renderGematriya();
+      tempdata_to_excel[i].what_happend_m = getname(arr[0].what_happend, mainFall);
+      tempdata_to_excel[i].Description_death_m = arr[0].Description_death;
+      tempdata_to_excel[i].cemetery_m = getname(arr[0].cemetery, cemeterys);
+      tempdata_to_excel[i].plot_m = arr[0].plot;
+      tempdata_to_excel[i].row_m = arr[0].row;
+      tempdata_to_excel[i].grave_m = arr[0].grave;
 
       tempdata_to_excel[i].idNumber
         ? (tempdata_to_excel[i].idNumber_m = tempdata_to_excel[i].idNumber)

@@ -35,7 +35,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
 // user and auth import
-import { HDate } from "@hebcal/core";
+// import { HDate } from "@hebcal/core";
 import { authenticate, isAuthenticated, signin } from "auth/index";
 
 const { user } = isAuthenticated();

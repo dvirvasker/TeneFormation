@@ -41,8 +41,14 @@ import { useEffect, useState } from "react";
 
 import { authenticate, isAuthenticated, signin } from "auth/index";
 import axios from "axios";
+import ImgDoughnutChart from "examples/Charts/DoughnutCharts/ImgDoughnutChart";
 import { Navigate, Outlet } from "react-router-dom";
 import { CardBody, Col, Container, Form, FormGroup, FormText, Input, Label, Row } from "reactstrap";
+
+import Img3 from "assets/images/unitsimg/pikudmerkaz.png";
+import Img2 from "assets/images/unitsimg/pikudtzafon.png";
+
+const number = 15;
 
 const MainDashbord = () => {
   const dashbord = () => (
@@ -59,7 +65,36 @@ const MainDashbord = () => {
   return (
     <DashboardLayout>
       <DashboardNavbar />
-      {dashbord()}
+      {/* {dashbord()} */}
+
+      <ImgDoughnutChart
+        icon={{ color: "info", component: "leaderboard" }}
+        title="Default Doughnut Chart"
+        description="Affiliates program"
+        chart={{
+          labels: ["V", "X"],
+          datasets: {
+            label: "Projects",
+            backgroundColors: ["success", "error"],
+            data: [number, 100 - number],
+          },
+        }}
+        donatImg={Img2}
+      />
+      <ImgDoughnutChart
+        icon={{ color: "info", component: "leaderboard" }}
+        title="Default Doughnut Chart"
+        description="Affiliates program"
+        chart={{
+          labels: ["V", "X"],
+          datasets: {
+            label: "Projects",
+            backgroundColors: ["success", "error"],
+            data: [number, 100 - number],
+          },
+        }}
+        donatImg={Img3}
+      />
       <Outlet />
       <Footer />
     </DashboardLayout>

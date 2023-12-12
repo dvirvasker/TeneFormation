@@ -1,3 +1,4 @@
+/* eslint-disable no-nested-ternary */
 /* eslint-disable import/no-duplicates */
 /* eslint-disable import/newline-after-import */
 /* eslint-disable prettier/prettier */
@@ -17,7 +18,7 @@ Coded by www.creative-tim.com
 * The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
 */
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 // react-router-dom components
 import { NavLink, useLocation } from "react-router-dom";
@@ -51,14 +52,11 @@ import {
   useMaterialUIController,
 } from "context";
 
-import { IconButton } from "@mui/material";
+import { ExpandLess, ExpandMore } from "@mui/icons-material";
+import { Collapse } from "@mui/material";
 import NGTeamLogo from "assets/images/NewNGlogoWhite.svg";
 import hozlaLogo from "assets/images/hozlaLogo.png";
-import team100logo from "assets/images/team100_white.png";
 import mekatnarLogo from "assets/images/unitsimg/mekatnar58.png";
-
-import manualHoliyotPDF from "assets/docs/manualHoliyot.pdf";
-
 function Sidenav({ color, brand, brandName, routes, ...rest }) {
   const [controller, dispatch] = useMaterialUIController();
   const { miniSidenav, transparentSidenav, whiteSidenav, darkMode, sidenavColor } = controller;
@@ -95,8 +93,161 @@ function Sidenav({ color, brand, brandName, routes, ...rest }) {
     return () => window.removeEventListener("resize", handleMiniSidenav);
   }, [dispatch, location]);
 
-  // Render all the routes from the routes.js (All the visible items on the Sidenav)
-  const renderRoutes = routes.map(({ type, name, icon, title, noCollapse, key, href, route }) => {
+  function hasChildren(item) {
+    const { items: children } = item;
+
+    if (children === undefined) {
+      return false;
+    }
+
+    if (children.constructor !== Array) {
+      return false;
+    }
+
+    if (children.length === 0) {
+      return false;
+    }
+
+    return true;
+  }
+
+  const getItemOfSidenavMulti = (type, name, icon, title, noCollapse, key, href, route, items) => {
+    const [open, setOpen] = useState(false);
+    const returnValue = [
+      <SidenavCollapse
+        name={name}
+        icon={
+          open ? (
+            <Icon fontSize="small">expand_less</Icon>
+          ) : (
+            <Icon fontSize="small">expand_more</Icon>
+          )
+        }
+        onClick={() => {
+          setOpen(!open);
+        }}
+      />,
+    ];
+    returnValue.push(
+      items !== undefined && items.length > 0 ? (
+        items.map((item) => {
+          let returnValueItem;
+
+          if (item.type === "collapse") {
+            returnValueItem = item.itemHref ? (
+              <Collapse in={open} timeout="auto" unmountOnExit>
+                <List sx={{ pl: 1 }}>
+                  <Link
+                    href={item.href}
+                    key={item.key}
+                    target="_blank"
+                    rel="noreferrer"
+                    sx={{ textDecoration: "none" }}
+                  >
+                    <SidenavCollapse
+                      name={item.name}
+                      icon={item.icon}
+                      active={item.key === collapseName}
+                      noCollapse={noCollapse}
+                    />
+                  </Link>
+                </List>
+              </Collapse>
+            ) : (
+              <Collapse in={open} timeout="auto" unmountOnExit>
+                <List sx={{ pl: 1 }}>
+                  <NavLink key={item.key} to={item.route}>
+                    <SidenavCollapse
+                      name={item.name}
+                      icon={item.icon}
+                      active={item.key === collapseName}
+                    />
+                  </NavLink>
+                </List>
+              </Collapse>
+            );
+          } else if (item.type === "title") {
+            returnValueItem = (
+              <Collapse in={open} timeout="auto" unmountOnExit>
+                <List sx={{ pl: 1 }}>
+                  <MDTypography
+                    key={item.key}
+                    color={textColor}
+                    display="block"
+                    variant="caption"
+                    fontWeight="bold"
+                    textTransform="uppercase"
+                    pl={3}
+                    mt={2}
+                    mb={1}
+                    ml={1}
+                  >
+                    {item.title}
+                  </MDTypography>
+                </List>
+              </Collapse>
+            );
+          } else if (item.type === "divider") {
+            returnValueItem = (
+              <Collapse in={open} timeout="auto" unmountOnExit>
+                <List sx={{ pl: 1 }}>
+                  <Divider
+                    key={item.key}
+                    light={
+                      (!darkMode && !whiteSidenav && !transparentSidenav) ||
+                      (darkMode && !transparentSidenav && whiteSidenav)
+                    }
+                  />
+                </List>
+              </Collapse>
+            );
+          } else if (item.type === "collapseMulti") {
+            returnValueItem = (
+              <Collapse in={open} timeout="auto" unmountOnExit>
+                <List sx={{ pl: 1 }}>
+                  {getItemOfSidenavMulti(
+                    item.type,
+                    item.name,
+                    item.icon,
+                    item.title,
+                    item.noCollapse,
+                    item.key,
+                    item.href,
+                    item.route,
+                    item.items
+                  )}
+                </List>
+              </Collapse>
+            );
+          }
+
+          return returnValueItem;
+        })
+      ) : href ? (
+        <Link
+          href={href}
+          key={key}
+          target="_blank"
+          rel="noreferrer"
+          sx={{ textDecoration: "none" }}
+        >
+          <SidenavCollapse
+            name={name}
+            icon={icon}
+            active={key === collapseName}
+            noCollapse={noCollapse}
+          />
+        </Link>
+      ) : (
+        <NavLink key={key} to={route}>
+          <SidenavCollapse name={name} icon={icon} active={key === collapseName} />
+        </NavLink>
+      )
+    );
+    return returnValue;
+  };
+
+  const getItemOfSidenav = (type, name, icon, title, noCollapse, key, href, route, items) => {
     let returnValue;
 
     if (type === "collapse") {
@@ -147,10 +298,27 @@ function Sidenav({ color, brand, brandName, routes, ...rest }) {
           }
         />
       );
+    } else if (type === "collapseMulti") {
+      returnValue = getItemOfSidenavMulti(
+        type,
+        name,
+        icon,
+        title,
+        noCollapse,
+        key,
+        href,
+        route,
+        items
+      );
     }
-
     return returnValue;
-  });
+  };
+
+  // Render all the routes from the routes.js (All the visible items on the Sidenav)
+  const renderRoutes = routes.map(
+    ({ type, name, icon, title, noCollapse, key, href, route, items }) =>
+      getItemOfSidenav(type, name, icon, title, noCollapse, key, href, route, items)
+  );
 
   return (
     <SidenavRoot
@@ -195,34 +363,15 @@ function Sidenav({ color, brand, brandName, routes, ...rest }) {
       <List>{renderRoutes}</List>
       <MDBox
         component="img"
-        src={team100logo}
-        alt="team100logo"
-        width="120px"
+        src={mekatnarLogo}
+        alt="mekatnarLogo"
+        width="70px"
         alignSelf="center"
         sx={{
           marginTop: "auto",
           marginBottom: "2rem",
         }}
       />
-      {/* <MDBox
-        alignSelf="center"
-        sx={{
-          marginTop: "1rem",
-          marginBottom: "2rem",
-        }}
-      >
-        <a href={manualHoliyotPDF} download="manualHoliyot.pdf">
-          <MDButton
-            variant="gradient"
-            color="mekatnar"
-            circular="true"
-            iconOnly="true"
-            size="large"
-          >
-            <Icon>help</Icon>
-          </MDButton>
-        </a>
-      </MDBox> */}
       {/* <MDBox
         component="img"
         src={NGTeamLogo}

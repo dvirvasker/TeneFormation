@@ -145,6 +145,40 @@ const AdminRoutes = [
   //   route: "/about-us",
   //   component: <AboutPage />,
   // },
+  {
+    type: "divider",
+  },
+  {
+    type: "collapseMulti",
+    name: "t",
+    key: "t",
+    icon: <Icon fontSize="small">info</Icon>,
+    items: [
+      {
+        type: "title",
+        title: "האזור האישי",
+      },
+      {
+        type: "collapse",
+        name: "יומן רישומים - אישי",
+        key: "Table2",
+        icon: <Icon fontSize="small">table</Icon>,
+        route: "/Table2",
+        component: <AdminManagementTable />,
+      },
+      {
+        type: "collapse",
+        name: "פרופיל משתמש",
+        key: "userProfile",
+        icon: <Icon fontSize="small">person</Icon>,
+        route: "/",
+        component: <AdminManagementTable />,
+      },
+      {
+        type: "divider",
+      },
+    ],
+  },
 ];
 
 export default AdminRoutes;
