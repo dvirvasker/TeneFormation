@@ -60,10 +60,7 @@ import { default as UserRoutes, default as routes } from "routes/userRoutes";
 import { setMiniSidenav, setOpenConfigurator, useMaterialUIController } from "context";
 
 // ! ---------------Project Brand Images and info---------------------------
-import {
-  default as brandDark,
-  default as brandWhite,
-} from "assets/images/projectLogoImages/CasualtiesLogo.png";
+import { default as brandDark, default as brandWhite } from "assets/images/unitsimg/tne.png";
 // ! ------------------------------------------
 
 import WebsiteLoader from "components/WebsiteLoader/WebsiteLoader";

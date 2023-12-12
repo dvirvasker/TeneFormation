@@ -6,7 +6,8 @@
 /* eslint-disable react/destructuring-assignment */
 /* eslint-disable react/function-component-definition */
 /* eslint-disable arrow-body-style */
-import CasualtiesLogo from "assets/images/projectLogoImages/CasualtiesLogo.png";
+import TneLogo from "assets/images/unitsimg/tne.png";
+// import CasualtiesLogo from "assets/images/projectLogoImages/CasualtiesLogo.png";
 import { motion } from "framer-motion";
 import React from "react";
 
@@ -44,7 +45,7 @@ const WebsiteLoader = () => {
           repeatDelay: 1,
         }}
       />
-      <img className="ProjectLogoSVGimage" src={CasualtiesLogo} alt="ProjectLogoSVGimage" />
+      <img className="ProjectLogoSVGimage" src={TneLogo} alt="ProjectLogoSVGimage" />
     </div>
   );
 };

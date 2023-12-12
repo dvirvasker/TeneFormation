@@ -129,31 +129,31 @@ export default function data() {
     let color = "mekatnar";
     if (admin === "0") {
       typeName = "מנהל מערכת";
-      color = "success";
+      color = "mekatnar";
     } else if (admin === "1") {
       typeName = "משתמש רגיל";
-      color = "mekatnar";
+      color = "info";
     } else if (admin === "2") {
       typeName = "משתמש כוח אדם";
-      color = "warning";
+      color = "primary";
     } else if (admin === "3") {
       typeName = "משתמש תא חיזוי";
-      color = "mekatnar";
+      color = "primary";
     } else if (admin === "4") {
       typeName = "משתמש תא כשירות המסגרת";
-      color = "warning";
+      color = "primary";
     } else if (admin === "5") {
       typeName = "משתמש תא אחזקות בתעשייה";
-      color = "mekatnar";
+      color = "primary";
     } else if (admin === "6") {
       typeName = "משתמש חלפים";
-      color = "warning";
+      color = "primary";
     } else if (admin === "7") {
       typeName = 'משתמש תא אמל"ח וטכנולגיות';
-      color = "mekatnar";
+      color = "primary";
     } else if (admin === "8") {
       typeName = 'משתמש תא משקים מטכל"ים';
-      color = "warning";
+      color = "primary";
     }
     return [typeName, color];
   };
