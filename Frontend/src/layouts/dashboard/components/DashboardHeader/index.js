@@ -40,7 +40,8 @@ import MDTypography from "components/MDTypography";
 import breakpoints from "assets/theme/base/breakpoints";
 
 // Images
-import backgroundImage from "assets/images/bg-profile.jpeg";
+import backgroundImage from "assets/images/army2BG.jpg";
+// import backgroundImage from "assets/images/bg-profile.jpeg";
 import burceMars from "assets/images/bruce-mars.jpg";
 
 import soldierAvatar from "assets/images/soldier.png";
@@ -65,7 +66,7 @@ function DashboardHeader(props, { children }) {
     //     console.log(error.code);
     //   });
     if (user) {
-      setLoggedInUser(`${user.firstName} ${user.lastLame}`);
+      setLoggedInUser(`${user.firstName} ${user.lastName}`);
     } else {
       setLoggedInUser("אורח");
     }
@@ -96,43 +97,41 @@ function DashboardHeader(props, { children }) {
     return () => window.removeEventListener("resize", handleTabsOrientation);
   }, [tabsOrientation]);
 
-  const handleSetTabValue = (event, tabIndex) => {
-    let tabIndexName = "";
+  // const handleSetTabValue = (event, tabIndex) => {
+  //   let tabIndexName = "";
 
-    if (tabIndex === 0) {
-      tabIndexName = "מחלקה";
-    } else if (tabIndex === 1) {
-      tabIndexName = "פלוגה";
-    } else if (tabIndex === 2) {
-      tabIndexName = "גדוד";
-    } else if (tabIndex === 3) {
-      tabIndexName = "חטיבה";
-    }
-    setTabValue(tabIndex);
-    props.setTabViewValue(tabIndex);
-    // if (typeof window !== "undefined") {
-    //   localStorage.setItem("dashboardView", JSON.stringify({ tabIndexName, tabIndex }));
-    // }
-  };
+  //   if (tabIndex === 0) {
+  //     tabIndexName = "מחלקה";
+  //   } else if (tabIndex === 1) {
+  //     tabIndexName = "פלוגה";
+  //   } else if (tabIndex === 2) {
+  //     tabIndexName = "גדוד";
+  //   } else if (tabIndex === 3) {
+  //     tabIndexName = "חטיבה";
+  //   }
+  //   setTabValue(tabIndex);
+  //   props.setTabViewValue(tabIndex);
+  //   // if (typeof window !== "undefined") {
+  //   //   localStorage.setItem("dashboardView", JSON.stringify({ tabIndexName, tabIndex }));
+  //   // }
+  // };
 
   return (
     <MDBox position="relative" mb={5}>
       <MDBox
+        // component="img"
         display="flex"
         alignItems="center"
         position="relative"
         minHeight="18.75rem"
         borderRadius="xl"
         sx={{
-          backgroundImage: ({ functions: { rgba, linearGradient }, palette: { gradients } }) =>
-            `${linearGradient(
-              rgba(gradients.mekatnar.main, 0.6),
-              rgba(gradients.mekatnar.state, 0.6)
-            )}, url(${backgroundImage})`,
+          backgroundImage: `url(${backgroundImage})`,
           backgroundSize: "cover",
           backgroundPosition: "50%",
           overflow: "hidden",
         }}
+        // src={backgroundImage}
       />
       <Card
         sx={{
@@ -158,7 +157,7 @@ function DashboardHeader(props, { children }) {
               </MDTypography> */}
             </MDBox>
           </Grid>
-          <Grid item xs={12} md={6} lg={4} sx={{ ml: "auto" }}>
+          {/* <Grid item xs={12} md={6} lg={4} sx={{ ml: "auto" }}>
             <AppBar position="static">
               <Tabs orientation={tabsOrientation} value={tabValue} onChange={handleSetTabValue}>
                 <Tab
@@ -195,7 +194,7 @@ function DashboardHeader(props, { children }) {
                 />
               </Tabs>
             </AppBar>
-          </Grid>
+          </Grid> */}
         </Grid>
         {children}
       </Card>

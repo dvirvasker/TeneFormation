@@ -1,3 +1,4 @@
+/* eslint-disable react/no-array-index-key */
 /* eslint-disable react/function-component-definition */
 /* eslint-disable no-nested-ternary */
 /* eslint-disable no-return-assign */
@@ -41,33 +42,89 @@ import { useEffect, useState } from "react";
 
 import { authenticate, isAuthenticated, signin } from "auth/index";
 import axios from "axios";
+import AppThumnailCard from "examples/Cards/AppThumnailCard";
 import ImgDoughnutChart from "examples/Charts/DoughnutCharts/ImgDoughnutChart";
 import { Navigate, Outlet } from "react-router-dom";
 import { CardBody, Col, Container, Form, FormGroup, FormText, Input, Label, Row } from "reactstrap";
 
 import Img3 from "assets/images/unitsimg/pikudmerkaz.png";
 import Img2 from "assets/images/unitsimg/pikudtzafon.png";
+import DashboardHeader from "../components/DashboardHeader";
 
 const number = 15;
 
 const MainDashbord = () => {
+  const tableApps = [
+    {
+      name: "תמונת מצב",
+      link: "/genralInfo",
+      linkType: "internal",
+      image: Img3,
+    },
+    {
+      name: "כשירות מסגרות",
+      link: "/kshirotMisgrot",
+      linkType: "internal",
+      image: Img3,
+    },
+    {
+      name: "משקים והמאמץ הטכנולוגי",
+      link: "/mashkTech",
+      linkType: "internal",
+      image: Img3,
+    },
+    {
+      name: "כלים פגועים",
+      link: "/damegedTools",
+      linkType: "internal",
+      image: Img3,
+    },
+    {
+      name: "נסועה ושחיקה",
+      link: "/nesoaShchika",
+      linkType: "internal",
+      image: Img3,
+    },
+    {
+      name: "חלפים",
+      link: "/halfim",
+      linkType: "internal",
+      image: Img3,
+    },
+    {
+      name: "תובנות מרכזיות",
+      link: "/summaryInsights",
+      linkType: "internal",
+      image: Img3,
+    },
+  ];
+
   const dashbord = () => (
     <MDBox pt={6} pb={3}>
       <Grid container spacing={6}>
-        <Grid item xs={12}>
-          <Card>
-            <h1>כאן יהיה דף ראשי</h1>
-          </Card>
-        </Grid>
+        {tableApps.map((app, index) => (
+          <Grid item xs={12} md={6} lg={3} key={index}>
+            <AppThumnailCard
+              color="mekatnar"
+              title={app.name}
+              image={app.image}
+              action={{
+                type: app.linkType,
+                route: app.link,
+              }}
+            />
+          </Grid>
+        ))}
       </Grid>
     </MDBox>
   );
   return (
     <DashboardLayout>
-      <DashboardNavbar />
-      {/* {dashbord()} */}
+      {/* <DashboardNavbar /> */}
+      <DashboardHeader />
+      {dashbord()}
 
-      <ImgDoughnutChart
+      {/* <ImgDoughnutChart
         icon={{ color: "info", component: "leaderboard" }}
         title="Default Doughnut Chart"
         description="Affiliates program"
@@ -94,7 +151,7 @@ const MainDashbord = () => {
           },
         }}
         donatImg={Img3}
-      />
+      /> */}
       <Outlet />
       <Footer />
     </DashboardLayout>

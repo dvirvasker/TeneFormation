@@ -61,8 +61,8 @@ const colors = {
     focus: "#1662C4",
   },
   mekatnar: {
-    main: "#1aa7ec",
-    focus: "#1e2f97",
+    main: "#7D8F69",
+    focus: "#A9AF7E",
   },
 
   success: {
@@ -118,8 +118,8 @@ const colors = {
       state: "#1A73E8",
     },
     mekatnar: {
-      main: "#1aa7ec",
-      state: "#1e2f97",
+      main: "#7D8F69",
+      state: "#A9AF7E",
     },
 
     success: {
@@ -226,8 +226,8 @@ const colors = {
       text: "#095bc6",
     },
     mekatnar: {
-      background: "#1aa7ec",
-      text: "#1e2f97",
+      background: "#E6E5A3",
+      text: "#7D8F69",
     },
 
     success: {
@@ -260,7 +260,7 @@ const colors = {
     primary: "#e91e62",
     secondary: "#110e0e",
     info: "#00bbd4",
-    mekatnar: "#1aa7ec",
+    mekatnar: "#7D8F69",
     success: "#4caf4f",
     warning: "#ff9900",
     error: "#f44336",
