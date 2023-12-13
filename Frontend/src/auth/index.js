@@ -75,3 +75,18 @@ export const updateRefreshCount = (num) => {
     localStorage.setItem("RefreshCount", num);
   }
 };
+
+// // ? Attach an event listener to the beforeunload event
+// window.addEventListener("beforeunload", () => {
+//   // ? Check if the page is being reloaded
+//   if (performance.navigation.type !== 1) {
+//     // ? Clear data from local storage only on browser close
+//     // ? Remove the data from local storage when the browser is closed
+//     if (typeof window !== "undefined") {
+//       localStorage.removeItem("jwt");
+//       localStorage.removeItem("RefreshCount");
+//     }
+//     // //? Clear all data from local storage
+//     // localStorage.clear();
+//   }
+// });
