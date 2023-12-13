@@ -53,6 +53,7 @@ import AdminManagementTable from "layouts/tables/userManagementTable";
 import Icon from "@mui/material/Icon";
 //my components
 // import AdminHome from "layouts/Forms/AdminHome";
+import NesoaShchikaDashbord from "layouts/dashboard/nesoaShchika";
 import Overview from "layouts/profile";
 import AboutPage from "views/aboutpage/AboutPage";
 // import Error404 from "views/Error404";
@@ -162,7 +163,7 @@ const AdminRoutes = [
     key: "nesoaShchika",
     icon: <Icon fontSize="small">handyman</Icon>,
     route: "/nesoaShchika",
-    component: <Dashboard />,
+    component: <NesoaShchikaDashbord />,
   },
   {
     type: "collapse",
