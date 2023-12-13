@@ -5,11 +5,6 @@ const archivedamagedToolsSchema = new mongoose.Schema(
   {
     personalnumber: { type: String},
 
-    all_trained: { type: Number, default: 0 },
-    all_treatment: { type: Number, default: 0},
-    all_shutdown: { type: Number, default: 0},
-    all_rescue: { type: Number, default: 0},
-
     c4_trained: { type: Number, default: 0 },
     c4_treatment: { type: Number, default: 0},
     c4_shutdown: { type: Number, default: 0},
@@ -45,9 +40,6 @@ const archivedamagedToolsSchema = new mongoose.Schema(
     nagmash_shutdown: { type: Number, default: 0},
     nagmash_rescue: { type: Number, default: 0},
 
-    until_timron_damaged: { type: Number, default: 0},
-    until_timron_trained: { type: Number, default: 0 },
-
     until_timron_tank_trained: { type: Number, default: 0},
     until_timron_tank_left: { type: Number, default: 0 },
 
@@ -62,9 +54,6 @@ const archivedamagedToolsSchema = new mongoose.Schema(
 
     until_timron_hasz_trained: { type: Number, default: 0},
     until_timron_hasz_left: { type: Number, default: 0 },
-
-    from_timron_damaged: { type: Number, default: 0},
-    from_timron_trained: { type: Number, default: 0 },
 
     from_timron_tank_trained: { type: Number, default: 0},
     from_timron_tank_left: { type: Number, default: 0 },

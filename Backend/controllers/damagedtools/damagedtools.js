@@ -21,11 +21,6 @@ exports.read = async (req, res) => {
 };
 
 exports.create = (req, res) => {
-  const all_trained = req.body.all_trained;
-  const all_treatment = req.body.all_treatment;
-  const all_shutdown = req.body.all_shutdown;
-  const all_rescue = req.body.all_rescue;
-
   const c4_trained = req.body.c4_trained;
   const c4_treatment = req.body.c4_treatment;
   const c4_shutdown = req.body.c4_shutdown;
@@ -61,9 +56,6 @@ exports.create = (req, res) => {
   const nagmash_shutdown = req.body.nagmash_shutdown;
   const nagmash_rescue = req.body.nagmash_rescue;
 
-  const until_timron_damaged = req.body.until_timron_damaged;
-  const until_timron_trained = req.body.until_timron_trained;
-
   const until_timron_tank_trained = req.body.until_timron_tank_trained;
   const until_timron_tank_left = req.body.until_timron_tank_left;
 
@@ -78,9 +70,6 @@ exports.create = (req, res) => {
 
   const until_timron_hasz_trained = req.body.until_timron_hasz_trained;
   const until_timron_hasz_left = req.body.until_timron_hasz_left;
-
-  const from_timron_damaged = req.body.from_timron_damaged;
-  const from_timron_trained = req.body.from_timron_trained;
 
   const from_timron_tank_trained = req.body.from_timron_tank_trained;
   const from_timron_tank_left = req.body.from_timron_tank_left;
@@ -176,11 +165,6 @@ exports.create = (req, res) => {
   const other_shutdown = req.body.other_shutdown;
 
   const damagedtools = new DamagedTools({
-    all_trained,
-    all_treatment,
-    all_shutdown,
-    all_rescue,
-
     c4_trained,
     c4_treatment,
     c4_shutdown,
@@ -216,9 +200,6 @@ exports.create = (req, res) => {
     nagmash_shutdown,
     nagmash_rescue,
 
-    until_timron_damaged,
-    until_timron_trained,
-
     until_timron_tank_trained,
     until_timron_tank_left,
     
@@ -233,9 +214,6 @@ exports.create = (req, res) => {
     
     until_timron_hasz_trained,
     until_timron_hasz_left,
- 
-    from_timron_damaged,
-    from_timron_trained,
 
     from_timron_tank_trained,
     from_timron_tank_left,
@@ -345,11 +323,6 @@ exports.update = (req, res) => {
   console.log(req.params.id);
   console.log(req.body);
   DamagedTools.findById(req.params.id).then((request) => {
-    request.all_trained = req.body.all_trained;
-    request.all_treatment = req.body.all_treatment;
-    request.all_shutdown = req.body.all_shutdown;
-    request.all_rescue = req.body.all_rescue;
-  
     request.c4_trained = req.body.c4_trained;
     request.c4_treatment = req.body.c4_treatment;
     request.c4_shutdown = req.body.c4_shutdown;
@@ -385,9 +358,6 @@ exports.update = (req, res) => {
     request.nagmash_shutdown = req.body.nagmash_shutdown;
     request.nagmash_rescue = req.body.nagmash_rescue;
   
-    request.until_timron_damaged = req.body.until_timron_damaged;
-    request.until_timron_trained = req.body.until_timron_trained;
-  
     request.until_timron_tank_trained = req.body.until_timron_tank_trained;
     request.until_timron_tank_left = req.body.until_timron_tank_left;
   
@@ -402,9 +372,6 @@ exports.update = (req, res) => {
   
     request.until_timron_hasz_trained = req.body.until_timron_hasz_trained;
     request.until_timron_hasz_left = req.body.until_timron_hasz_left;
-  
-    request.from_timron_damaged = req.body.from_timron_damaged;
-    request.from_timron_trained = req.body.from_timron_trained;
   
     request.from_timron_tank_trained = req.body.from_timron_tank_trained;
     request.from_timron_tank_left = req.body.from_timron_tank_left;
