@@ -68,10 +68,12 @@ import VerticalBarChartStacked from "examples/Charts/BarCharts/VerticalBarChartS
 import CasualtiesFamilyForm from "layouts/Forms/CasualtiesFamilyForms/CasualtiesFamilyForm";
 // import DashboardHeader from "../components/DashboardHeader";
 import DamagedtoolsForm from "layouts/Forms/damagedtools/damagedtoolsForm";
+import DamagedtoolsFormDB from "layouts/Forms/damagedtools/damagedtoolsFormDB";
 
 const damagedtoolsDashbord = () => {
   const [toAddFile, setToAddFile] = useState(false);
-  const [num ,setNum]= useState("");
+  const [num, setNum] = useState("");
+  const { user } = isAuthenticated();
 
   useEffect(() => {
     axios
@@ -95,15 +97,10 @@ const damagedtoolsDashbord = () => {
       // fullWidth={true}
       maxWidth="xl"
     >
-      <MDBox variant="gradient" bgColor="mekatnar" coloredShadow="mekatnar" borderRadius="l">
-        <DialogContent>
-            {num>0? 
-          <CasualtiesFamilyForm />
-          :
-          <DamagedtoolsForm />
-          }
-        </DialogContent>
-      </MDBox>
+    
+        <MDBox variant="gradient" bgColor="mekatnar" coloredShadow="mekatnar" borderRadius="l">
+          <DialogContent>{num > 0 ? <DamagedtoolsFormDB /> : <DamagedtoolsForm />}</DialogContent>
+        </MDBox>
     </Dialog>
   );
   const dashbord = () => (
@@ -307,6 +304,7 @@ const damagedtoolsDashbord = () => {
   return (
     <DashboardLayout>
       <DashboardNavbar />
+      {(user.admin === "0" || user.admin === "4") && (
       <MDButton
         variant="gradient"
         onClick={() => setToAddFile(true)}
@@ -320,6 +318,7 @@ const damagedtoolsDashbord = () => {
       >
         <Icon>add</Icon>
       </MDButton>
+      )}
       {/* <DashboardHeader /> */}
       {dashbord()}
       {addFile()}
