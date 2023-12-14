@@ -12,13 +12,14 @@ Coded by www.creative-tim.com
 
 * The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
 */
-
-import { useState } from "react";
+/* eslint-disable no-unused-vars */
+import React, { useEffect, useState } from "react";
 
 // @mui material components
 import Grid from "@mui/material/Grid";
-// import Icon from "@mui/material/Icon";
+import Icon from "@mui/material/Icon";
 import { Dialog, DialogContent } from "@mui/material";
+import { setMiniSidenav, setOpenConfigurator, useMaterialUIController } from "context";
 
 // Material Dashboard 2 React components
 import MDBox from "components/MDBox";
@@ -30,21 +31,60 @@ import Footer from "examples/Footer";
 import PieChart from "examples/Charts/PieChart";
 import HorizontalBarChart from "examples/Charts/BarCharts/HorizontalBarChart";
 import MDTypography from "components/MDTypography";
-import MaintenanceMilitaryForm from "layouts/Forms/kshirotMisgrot/MaintenanceMilitaryForm";
-import MaintenanceCivilForm from "layouts/Forms/kshirotMisgrot/MaintenanceCivilForm";
+import MilitaryIndustryForm from "layouts/Forms/kshirotMisgrot/MilitaryIndustryForm";
+import CivilIndustryForm from "layouts/Forms/kshirotMisgrot/CivilIndustryForm";
 import HoliyotForm from "layouts/Forms/kshirotMisgrot/HoliyotForm";
 // import MDProgress from "components/MDProgress";
 import MDCircularProgress from "components/MDCircularProgress";
 // import CircularProgress from "@mui/material/CircularProgress";
-// import MDButton from "components/MDButton";
+import MDButton from "components/MDButton";
 
 // Dashboard components
 import VerticalBarChart from "examples/Charts/BarCharts/VerticalBarChart";
 
+// user and auth import
+import { authenticate, isAuthenticated, signin } from "auth/index";
+import axios from "axios";
+
+const { user } = isAuthenticated();
+
 function Dashboard() {
   const [maintenanceMilitary, setMaintenanceMilitary] = useState(false);
+  const [militaryindustry, setMilitaryindustryData] = useState({
+    ztakahim: "",
+    tvachOgdati: "",
+    egedTeneVeMerhavim: "",
+    matkaliyot: "",
+    atoda: "",
+
+    reservationCenters: "",
+    yachsam: "",
+    pakladVeMesayat: "",
+    unitsMatkaliyot: "",
+  });
   const [maintenanceCivil, setMaintenanceCivil] = useState(false);
+  const [civilindustry, setCivilindustryData] = useState({
+    batashVeKravi: "",
+    trucksAndMinhala: "",
+    ztmaVeMi: "",
+    merkazHovala: "",
+    pikudHaoref: "",
+    hatal: "",
+    masha: "",
+    maharas: "",
+
+    krtfilerVeZoko: "",
+    machpileKoach: "",
+    tosefetHozit: "",
+    mifalimMerotakim: "",
+  });
   const [holiyot, setHoliyot] = useState(false);
+  const [holiyotData, setHoliyotData] = useState({
+    masha: "",
+    eged: "",
+    rapat: "",
+    hatal: "",
+  });
 
   const addMaintenanceMilitaryFile = () => (
     <Dialog
@@ -56,7 +96,7 @@ function Dashboard() {
     >
       <MDBox variant="gradient" bgColor="mekatnar" coloredShadow="mekatnar" borderRadius="l">
         <DialogContent>
-          <MaintenanceMilitaryForm task="create" />
+          <MilitaryIndustryForm task="create" />
         </DialogContent>
       </MDBox>
     </Dialog>
@@ -71,7 +111,7 @@ function Dashboard() {
     >
       <MDBox variant="gradient" bgColor="mekatnar" coloredShadow="mekatnar" borderRadius="l">
         <DialogContent>
-          <MaintenanceCivilForm task="create" />
+          <CivilIndustryForm task="create" />
         </DialogContent>
       </MDBox>
     </Dialog>
@@ -101,50 +141,57 @@ function Dashboard() {
               <MDTypography variant="h4" color="mekatnar">
                 אחזקה צבאית
               </MDTypography>
-              {/* <Grid container py={2}>
-                <MDButton
-                  variant="gradient"
-                  onClick={() => setMaintenanceMilitary(true)}
-                  size="medium"
-                  color="mekatnar"
-                >
-                  <Icon>edit</Icon> טופס אחזקה צבאית
-                </MDButton>
-              </Grid> */}
-              {/* <Grid container>
-                <MDButton
-                  variant="gradient"
-                  onClick={() => setHoliyot(true)}
-                  size="medium"
-                  color="primary"
-                >
-                  <Icon>edit</Icon> טופס חוליות
-                </MDButton>
-              </Grid> */}
+              {user.admin === "0" || user.admin === "4" ? (
+                <>
+                  <Grid container py={2}>
+                    <MDButton
+                      variant="gradient"
+                      onClick={() => setMaintenanceMilitary(true)}
+                      size="medium"
+                      color="mekatnar"
+                    >
+                      <Icon>edit</Icon> טופס אחזקה צבאית
+                    </MDButton>
+                  </Grid>
+                  <Grid container>
+                    <MDButton
+                      variant="gradient"
+                      onClick={() => setHoliyot(true)}
+                      size="medium"
+                      color="primary"
+                    >
+                      <Icon>edit</Icon> טופס חוליות
+                    </MDButton>
+                  </Grid>
+                </>
+              ) : null}
             </Grid>
             <Grid item xs={12} md={6} lg={3}>
-              <MDTypography variant="h6" color="mekatnar">
+              <MDTypography variant="h6" color="dark">
                 אחוז כשירות
               </MDTypography>
-              <MDCircularProgress value="75" variant="gradient" label />
+              <MDCircularProgress value="50" color="info" variant="gradient" label />
             </Grid>
             <Grid item xs={12} md={6} lg={3}>
               <MDTypography variant="h4" color="info">
                 אחזקה אזרחית
               </MDTypography>
-              {/* <Grid container py={4}>
-                <MDButton
-                  variant="gradient"
-                  onClick={() => setMaintenanceCivil(true)}
-                  size="medium"
-                  color="info"
-                >
-                  <Icon>edit</Icon> טופס אחזקה אזרחית
-                </MDButton>
-              </Grid> */}
+
+              {user.admin === "0" || user.admin === "4" ? (
+                <Grid container py={5}>
+                  <MDButton
+                    variant="gradient"
+                    onClick={() => setMaintenanceCivil(true)}
+                    size="medium"
+                    color="info"
+                  >
+                    <Icon>edit</Icon> טופס אחזקה אזרחית
+                  </MDButton>
+                </Grid>
+              ) : null}
             </Grid>
             <Grid item xs={12} md={6} lg={3}>
-              <MDTypography variant="h6" color="info">
+              <MDTypography variant="h6" color="dark">
                 אחוז כשירות
               </MDTypography>
               <MDCircularProgress value="75" variant="gradient" label />
@@ -166,7 +213,13 @@ function Dashboard() {
                     {
                       label: "אחוז",
                       color: "mekatnar",
-                      data: [15, 20, 12, 60, 20, 15],
+                      data: [
+                        militaryindustry.ztakahim,
+                        militaryindustry.tvachOgdati,
+                        militaryindustry.egedTeneVeMerhavim,
+                        militaryindustry.matkaliyot,
+                        militaryindustry.atoda,
+                      ],
                     },
                   ],
                 }}
@@ -192,7 +245,16 @@ function Dashboard() {
                     {
                       label: "אחוז",
                       color: "info",
-                      data: [15, 20, 12, 60, 20, 15, 100, 89],
+                      data: [
+                        civilindustry.batashVeKravi,
+                        civilindustry.trucksAndMinhala,
+                        civilindustry.ztmaVeMi,
+                        civilindustry.merkazHovala,
+                        civilindustry.pikudHaoref,
+                        civilindustry.hatal,
+                        civilindustry.masha,
+                        civilindustry.maharas,
+                      ],
                     },
                   ],
                 }}
@@ -214,7 +276,12 @@ function Dashboard() {
                   datasets: {
                     label: "מופעלים",
                     backgroundColors: ["success", "primary", "dark", "secondary"],
-                    data: [15, 20, 12, 60],
+                    data: [
+                      militaryindustry.reservationCenters,
+                      militaryindustry.yachsam,
+                      militaryindustry.pakladVeMesayat,
+                      militaryindustry.unitsMatkaliyot,
+                    ],
                   },
                 }}
               />
@@ -230,7 +297,12 @@ function Dashboard() {
                     {
                       label: "אחוז",
                       color: "dark",
-                      data: [15, 20, 12, 60, 20, 15],
+                      data: [
+                        holiyotData.hatal,
+                        holiyotData.rapat,
+                        holiyotData.eged,
+                        holiyotData.masha,
+                      ],
                     },
                   ],
                 }}
@@ -247,7 +319,12 @@ function Dashboard() {
                     {
                       label: "Sales by age",
                       color: "dark",
-                      data: [15, 20, 72, 60],
+                      data: [
+                        civilindustry.krtfilerVeZoko,
+                        civilindustry.machpileKoach,
+                        civilindustry.tosefetHozit,
+                        civilindustry.mifalimMerotakim,
+                      ],
                     },
                   ],
                 }}
@@ -258,6 +335,75 @@ function Dashboard() {
       </MDBox>
     </>
   );
+
+  useEffect(async () => {
+    await axios
+      .get(`http://localhost:5000/TapiTableApi/Holiyot/`)
+      .then(async (response) => {
+        console.log(response.data);
+        if (response.data !== null) {
+          setHoliyotData({
+            ...holiyotData,
+            masha: response.data.masha,
+            eged: response.data.eged,
+            rapat: response.data.rapat,
+            hatal: response.data.hatal,
+          });
+        }
+      })
+      .catch((error) => {
+        console.error(error);
+      });
+    await axios
+      .get(`http://localhost:5000/TapiTableApi/Militaryindustry/`)
+      .then(async (response) => {
+        console.log(response.data);
+        if (response.data !== null) {
+          setMilitaryindustryData({
+            ...militaryindustry,
+            ztakahim: response.data.ztakahim,
+            tvachOgdati: response.data.tvachOgdati,
+            egedTeneVeMerhavim: response.data.egedTeneVeMerhavim,
+            matkaliyot: response.data.matkaliyot,
+            atoda: response.data.atoda,
+
+            reservationCenters: response.data.reservationCenters,
+            yachsam: response.data.yachsam,
+            pakladVeMesayat: response.data.pakladVeMesayat,
+            unitsMatkaliyot: response.data.unitsMatkaliyot,
+          });
+        }
+      })
+      .catch((error) => {
+        console.error(error);
+      });
+    await axios
+      .get(`http://localhost:5000/TapiTableApi/Civilindustry/`)
+      .then(async (response) => {
+        console.log(response.data);
+        if (response.data !== null) {
+          setCivilindustryData({
+            ...civilindustry,
+            batashVeKravi: response.data.batashVeKravi,
+            trucksAndMinhala: response.data.trucksAndMinhala,
+            ztmaVeMi: response.data.ztmaVeMi,
+            merkazHovala: response.data.merkazHovala,
+            pikudHaoref: response.data.pikudHaoref,
+            hatal: response.data.hatal,
+            masha: response.data.masha,
+            maharas: response.data.maharas,
+
+            krtfilerVeZoko: response.data.krtfilerVeZoko,
+            machpileKoach: response.data.machpileKoach,
+            tosefetHozit: response.data.tosefetHozit,
+            mifalimMerotakim: response.data.mifalimMerotakim,
+          });
+        }
+      })
+      .catch((error) => {
+        console.error(error);
+      });
+  }, []);
 
   return (
     <DashboardLayout>

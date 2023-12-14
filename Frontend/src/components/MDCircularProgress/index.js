@@ -12,39 +12,52 @@ Coded by www.creative-tim.com
 
 * The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
 */
-
+/* eslint-disable no-unused-vars */
 import { forwardRef } from "react";
 
 // prop-types is a library for typechecking of props
 import PropTypes from "prop-types";
 
 // Material Dashboard 2 React components
-// import MDTypography from "components/MDTypography";
+import MDTypography from "components/MDTypography";
 
 // Custom styles for MDProgress
 import MDProgressRoot from "components/MDCircularProgress/MDProgressRoot";
+import MDBox from "components/MDBox";
 
 const MDProgress = forwardRef(({ variant, color, value, label, ...rest }, ref) => (
   <div
     style={{
       display: "flex",
-      flexDirection: "column",
+      flexDirection: "row-reverse",
+      flexWrap: "wrap",
       alignItems: "center",
-      justifyContent: "center",
+      justifyContent: "space-around",
       height: "10vh",
     }}
   >
     <MDProgressRoot
       size={100}
       thickness={5}
-      {...rest}
-      ref={ref}
+      color={color}
+      // {...rest}
+      // ref={ref}
       variant="determinate"
       value={value}
       ownerState={{ color, value, variant }}
+    />
+    <MDBox
+      color="white"
+      bgColor={color}
+      // variant="gradient"
+      borderRadius="lg"
+      opacity={1}
+      p={1}
     >
-      {label && `${value}%`}{" "}
-    </MDProgressRoot>
+      <MDTypography variant="body2" color="light">
+        {value}%
+      </MDTypography>
+    </MDBox>
   </div>
 ));
 
