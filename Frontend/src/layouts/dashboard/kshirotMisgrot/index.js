@@ -1,3 +1,4 @@
+/* eslint-disable prettier/prettier */
 /**
 =========================================================
 * Material Dashboard 2 React - v2.1.0
@@ -50,7 +51,7 @@ const { user } = isAuthenticated();
 
 function Dashboard() {
   const [showButton, setShowButton] = useState(false);
-  const [holiyotDate, setHoliyotDate] = useState();
+  const [holiyotDate, setHoliyotDate] = useState("1900-01-01T00:01");
   const [maintenanceMilitary, setMaintenanceMilitary] = useState(false);
   const [militaryindustry, setMilitaryindustryData] = useState({
     ztakahim: "",
@@ -64,7 +65,7 @@ function Dashboard() {
     pakladVeMesayat: "",
     unitsMatkaliyot: "",
   });
-  const [militaryindustryDate, setmilitaryindustryDate] = useState();
+  const [militaryindustryDate, setmilitaryindustryDate] = useState("1900-01-01T00:01");
   const [militarykshirot, setMmilitarykshirot] = useState(0);
   const [maintenanceCivil, setMaintenanceCivil] = useState(false);
   const [civilindustry, setCivilindustryData] = useState({
@@ -82,7 +83,7 @@ function Dashboard() {
     tosefetHozit: "",
     mifalimMerotakim: "",
   });
-  const [civilindustryDate, setcivilindustryDate] = useState();
+  const [civilindustryDate, setcivilindustryDate] = useState("1900-01-01T00:01");
   const [civilkshirot, setCivilkshirot] = useState(0);
   const [holiyot, setHoliyot] = useState(false);
   const [holiyotData, setHoliyotData] = useState({
@@ -175,7 +176,7 @@ function Dashboard() {
       ) : null}
 
       <MDBox py={3}>
-        {(holiyotDate || civilindustryDate || militaryindustryDate) && (
+        {(holiyotDate!== "1900-01-01T00:01" || civilindustryDate!=="1900-01-01T00:01" || militaryindustryDate!=="1900-01-01T00:01") && (
           <MDTypography variant="h6" textGradient color="secondary">
             עדכון אחרון:
             {dateUpdate(holiyotDate, civilindustryDate, militaryindustryDate)}
