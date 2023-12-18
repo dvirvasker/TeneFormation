@@ -49,6 +49,7 @@ import axios from "axios";
 const { user } = isAuthenticated();
 
 function Dashboard() {
+  const [showButton, setShowButton] = useState(false);
   const [maintenanceMilitary, setMaintenanceMilitary] = useState(false);
   const [militaryindustry, setMilitaryindustryData] = useState({
     ztakahim: "",
@@ -62,6 +63,7 @@ function Dashboard() {
     pakladVeMesayat: "",
     unitsMatkaliyot: "",
   });
+  const [militarykshirot, setMmilitarykshirot] = useState(0);
   const [maintenanceCivil, setMaintenanceCivil] = useState(false);
   const [civilindustry, setCivilindustryData] = useState({
     batashVeKravi: "",
@@ -78,6 +80,7 @@ function Dashboard() {
     tosefetHozit: "",
     mifalimMerotakim: "",
   });
+  const [civilkshirot, setCivilkshirot] = useState(0);
   const [holiyot, setHoliyot] = useState(false);
   const [holiyotData, setHoliyotData] = useState({
     masha: "",
@@ -86,6 +89,20 @@ function Dashboard() {
     hatal: "",
   });
 
+  const ksirotColor = (value) => {
+    let color = "";
+    if (value >= 0 && value <= 45) {
+      color = "error";
+    } else if (value > 45 && value < 70) {
+      color = "warning";
+    } else if (value > 70 && value <= 85) {
+      color = "info";
+    } else if (value > 85 && value <= 100) {
+      color = "success";
+    }
+    return [color];
+  };
+
   const addMaintenanceMilitaryFile = () => (
     <Dialog
       px={5}
@@ -93,10 +110,11 @@ function Dashboard() {
       onClose={() => setMaintenanceMilitary(false)}
       aria-labelledby="alert-dialog-title"
       aria-describedby="alert-dialog-description"
+      maxWidth="xl"
     >
       <MDBox variant="gradient" bgColor="mekatnar" coloredShadow="mekatnar" borderRadius="l">
         <DialogContent>
-          <MilitaryIndustryForm task="create" />
+          <MilitaryIndustryForm />
         </DialogContent>
       </MDBox>
     </Dialog>
@@ -108,10 +126,11 @@ function Dashboard() {
       onClose={() => setMaintenanceCivil(false)}
       aria-labelledby="alert-dialog-title"
       aria-describedby="alert-dialog-description"
+      maxWidth="xl"
     >
       <MDBox variant="gradient" bgColor="mekatnar" coloredShadow="mekatnar" borderRadius="l">
         <DialogContent>
-          <CivilIndustryForm task="create" />
+          <CivilIndustryForm />
         </DialogContent>
       </MDBox>
     </Dialog>
@@ -126,7 +145,7 @@ function Dashboard() {
     >
       <MDBox variant="gradient" bgColor="mekatnar" coloredShadow="mekatnar" borderRadius="l">
         <DialogContent>
-          <HoliyotForm task="create" />
+          <HoliyotForm />
         </DialogContent>
       </MDBox>
     </Dialog>
@@ -134,6 +153,12 @@ function Dashboard() {
 
   const dashboard = () => (
     <>
+      {user.admin === "0" || user.admin === "4" ? (
+        <MDButton onClick={() => setShowButton(!showButton)} color="mekatnar" iconOnly>
+          <Icon>edit</Icon>
+        </MDButton>
+      ) : null}
+
       <MDBox py={3}>
         <MDBox bgColor="light" borderRadius="lg" variant="gradient" opacity={3} p={3}>
           <Grid container spacing={3}>
@@ -141,7 +166,7 @@ function Dashboard() {
               <MDTypography variant="h4" color="mekatnar">
                 אחזקה צבאית
               </MDTypography>
-              {user.admin === "0" || user.admin === "4" ? (
+              {(showButton && user.admin === "0") || user.admin === "4" ? (
                 <>
                   <Grid container py={2}>
                     <MDButton
@@ -170,14 +195,19 @@ function Dashboard() {
               <MDTypography variant="h6" color="dark">
                 אחוז כשירות
               </MDTypography>
-              <MDCircularProgress value="50" color="info" variant="gradient" label />
+              <MDCircularProgress
+                value={militarykshirot}
+                color={ksirotColor(militarykshirot)[0]}
+                variant="gradient"
+                label
+              />
             </Grid>
             <Grid item xs={12} md={6} lg={3}>
               <MDTypography variant="h4" color="info">
                 אחזקה אזרחית
               </MDTypography>
 
-              {user.admin === "0" || user.admin === "4" ? (
+              {(showButton && user.admin === "0") || user.admin === "4" ? (
                 <Grid container py={5}>
                   <MDButton
                     variant="gradient"
@@ -194,7 +224,12 @@ function Dashboard() {
               <MDTypography variant="h6" color="dark">
                 אחוז כשירות
               </MDTypography>
-              <MDCircularProgress value="75" variant="gradient" label />
+              <MDCircularProgress
+                value={civilkshirot}
+                color={ksirotColor(civilkshirot)[0]}
+                variant="gradient"
+                label
+              />
             </Grid>
           </Grid>
         </MDBox>
@@ -295,7 +330,7 @@ function Dashboard() {
                   labels: ["חט''ל", "רפ''ט", "אגד", "מש''א"],
                   datasets: [
                     {
-                      label: "אחוז",
+                      label: "כמות",
                       color: "dark",
                       data: [
                         holiyotData.hatal,
@@ -317,7 +352,7 @@ function Dashboard() {
                   labels: ["קרטפילר וזוקו", "מכפילי כוח", "תוספת חוזית", "מפעלים מרותקים"],
                   datasets: [
                     {
-                      label: "Sales by age",
+                      label: "כמות",
                       color: "dark",
                       data: [
                         civilindustry.krtfilerVeZoko,
@@ -372,6 +407,13 @@ function Dashboard() {
             pakladVeMesayat: response.data.pakladVeMesayat,
             unitsMatkaliyot: response.data.unitsMatkaliyot,
           });
+          const kshirot =
+            response.data.ztakahim +
+            response.data.tvachOgdati +
+            response.data.egedTeneVeMerhavim +
+            response.data.matkaliyot +
+            response.data.atoda;
+          setMmilitarykshirot(kshirot / 5);
         }
       })
       .catch((error) => {
@@ -398,6 +440,16 @@ function Dashboard() {
             tosefetHozit: response.data.tosefetHozit,
             mifalimMerotakim: response.data.mifalimMerotakim,
           });
+          const kshirot =
+            response.data.batashVeKravi +
+            response.data.trucksAndMinhala +
+            response.data.ztmaVeMi +
+            response.data.merkazHovala +
+            response.data.pikudHaoref +
+            response.data.hatal +
+            response.data.masha +
+            response.data.maharas;
+          setCivilkshirot(kshirot / 8);
         }
       })
       .catch((error) => {

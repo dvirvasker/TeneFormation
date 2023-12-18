@@ -6,10 +6,10 @@ const holiyotSchema = new mongoose.Schema(
   {
     personalnumber: { type: String },
     date_need: { type: Date, default: new Date() },
-    eged: { type: Number },
-    hatal: { type: Number },
-    masha: { type: Number },
-    rapat: { type: Number },
+    eged: { type: Number, default: 0 },
+    hatal: { type: Number, default: 0 },
+    masha: { type: Number, default: 0 },
+    rapat: { type: Number, default: 0 },
   },
   { timestamps: true }
 );

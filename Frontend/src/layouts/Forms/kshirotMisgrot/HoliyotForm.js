@@ -104,6 +104,23 @@ export default function HoliyaRequestForm() {
     let flag = true;
     const ErrorReason = [];
 
+    if (Number(data.masha) < 0) {
+      flag = false;
+      ErrorReason.push("מש''א לא תקין");
+    }
+    if (Number(data.eged) < 0) {
+      flag = false;
+      ErrorReason.push("אגד לא תקין");
+    }
+    if (Number(data.rapat) < 0) {
+      flag = false;
+      ErrorReason.push("רפ''ט לא תקין");
+    }
+    if (Number(data.hatal) < 0) {
+      flag = false;
+      ErrorReason.push("חט''ל לא תקין");
+    }
+
     if (!data.date_need) {
       flag = false;
       ErrorReason.push(" תאריך ריק ");

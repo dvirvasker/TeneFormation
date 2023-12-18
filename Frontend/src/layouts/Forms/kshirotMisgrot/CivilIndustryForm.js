@@ -25,6 +25,7 @@ import Icon from "@mui/material/Icon";
 import MDBox from "components/MDBox";
 import MDButton from "components/MDButton";
 import MDTypography from "components/MDTypography";
+import MDBadge from "components/MDBadge";
 
 import axios from "axios";
 import React, { useEffect, useState } from "react";
@@ -97,9 +98,27 @@ export default function HoliyaRequestForm() {
     loading: false,
     NavigateToReferrer: false,
   });
+  const kshirot =
+    (data.batashVeKravi +
+      data.trucksAndMinhala +
+      data.ztmaVeMi +
+      data.merkazHovala +
+      data.pikudHaoref +
+      data.hatal +
+      data.masha +
+      data.maharas) /
+    8;
+  // setCivilkshirot(kshirot / 8);
+  const min = 0;
+  const max = 100;
 
   function handleChange(evt) {
     const { value } = evt.target;
+    setData({ ...data, [evt.target.name]: value });
+  }
+
+  function handleChange1(evt) {
+    const value = Math.max(min, Math.min(max, Number(evt.target.value)));
     setData({ ...data, [evt.target.name]: value });
   }
 
@@ -112,6 +131,56 @@ export default function HoliyaRequestForm() {
   const CheckFormData = () => {
     let flag = true;
     const ErrorReason = [];
+
+    if (Number(data.batashVeKravi) < 0 || Number(data.batashVeKravi) > 100) {
+      flag = false;
+      ErrorReason.push("בט''ש וקרבי לא תקין");
+    }
+    if (Number(data.trucksAndMinhala) < 0 || Number(data.trucksAndMinhala) > 100) {
+      flag = false;
+      ErrorReason.push("משאיות ומנהלה לא תקין");
+    }
+    if (Number(data.ztmaVeMi) < 0 || Number(data.ztmaVeMi) > 100) {
+      flag = false;
+      ErrorReason.push("צמ''ה ומ''י לא תקין");
+    }
+    if (Number(data.merkazHovala) < 0 || Number(data.merkazHovala) > 100) {
+      flag = false;
+      ErrorReason.push("מרכז הובלה לא תקין");
+    }
+    if (Number(data.pikudHaoref) < 0 || Number(data.pikudHaoref) > 100) {
+      flag = false;
+      ErrorReason.push("פיקוד העורף לא תקין");
+    }
+    if (Number(data.hatal) < 0 || Number(data.hatal) > 100) {
+      flag = false;
+      ErrorReason.push("חט''ל לא תקין");
+    }
+    if (Number(data.masha) < 0 || Number(data.masha) > 100) {
+      flag = false;
+      ErrorReason.push("מש''א לא תקין");
+    }
+    if (Number(data.maharas) < 0 || Number(data.maharas) > 100) {
+      flag = false;
+      ErrorReason.push("מרה''ס לא תקין");
+    }
+
+    if (Number(data.krtfilerVeZoko) < 0) {
+      flag = false;
+      ErrorReason.push("קרטפילר וזוקו לא תקין");
+    }
+    if (Number(data.machpileKoach) < 0) {
+      flag = false;
+      ErrorReason.push("מכפילי כוח לא תקין");
+    }
+    if (Number(data.tosefetHozit) < 0) {
+      flag = false;
+      ErrorReason.push("תוספת חוזית לא תקין");
+    }
+    if (Number(data.mifalimMerotakim) < 0) {
+      flag = false;
+      ErrorReason.push("מפעלים מרותקים לא תקין");
+    }
 
     if (!data.date_need) {
       flag = false;
@@ -211,6 +280,19 @@ export default function HoliyaRequestForm() {
   };
   const handleCloseLoadingModal = () => {
     setData({ ...data, loading: false });
+  };
+  const ksirotColor = (value) => {
+    let color = "";
+    if (value >= 0 && value <= 45) {
+      color = "error";
+    } else if (value > 45 && value < 70) {
+      color = "warning";
+    } else if (value > 70 && value <= 85) {
+      color = "info";
+    } else if (value > 85 && value <= 100) {
+      color = "success";
+    }
+    return [color];
   };
   const handleCloseErrorModal = () => {
     setData({
@@ -363,27 +445,20 @@ export default function HoliyaRequestForm() {
                 bgColor="mekatnar"
                 borderRadius="lg"
                 coloredShadow="mekatnar"
-                mx={2}
+                mx={35}
                 mt={-3}
                 p={3}
-                mb={2}
+                mb={4}
                 textAlign="center"
               >
                 <MDTypography variant="h4" fontWeight="medium" color="white" mt={1}>
-                  אחזקה צבאית{" "}
+                  אחזקה אזרחית{" "}
                 </MDTypography>
               </MDBox>
               <Form style={{ textAlign: "right", paddingBottom: "5%" }} role="form">
-                <FormGroup style={{ textAlign: "right", padding: "10%", border: "10%" }}>
-                  <Row>
-                    <Col
-                      style={{
-                        justifyContent: "right",
-                        alignContent: "right",
-                        textAlign: "right",
-                        padding: "10%",
-                      }}
-                    >
+                <Row style={{ padding: "1%" }}>
+                  <Col>
+                    <FormGroup>
                       <h6 style={{}}>בט''ש וקרבי</h6>
                       <Input
                         placeholder="בט''ש וקרבי"
@@ -392,19 +467,12 @@ export default function HoliyaRequestForm() {
                         max={100}
                         name="batashVeKravi"
                         value={data.batashVeKravi}
-                        onChange={handleChange}
+                        onChange={handleChange1}
                       />
-                    </Col>
-                  </Row>
-                  <Row>
-                    <Col
-                      style={{
-                        justifyContent: "right",
-                        alignContent: "right",
-                        textAlign: "right",
-                        padding: "10%",
-                      }}
-                    >
+                    </FormGroup>
+                  </Col>
+                  <Col>
+                    <FormGroup>
                       <h6 style={{}}>משאיות ומנהלה</h6>
                       <Input
                         placeholder="משאיות ומנהלה"
@@ -413,19 +481,12 @@ export default function HoliyaRequestForm() {
                         max={100}
                         name="trucksAndMinhala"
                         value={data.trucksAndMinhala}
-                        onChange={handleChange}
+                        onChange={handleChange1}
                       />
-                    </Col>
-                  </Row>
-                  <Row>
-                    <Col
-                      style={{
-                        justifyContent: "right",
-                        alignContent: "right",
-                        textAlign: "right",
-                        padding: "10%",
-                      }}
-                    >
+                    </FormGroup>
+                  </Col>
+                  <Col>
+                    <FormGroup>
                       <h6 style={{}}>צמ''ה ומ''י</h6>
                       <Input
                         placeholder="צמ''ה ומ''י"
@@ -434,19 +495,12 @@ export default function HoliyaRequestForm() {
                         max={100}
                         name="ztmaVeMi"
                         value={data.ztmaVeMi}
-                        onChange={handleChange}
+                        onChange={handleChange1}
                       />
-                    </Col>
-                  </Row>
-                  <Row>
-                    <Col
-                      style={{
-                        justifyContent: "right",
-                        alignContent: "right",
-                        textAlign: "right",
-                        padding: "10%",
-                      }}
-                    >
+                    </FormGroup>
+                  </Col>
+                  <Col>
+                    <FormGroup>
                       <h6 style={{}}>מרכז הובלה</h6>
                       <Input
                         placeholder="מרכז הובלה"
@@ -455,19 +509,14 @@ export default function HoliyaRequestForm() {
                         max={100}
                         name="merkazHovala"
                         value={data.merkazHovala}
-                        onChange={handleChange}
+                        onChange={handleChange1}
                       />
-                    </Col>
-                  </Row>
-                  <Row>
-                    <Col
-                      style={{
-                        justifyContent: "right",
-                        alignContent: "right",
-                        textAlign: "right",
-                        padding: "10%",
-                      }}
-                    >
+                    </FormGroup>
+                  </Col>
+                </Row>
+                <Row style={{ padding: "1%" }}>
+                  <Col>
+                    <FormGroup>
                       <h6 style={{}}>פיקוד העורף</h6>
                       <Input
                         placeholder="פיקוד העורף"
@@ -476,19 +525,12 @@ export default function HoliyaRequestForm() {
                         max={100}
                         name="pikudHaoref"
                         value={data.pikudHaoref}
-                        onChange={handleChange}
+                        onChange={handleChange1}
                       />
-                    </Col>
-                  </Row>
-                  <Row>
-                    <Col
-                      style={{
-                        justifyContent: "right",
-                        alignContent: "right",
-                        textAlign: "right",
-                        padding: "10%",
-                      }}
-                    >
+                    </FormGroup>
+                  </Col>
+                  <Col>
+                    <FormGroup>
                       <h6 style={{}}>חט''ל</h6>
                       <Input
                         placeholder="חט''ל"
@@ -497,19 +539,12 @@ export default function HoliyaRequestForm() {
                         max={100}
                         name="hatal"
                         value={data.hatal}
-                        onChange={handleChange}
+                        onChange={handleChange1}
                       />
-                    </Col>
-                  </Row>
-                  <Row>
-                    <Col
-                      style={{
-                        justifyContent: "right",
-                        alignContent: "right",
-                        textAlign: "right",
-                        padding: "10%",
-                      }}
-                    >
+                    </FormGroup>
+                  </Col>
+                  <Col>
+                    <FormGroup>
                       <h6 style={{}}>מש''א</h6>
                       <Input
                         placeholder="מש''א"
@@ -518,19 +553,12 @@ export default function HoliyaRequestForm() {
                         max={100}
                         name="masha"
                         value={data.masha}
-                        onChange={handleChange}
+                        onChange={handleChange1}
                       />
-                    </Col>
-                  </Row>
-                  <Row>
-                    <Col
-                      style={{
-                        justifyContent: "right",
-                        alignContent: "right",
-                        textAlign: "right",
-                        padding: "10%",
-                      }}
-                    >
+                    </FormGroup>
+                  </Col>
+                  <Col>
+                    <FormGroup>
                       <h6 style={{}}>מרה''ס</h6>
                       <Input
                         placeholder="מרה''ס"
@@ -539,21 +567,43 @@ export default function HoliyaRequestForm() {
                         max={100}
                         name="maharas"
                         value={data.maharas}
-                        onChange={handleChange}
+                        onChange={handleChange1}
                       />
-                    </Col>
+                    </FormGroup>
+                  </Col>
+                  <Row style={{ textAlign: "center" }}>
+                    <MDTypography variant="h4" fontWeight="large" color="dark" mt={1}>
+                      אחוז כשירות:{" "}
+                      <MDBadge
+                        badgeContent={kshirot === 100 ? "100%" : `${kshirot.toFixed(2)}%`}
+                        color={ksirotColor(kshirot)[0]}
+                        size="sm"
+                        variant="contained"
+                        container
+                      />
+                    </MDTypography>
                   </Row>
-                </FormGroup>
-                <FormGroup>
-                  <Row>
-                    <Col
-                      style={{
-                        justifyContent: "right",
-                        alignContent: "right",
-                        textAlign: "right",
-                        padding: "10%",
-                      }}
-                    >
+                  <Row style={{ textAlign: "center" }}>
+                    <MDTypography variant="h4" fontWeight="large" color="dark" mt={1}>
+                      אחוז אי כשירות:{" "}
+                      <MDBadge
+                        badgeContent={
+                          100 - kshirot === 100 ? "100%" : `${(100 - kshirot).toFixed(2)}%`
+                        }
+                        color={ksirotColor(kshirot)[0]}
+                        size="sm"
+                        variant="contained"
+                        container
+                      />
+                    </MDTypography>
+                  </Row>
+                </Row>
+                <MDTypography variant="h4" fontWeight="large" color="mekatnar" mt={1}>
+                  מופעלים:
+                </MDTypography>
+                <Row style={{ padding: "1%", paddingBottom: "3%" }}>
+                  <Col>
+                    <FormGroup>
                       <h6 style={{}}>קרטפילר וזוקו</h6>
                       <Input
                         placeholder="קרטפילר וזוקו"
@@ -564,17 +614,10 @@ export default function HoliyaRequestForm() {
                         value={data.krtfilerVeZoko}
                         onChange={handleChange}
                       />
-                    </Col>
-                  </Row>
-                  <Row>
-                    <Col
-                      style={{
-                        justifyContent: "right",
-                        alignContent: "right",
-                        textAlign: "right",
-                        padding: "10%",
-                      }}
-                    >
+                    </FormGroup>
+                  </Col>
+                  <Col>
+                    <FormGroup>
                       <h6 style={{}}>מכפילי כוח</h6>
                       <Input
                         placeholder="מכפילי כוח"
@@ -585,17 +628,10 @@ export default function HoliyaRequestForm() {
                         value={data.machpileKoach}
                         onChange={handleChange}
                       />
-                    </Col>
-                  </Row>
-                  <Row>
-                    <Col
-                      style={{
-                        justifyContent: "right",
-                        alignContent: "right",
-                        textAlign: "right",
-                        padding: "10%",
-                      }}
-                    >
+                    </FormGroup>
+                  </Col>
+                  <Col>
+                    <FormGroup>
                       <h6 style={{}}>תוספת חוזית</h6>
                       <Input
                         placeholder="תוספת חוזית"
@@ -606,17 +642,10 @@ export default function HoliyaRequestForm() {
                         value={data.tosefetHozit}
                         onChange={handleChange}
                       />
-                    </Col>
-                  </Row>
-                  <Row>
-                    <Col
-                      style={{
-                        justifyContent: "right",
-                        alignContent: "right",
-                        textAlign: "right",
-                        padding: "10%",
-                      }}
-                    >
+                    </FormGroup>
+                  </Col>
+                  <Col>
+                    <FormGroup>
                       <h6 style={{}}>מפעלים מרותקים</h6>
                       <Input
                         placeholder="מפעלים מרותקים"
@@ -627,9 +656,9 @@ export default function HoliyaRequestForm() {
                         value={data.mifalimMerotakim}
                         onChange={handleChange}
                       />
-                    </Col>
-                  </Row>
-                </FormGroup>
+                    </FormGroup>
+                  </Col>
+                </Row>
 
                 <div className="text-center">
                   <MDButton
@@ -639,7 +668,7 @@ export default function HoliyaRequestForm() {
                     className="btn-new-blue"
                     type="submit"
                   >
-                    עדכן טופס חוליות
+                    עדכן טופס אחזקה אזרחית
                     <Icon fontSize="small">upload</Icon>&nbsp;
                   </MDButton>
                 </div>

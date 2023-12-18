@@ -23,7 +23,7 @@ import MDTypography from "components/MDTypography";
 
 // Custom styles for MDProgress
 import MDProgressRoot from "components/MDCircularProgress/MDProgressRoot";
-import MDBox from "components/MDBox";
+import MDBadge from "components/MDBadge";
 
 const MDProgress = forwardRef(({ variant, color, value, label, ...rest }, ref) => (
   <div
@@ -46,18 +46,7 @@ const MDProgress = forwardRef(({ variant, color, value, label, ...rest }, ref) =
       value={value}
       ownerState={{ color, value, variant }}
     />
-    <MDBox
-      color="white"
-      bgColor={color}
-      // variant="gradient"
-      borderRadius="lg"
-      opacity={1}
-      p={1}
-    >
-      <MDTypography variant="body2" color="light">
-        {value}%
-      </MDTypography>
-    </MDBox>
+    <MDBadge color={color} badgeContent={`${value}%`} variant="contained" container />
   </div>
 ));
 
