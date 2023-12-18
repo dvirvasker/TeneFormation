@@ -1,3 +1,5 @@
+/* eslint-disable react/jsx-no-useless-fragment */
+/* eslint-disable react/self-closing-comp */
 /* eslint-disable react/no-unescaped-entities */
 /* eslint-disable react/no-array-index-key */
 /* eslint-disable react/function-component-definition */
@@ -75,6 +77,28 @@ const damagedtoolsDashbord = () => {
   const [num, setNum] = useState("");
   const { user } = isAuthenticated();
 
+  const [today, setToday] = useState(new Date());
+  const [damagedtool, setDamagedtool] = useState([]);
+
+  const [alltrained, setAlltrained] = useState();
+  const [alltreatment, setAlltreatment] = useState();
+  const [allshutdown, setAllshutdown] = useState();
+  const [allrescue, setAllrescue] = useState();
+
+  const [untiltank, setUntiltank] = useState();
+  const [untilmalar, setUntilmalar] = useState();
+  const [untilnamer, setUntilnamer] = useState();
+  const [untildahfor, setUntildahfor] = useState();
+  const [untilhasz, setUntilhasz] = useState();
+  const [untiltrained, setUntiltrained] = useState();
+
+  const [fromtank, setFromtank] = useState();
+  const [frommalar, setFrommalar] = useState();
+  const [fromnamer, setFromnamer] = useState();
+  const [fromdahfor, setFromdahfor] = useState();
+  const [fromhasz, setFromhasz] = useState();
+  const [fromtrained, setFromtrained] = useState();
+
   useEffect(() => {
     axios
       .get(`http://localhost:5000/TapiTableApi/damagedtools/`)
@@ -87,6 +111,100 @@ const damagedtoolsDashbord = () => {
       });
   }, []);
 
+  useEffect(() => {
+    if (num > 0) {
+      axios
+        .get(`http://localhost:5000/TapiTableApi/damagedtools/`)
+        .then((response) => {
+          console.log(response.data.length);
+          setDamagedtool(response.data[0]);
+          setAlltrained(
+            response.data[0].c4_trained +
+              response.data[0].c3_trained +
+              response.data[0].malar_trained +
+              response.data[0].namer_trained +
+              response.data[0].zma_trained +
+              response.data[0].hasz_trained +
+              response.data[0].nagmash_trained
+          );
+          setAlltreatment(
+            response.data[0].c4_treatment +
+              response.data[0].c3_treatment +
+              response.data[0].malar_treatment +
+              response.data[0].namer_treatment +
+              response.data[0].zma_treatment +
+              response.data[0].hasz_treatment +
+              response.data[0].nagmash_treatment
+          );
+          setAllshutdown(
+            response.data[0].c4_shutdown +
+              response.data[0].c3_shutdown +
+              response.data[0].malar_shutdown +
+              response.data[0].namer_shutdown +
+              response.data[0].zma_shutdown +
+              response.data[0].hasz_shutdown +
+              response.data[0].nagmash_shutdown
+          );
+          setAllrescue(
+            response.data[0].c4_rescue +
+              response.data[0].c3_rescue +
+              response.data[0].malar_rescue +
+              response.data[0].namer_rescue +
+              response.data[0].zma_rescue +
+              response.data[0].hasz_rescue +
+              response.data[0].nagmash_rescue
+          );
+          setUntiltank(
+            response.data[0].until_timron_tank_trained + response.data[0].until_timron_tank_left
+          );
+          setUntilmalar(
+            response.data[0].until_timron_malar_trained + response.data[0].until_timron_malar_left
+          );
+          setUntilnamer(
+            response.data[0].until_timron_namer_trained + response.data[0].until_timron_namer_left
+          );
+          setUntildahfor(
+            response.data[0].until_timron_dahfor_trained + response.data[0].until_timron_dahfor_left
+          );
+          setUntilhasz(
+            response.data[0].until_timron_hasz_trained + response.data[0].until_timron_hasz_left
+          );
+          setUntiltrained(
+            response.data[0].until_timron_tank_trained +
+              response.data[0].until_timron_malar_trained +
+              response.data[0].until_timron_namer_trained +
+              response.data[0].until_timron_dahfor_trained +
+              response.data[0].until_timron_hasz_trained
+          );
+          setFromtank(
+            response.data[0].from_timron_tank_trained + response.data[0].from_timron_tank_left
+          );
+          setFrommalar(
+            response.data[0].from_timron_malar_trained + response.data[0].from_timron_malar_left
+          );
+          setFromnamer(
+            response.data[0].from_timron_namer_trained + response.data[0].from_timron_namer_left
+          );
+          setFromdahfor(
+            response.data[0].from_timron_dahfor_trained + response.data[0].from_timron_dahfor_left
+          );
+          setFromhasz(
+            response.data[0].from_timron_hasz_trained + response.data[0].from_timron_hasz_left
+          );
+          setFromtrained(
+            response.data[0].from_timron_tank_trained +
+              response.data[0].from_timron_malar_trained +
+              response.data[0].from_timron_namer_trained +
+              response.data[0].from_timron_dahfor_trained +
+              response.data[0].from_timron_hasz_trained
+          );
+        })
+        .catch((error) => {
+          console.log(error);
+        });
+    }
+  }, [num]);
+
   const addFile = () => (
     <Dialog
       px={5}
@@ -97,10 +215,9 @@ const damagedtoolsDashbord = () => {
       // fullWidth={true}
       maxWidth="xl"
     >
-    
-        <MDBox variant="gradient" bgColor="mekatnar" coloredShadow="mekatnar" borderRadius="l">
-          <DialogContent>{num > 0 ? <DamagedtoolsFormDB /> : <DamagedtoolsForm />}</DialogContent>
-        </MDBox>
+      <MDBox variant="gradient" bgColor="mekatnar" coloredShadow="mekatnar" borderRadius="l">
+        <DialogContent>{num > 0 ? <DamagedtoolsFormDB /> : <DamagedtoolsForm />}</DialogContent>
+      </MDBox>
     </Dialog>
   );
   const dashbord = () => (
@@ -119,7 +236,7 @@ const damagedtoolsDashbord = () => {
                 // icon="account_balance"
                 title="סך כלים פגועים (מצטבר)"
                 // description="Belong Interactive"
-                value={212}
+                value={alltrained + alltreatment + allshutdown + allrescue}
               />
             </MDBox>
           </Grid>
@@ -129,7 +246,7 @@ const damagedtoolsDashbord = () => {
                 // icon="account_balance"
                 title="מתוכם הוכשרו"
                 // description="Belong Interactive"
-                value={139}
+                value={alltrained}
               />
             </MDBox>
           </Grid>
@@ -139,7 +256,7 @@ const damagedtoolsDashbord = () => {
                 // icon="account_balance"
                 title="בטיפול"
                 // description="Belong Interactive"
-                value={60}
+                value={alltreatment}
               />
             </MDBox>
           </Grid>
@@ -149,7 +266,7 @@ const damagedtoolsDashbord = () => {
                 // icon="account_balance"
                 title="הושבתו"
                 // description="Belong Interactive"
-                value={13}
+                value={allshutdown}
               />
             </MDBox>
           </Grid>
@@ -159,14 +276,44 @@ const damagedtoolsDashbord = () => {
                 // icon="account_balance"
                 title="נדרש חילוץ"
                 // description="Belong Interactive"
-                value={0}
+                value={allrescue}
               />
             </MDBox>
           </Grid>
         </Grid>
       </MDBox>
-      <Grid container sx={{ justifyContent: "space-evenly" }} spacing={2}>
-        <Grid item xs={12} md={6} lg={6}>
+      <Grid container sx={{ justifyContent: "space-evenly" }} spacing={1}>
+        <Grid item xs={12} md={4} lg={2}>
+          <MDBox mb={1.5} style={{ paddingTop: "100px" }}>
+            <SimpleInfoCard
+              // icon="account_balance"
+              title="הוכשרו מכלים שנפגעו"
+              // description="Belong Interactive"
+              value={
+                <>
+                  <Row>
+                    <Col>
+                      <h1 style={{ color: "#FFE382" }}>
+                        {(
+                          (untiltrained * 100) /
+                          (untiltank + untilmalar + untilnamer + untildahfor + untilhasz)
+                        ).toFixed(0)}
+                        %
+                      </h1>
+                    </Col>
+                    <Col style={{ paddingTop: "10px" }}>
+                      <h3>
+                        {untiltrained}/
+                        {untiltank + untilmalar + untilnamer + untildahfor + untilhasz}
+                      </h3>
+                    </Col>
+                  </Row>
+                </>
+              }
+            />
+          </MDBox>
+        </Grid>
+        <Grid item xs={12} md={8} lg={4}>
           <MDBox mb={3}>
             <VerticalBarChartStacked
               icon={{ color: "success", component: "leaderboard" }}
@@ -177,13 +324,25 @@ const damagedtoolsDashbord = () => {
                 datasets: [
                   {
                     label: "נותרו",
-                    color: "success",
-                    data: [7, 0, 2, 2, 0],
+                    color: "dark",
+                    data: [
+                      damagedtool.until_timron_tank_left,
+                      damagedtool.until_timron_malar_left,
+                      damagedtool.until_timron_namer_left,
+                      damagedtool.until_timron_dahfor_left,
+                      damagedtool.until_timron_hasz_left,
+                    ],
                   },
                   {
                     label: "הוכשרו",
-                    color: "error",
-                    data: [13, 6, 13, 4, 2],
+                    color: "info",
+                    data: [
+                      damagedtool.until_timron_tank_trained,
+                      damagedtool.until_timron_malar_trained,
+                      damagedtool.until_timron_namer_trained,
+                      damagedtool.until_timron_dahfor_trained,
+                      damagedtool.until_timron_hasz_trained,
+                    ],
                     // data: [172, 282, 90, 121, 379],
                   },
                 ],
@@ -191,7 +350,36 @@ const damagedtoolsDashbord = () => {
             />
           </MDBox>
         </Grid>
-        <Grid item xs={12} md={6} lg={6}>
+        <Grid item xs={12} md={4} lg={2}>
+          <MDBox mb={1.5} style={{ paddingTop: "100px" }}>
+            <SimpleInfoCard
+              // icon="account_balance"
+              title="הוכשרו מכלים שנפגעו"
+              // description="Belong Interactive"
+              value={
+                <>
+                  <Row>
+                    <Col>
+                      <h1 style={{ color: "#FFE382" }}>
+                        {(
+                          (fromtrained * 100) /
+                          (fromtank + frommalar + fromnamer + fromdahfor + fromhasz)
+                        ).toFixed(0)}
+                        %
+                      </h1>
+                    </Col>
+                    <Col style={{ paddingTop: "10px" }}>
+                      <h3>
+                        {fromtrained}/{fromtank + frommalar + fromnamer + fromdahfor + fromhasz}
+                      </h3>
+                    </Col>
+                  </Row>
+                </>
+              }
+            />
+          </MDBox>
+        </Grid>
+        <Grid item xs={12} md={8} lg={4}>
           <MDBox mb={3}>
             <VerticalBarChartStacked
               icon={{ color: "success", component: "leaderboard" }}
@@ -202,13 +390,25 @@ const damagedtoolsDashbord = () => {
                 datasets: [
                   {
                     label: "נותרו",
-                    color: "error",
-                    data: [24, 0, 19, 10, 9],
+                    color: "dark",
+                    data: [
+                      damagedtool.from_timron_tank_left,
+                      damagedtool.from_timron_malar_left,
+                      damagedtool.from_timron_namer_left,
+                      damagedtool.from_timron_dahfor_left,
+                      damagedtool.from_timron_hasz_left,
+                    ],
                   },
                   {
                     label: "הוכשרו",
-                    color: "success",
-                    data: [51, 7, 15, 20, 8],
+                    color: "info",
+                    data: [
+                      damagedtool.from_timron_tank_trained,
+                      damagedtool.from_timron_malar_trained,
+                      damagedtool.from_timron_namer_trained,
+                      damagedtool.from_timron_dahfor_trained,
+                      damagedtool.from_timron_hasz_trained,
+                    ],
                     // data: [172, 282, 90, 121, 379],
                   },
                 ],
@@ -216,88 +416,141 @@ const damagedtoolsDashbord = () => {
             />
           </MDBox>
         </Grid>
-        <Grid item xs={12} md={6} lg={6}>
-          <MDBox mb={3}>
-            <VerticalBarChartStacked
-              icon={{ color: "success", component: "leaderboard" }}
-              title='לפי סוג רק"ם'
-              chart={{
-                labels: ["טנקים", 'מלא"ר/גינס', "נמר", "דחפור", 'חס"צ'],
+        <Grid container sx={{ justifyContent: "space-evenly" }} spacing={2}>
+          <Grid item xs={12} md={6} lg={6}>
+            <MDBox mb={3}>
+              <VerticalBarChartStacked
+                icon={{ color: "success", component: "leaderboard" }}
+                title='לפי סוג רק"ם'
+                chart={{
+                  labels: ["טנקים", 'מלא"ר/גינס', "נמר", "דחפור", 'חס"צ'],
 
-                datasets: [
-                  // {
-                  //   label: "כמות כלים",
-                  //   color: "success",
-                  //   barPercentage: 0.5,
-                  //   barThickness: 6,
-                  //   maxBarThickness: 8,
-                  //   minBarLength: 2,
-                  //   data: [10, 20, 30, 40, 50, 60, 70],
-                  // },
-                  {
-                    label: "כלים פגועים",
-                    color: "error",
-                    data: [36, 50, 0, 4, 80],
-                  },
-                  {
-                    label: "כמות כלים תקינים",
-                    color: "success",
-                    data: [136, 232, 90, 117, 299],
-                    // data: [172, 282, 90, 121, 379],
-                  },
-                ],
-              }}
-            />
-          </MDBox>
-        </Grid>
-        <Grid item xs={12} md={6} lg={6}>
-          <MDBox mb={3}>
-            <VerticalBarChartStacked
-              icon={{ color: "success", component: "leaderboard" }}
-              title='לפי מיקום הרק"ם'
-              chart={{
-                labels: ["במרחב הפיקוד", "אגד", 'מש"א', "קסרפילר"],
+                  datasets: [
+                    {
+                      label: "תוקן",
+                      color: "success",
+                      data: [
+                        damagedtool.tank_fix,
+                        damagedtool.malar_fix,
+                        damagedtool.namer_fix,
+                        damagedtool.dahfor_fix,
+                        damagedtool.hasz_fix,
+                      ],
+                    },
+                    {
+                      label: "עד שבועיים",
+                      color: "info",
+                      data: [
+                        damagedtool.tank_till_weeks,
+                        damagedtool.malar_till_weeks,
+                        damagedtool.namer_till_weeks,
+                        damagedtool.dahfor_till_weeks,
+                        damagedtool.hasz_till_weeks,
+                      ],
+                    },
+                    {
+                      label: "עד חודש",
+                      color: "dark",
+                      data: [
+                        damagedtool.tank_till_month,
+                        damagedtool.malar_till_month,
+                        damagedtool.namer_till_month,
+                        damagedtool.dahfor_till_month,
+                        damagedtool.hasz_till_month,
+                      ],
+                    },
+                    {
+                      label: "מעל חודש",
+                      color: "mekatnar",
+                      data: [
+                        damagedtool.tank_up_month,
+                        damagedtool.malar_up_month,
+                        damagedtool.namer_up_month,
+                        damagedtool.dahfor_up_month,
+                        damagedtool.hasz_up_month,
+                      ],
+                    },
+                    {
+                      label: "תיקון ארוך",
+                      color: "error",
+                      data: [
+                        damagedtool.tank_long_fix,
+                        damagedtool.malar_long_fix,
+                        damagedtool.namer_long_fix,
+                        damagedtool.dahfor_long_fix,
+                        damagedtool.hasz_long_fix,
+                      ],
+                    },
+                  ],
+                }}
+              />
+            </MDBox>
+          </Grid>
+          <Grid item xs={12} md={6} lg={6}>
+            <MDBox mb={3}>
+              <VerticalBarChartStacked
+                icon={{ color: "success", component: "leaderboard" }}
+                title='לפי מיקום הרק"ם'
+                chart={{
+                  labels: ["במרחב הפיקוד", "אגד", 'מש"א', "קסרפילר"],
 
-                datasets: [
-                  // {
-                  //   label: "כמות כלים",
-                  //   color: "success",
-                  //   barPercentage: 0.5,
-                  //   barThickness: 6,
-                  //   maxBarThickness: 8,
-                  //   minBarLength: 2,
-                  //   data: [10, 20, 30, 40, 50, 60, 70],
-                  // },
-                  {
-                    label: "כלים פגועים",
-                    color: "error",
-                    data: [36, 50, 0, 4, 80],
-                  },
-                  {
-                    label: "כמות כלים תקינים",
-                    color: "success",
-                    data: [136, 232, 90, 117, 299],
-                    // data: [172, 282, 90, 121, 379],
-                  },
-                ],
-              }}
-            />
-          </MDBox>
+                  datasets: [
+                    {
+                      label: "תוקן",
+                      color: "success",
+                      data: [
+                        damagedtool.pikod_fix,
+                        damagedtool.egad_fix,
+                        damagedtool.masha_fix,
+                        damagedtool.katrapiler_fix,
+                      ],
+                    },
+                    {
+                      label: "עד שבועיים",
+                      color: "info",
+                      data: [
+                        damagedtool.pikod_till_weeks,
+                        damagedtool.egad_till_weeks,
+                        damagedtool.masha_till_weeks,
+                        damagedtool.katrapiler_till_weeks,
+                      ],
+                    },
+                    {
+                      label: "עד חודש",
+                      color: "dark",
+                      data: [
+                        damagedtool.pikod_till_month,
+                        damagedtool.egad_till_month,
+                        damagedtool.masha_till_month,
+                        damagedtool.katrapiler_till_month,
+                      ],
+                    },
+                    {
+                      label: "מעל חודש",
+                      color: "mekatnar",
+                      data: [
+                        damagedtool.pikod_up_month,
+                        damagedtool.egad_up_month,
+                        damagedtool.masha_up_month,
+                        damagedtool.katrapiler_up_month,
+                      ],
+                    },
+                    {
+                      label: "תיקון ארוך",
+                      color: "error",
+                      data: [
+                        damagedtool.pikod_long_fix,
+                        damagedtool.egad_long_fix,
+                        damagedtool.masha_long_fix,
+                        damagedtool.katrapiler_long_fix,
+                      ],
+                    },
+                  ],
+                }}
+              />
+            </MDBox>
+          </Grid>
         </Grid>
-        {/* <Grid item xs={12} md={6} lg={3}>
-          <MDBox mb={3}>
-            <ComplexStatisticsCard
-              color="error"
-              icon="clear"
-              title="בקשות שנדחו ביממה האחרונה"
-              count={5}
-              percentage={{
-                color: "success",
-                label: `${new Date().toISOString().split("T")[0]}`,
-              }}
-            />
-          </MDBox>
-        </Grid> */}
       </Grid>
     </MDBox>
   );
@@ -305,19 +558,19 @@ const damagedtoolsDashbord = () => {
     <DashboardLayout>
       <DashboardNavbar />
       {(user.admin === "0" || user.admin === "4") && (
-      <MDButton
-        variant="gradient"
-        onClick={() => setToAddFile(true)}
-        // onClick={() => {
-        //   // setIsInfoPressed(true);
-        //   // setpressedID(hozla._id);
-        // }}
-        circular="true"
-        iconOnly="true"
-        size="medium"
-      >
-        <Icon>add</Icon>
-      </MDButton>
+        <MDButton
+          variant="gradient"
+          onClick={() => setToAddFile(true)}
+          // onClick={() => {
+          //   // setIsInfoPressed(true);
+          //   // setpressedID(hozla._id);
+          // }}
+          circular="true"
+          iconOnly="true"
+          size="medium"
+        >
+          <Icon>add</Icon>
+        </MDButton>
       )}
       {/* <DashboardHeader /> */}
       {dashbord()}
