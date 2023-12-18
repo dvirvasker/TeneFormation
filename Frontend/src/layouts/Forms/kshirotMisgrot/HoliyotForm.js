@@ -78,10 +78,10 @@ export default function HoliyaRequestForm() {
 
     date_need: new Date().toISOString(),
 
-    masha: "",
-    eged: "",
-    rapat: "",
-    hatal: "",
+    masha: 0,
+    eged: 0,
+    rapat: 0,
+    hatal: 0,
 
     error: false,
     successmsg: false,
@@ -271,11 +271,11 @@ export default function HoliyaRequestForm() {
           טופס חוליות עודכן{" "}
         </MDTypography>
 
-        <DialogContent>
+        {/* <DialogContent>
           <MDTypography variant="h4" fontWeight="medium" color="white" mt={1}>
             אישור
           </MDTypography>
-        </DialogContent>
+        </DialogContent> */}
       </MDBox>
     </Dialog>
   );

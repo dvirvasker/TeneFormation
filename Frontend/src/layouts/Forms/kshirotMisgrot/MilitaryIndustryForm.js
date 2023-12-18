@@ -79,16 +79,16 @@ export default function HoliyaRequestForm() {
 
     date_need: new Date().toISOString(),
 
-    ztakahim: "",
-    tvachOgdati: "",
-    egedTeneVeMerhavim: "",
-    matkaliyot: "",
-    atoda: "",
+    ztakahim: 0,
+    tvachOgdati: 0,
+    egedTeneVeMerhavim: 0,
+    matkaliyot: 0,
+    atoda: 0,
 
-    reservationCenters: "",
-    yachsam: "",
-    pakladVeMesayat: "",
-    unitsMatkaliyot: "",
+    reservationCenters: 0,
+    yachsam: 0,
+    pakladVeMesayat: 0,
+    unitsMatkaliyot: 0,
 
     error: false,
     successmsg: false,
@@ -335,11 +335,11 @@ export default function HoliyaRequestForm() {
           טופס אחזקה צבאית עודכן{" "}
         </MDTypography>
 
-        <DialogContent>
+        {/* <DialogContent>
           <MDTypography variant="h4" fontWeight="medium" color="white" mt={1}>
             אישור
           </MDTypography>
-        </DialogContent>
+        </DialogContent> */}
       </MDBox>
     </Dialog>
   );
