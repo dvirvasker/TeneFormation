@@ -1,3 +1,4 @@
+/* eslint-disable import/no-unresolved */
 /* eslint-disable react/no-unescaped-entities */
 /* eslint-disable react/no-array-index-key */
 /* eslint-disable react/function-component-definition */

@@ -53,6 +53,7 @@ import AdminManagementTable from "layouts/tables/userManagementTable";
 import Icon from "@mui/material/Icon";
 //my components
 // import AdminHome from "layouts/Forms/AdminHome";
+import MashkTech from "layouts/dashboard/mashkTeh";
 import NesoaShchikaDashbord from "layouts/dashboard/nesoaShchika";
 import Overview from "layouts/profile";
 import AboutPage from "views/aboutpage/AboutPage";
@@ -122,7 +123,7 @@ const AdminRoutes = [
     key: "mashkTech",
     icon: <Icon fontSize="small">supervisor_account</Icon>,
     route: "/mashkTech",
-    component: <Dashboard />,
+    component: <MashkTech />,
   },
   // {
   //   type: "collapseMulti",

@@ -1,3 +1,4 @@
+/* eslint-disable import/no-unresolved */
 /* eslint-disable no-underscore-dangle */
 /* eslint-disable no-plusplus */
 /* eslint-disable eqeqeq */
@@ -50,7 +51,7 @@ import CasualtiesFamilyTable from "layouts/tables/casualtiesFamilyTable";
 import profilesListData from "layouts/profile/data/profilesListData";
 
 // Images
-// import { HDate } from "@hebcal/core";
+import { HDate } from "@hebcal/core";
 import { Dialog, DialogContent, Icon, Switch } from "@mui/material";
 import homeDecor1 from "assets/images/home-decor-1.jpg";
 import homeDecor2 from "assets/images/home-decor-2.jpg";

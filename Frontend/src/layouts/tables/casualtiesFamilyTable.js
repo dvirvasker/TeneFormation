@@ -1,3 +1,4 @@
+/* eslint-disable import/no-unresolved */
 /* eslint-disable react/no-unescaped-entities */
 /* eslint-disable no-underscore-dangle */
 /* eslint-disable react/jsx-no-bind */
@@ -52,7 +53,7 @@ import HoliyaRequestForm from "layouts/Forms/HoliyaRequestForms/HoliyaRequestFor
 import EditUser from "layouts/authentication/editUser/editUser";
 import { Outlet, useParams } from "react-router-dom";
 import { CardBody, Col, Container, Form, FormGroup, FormText, Input, Label, Row } from "reactstrap";
-// import { HDate, months } from "@hebcal/core";
+import { HDate, months } from "@hebcal/core";
 
 const casualtiesFamilyTable = (props) => {
   const params = useParams();

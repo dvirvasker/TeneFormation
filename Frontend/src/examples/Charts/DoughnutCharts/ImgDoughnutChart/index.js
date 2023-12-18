@@ -1,3 +1,4 @@
+/* eslint-disable import/no-unresolved */
 /* eslint-disable react/default-props-match-prop-types */
 /* eslint-disable react/prop-types */
 /**
@@ -78,7 +79,7 @@ function ImgDoughnutChart({ icon, title, description, height, chart, donatImg })
                 src={donatImg}
                 style={{
                   position: "absolute",
-                  top: "55%",
+                  top: "60%",
                   left: "50%",
                   transform: "translate(-50%, -50%)",
                   width: "60px",
@@ -104,7 +105,7 @@ ImgDoughnutChart.defaultProps = {
   icon: { color: "mekatnar", component: "" },
   title: "",
   description: "",
-  height: "19.125rem",
+  height: "12.5rem",
   donatImg: "",
 };
 

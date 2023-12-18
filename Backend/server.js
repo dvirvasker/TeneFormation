@@ -107,6 +107,12 @@ app.use("/TapiTableApi/Hativa", Hativa);
 const Gdod = require("./routes/units/gdod");
 app.use("/TapiTableApi/Gdod", Gdod);
 
+const MashkTeh = require("./routes/mashkTeh/mashkTeh");
+app.use("/TapiTableApi/mashkTeh", MashkTeh);
+
+const MashkTehArchive = require("./routes/mashkTeh/mashkTehArchive");
+app.use("/TapiTableApi/mashkTehArchive", MashkTehArchive);
+
 //* file uploader Routes
 // upload files
 const fileuploaderRoutes = require("./routes/fileuploader/fileuploader");

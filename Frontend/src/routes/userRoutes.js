@@ -39,7 +39,7 @@ Coded by www.creative-tim.com
 */
 
 // Material Dashboard 2 React layouts
-
+import MashkTech from "layouts/dashboard/mashkTeh";
 import Dashboard from "layouts/dashboard/Tene/dashMain";
 import HomePage from "layouts/home";
 import CasualtiesFamilyTable from "layouts/tables/casualtiesFamilyTable";
@@ -83,7 +83,7 @@ const routes = [
     key: "mashkTech",
     icon: <Icon fontSize="small">supervisor_account</Icon>,
     route: "/mashkTech",
-    component: <Dashboard />,
+    component: <MashkTech />,
   },
   {
     type: "collapse",
