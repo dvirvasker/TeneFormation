@@ -50,6 +50,7 @@ const { user } = isAuthenticated();
 
 function Dashboard() {
   const [showButton, setShowButton] = useState(false);
+  const [holiyotDate, setHoliyotDate] = useState();
   const [maintenanceMilitary, setMaintenanceMilitary] = useState(false);
   const [militaryindustry, setMilitaryindustryData] = useState({
     ztakahim: "",
@@ -63,6 +64,7 @@ function Dashboard() {
     pakladVeMesayat: "",
     unitsMatkaliyot: "",
   });
+  const [militaryindustryDate, setmilitaryindustryDate] = useState();
   const [militarykshirot, setMmilitarykshirot] = useState(0);
   const [maintenanceCivil, setMaintenanceCivil] = useState(false);
   const [civilindustry, setCivilindustryData] = useState({
@@ -80,6 +82,7 @@ function Dashboard() {
     tosefetHozit: "",
     mifalimMerotakim: "",
   });
+  const [civilindustryDate, setcivilindustryDate] = useState();
   const [civilkshirot, setCivilkshirot] = useState(0);
   const [holiyot, setHoliyot] = useState(false);
   const [holiyotData, setHoliyotData] = useState({
@@ -89,18 +92,30 @@ function Dashboard() {
     hatal: "",
   });
 
-  const ksirotColor = (value) => {
+  const ksirotColor = (num) => {
+    const value = Math.round(num);
     let color = "";
-    if (value >= 0 && value <= 45) {
+    if (value >= 0 && value <= 59) {
       color = "error";
-    } else if (value > 45 && value < 70) {
+    } else if (value >= 60 && value <= 79) {
       color = "warning";
-    } else if (value > 70 && value <= 85) {
-      color = "info";
-    } else if (value > 85 && value <= 100) {
+    } else if (value >= 80 && value <= 100) {
       color = "success";
     }
     return [color];
+  };
+
+  const dateUpdate = (date1, date2, date3) => {
+    let newestDate = date1;
+
+    if (date2 > newestDate) {
+      newestDate = date2;
+    }
+
+    if (date3 > newestDate) {
+      newestDate = date3;
+    }
+    return `${newestDate.slice(0, 10)} ${newestDate.slice(11, 16)}`;
   };
 
   const addMaintenanceMilitaryFile = () => (
@@ -160,6 +175,12 @@ function Dashboard() {
       ) : null}
 
       <MDBox py={3}>
+        {(holiyotDate || civilindustryDate || militaryindustryDate) && (
+          <MDTypography variant="h6" textGradient color="secondary">
+            עדכון אחרון:
+            {dateUpdate(holiyotDate, civilindustryDate, militaryindustryDate)}
+          </MDTypography>
+        )}
         <MDBox bgColor="light" borderRadius="lg" variant="gradient" opacity={3} p={3}>
           <Grid container spacing={3}>
             <Grid item xs={12} md={6} lg={3}>
@@ -384,6 +405,7 @@ function Dashboard() {
             rapat: response.data.rapat,
             hatal: response.data.hatal,
           });
+          setHoliyotDate(response.data.date_update);
         }
       })
       .catch((error) => {
@@ -414,6 +436,7 @@ function Dashboard() {
             response.data.matkaliyot +
             response.data.atoda;
           setMmilitarykshirot(kshirot / 5);
+          setmilitaryindustryDate(response.data.date_update);
         }
       })
       .catch((error) => {
@@ -450,6 +473,7 @@ function Dashboard() {
             response.data.masha +
             response.data.maharas;
           setCivilkshirot(kshirot / 8);
+          setcivilindustryDate(response.data.date_update);
         }
       })
       .catch((error) => {

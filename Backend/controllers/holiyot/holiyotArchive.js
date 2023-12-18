@@ -23,7 +23,7 @@ exports.read = async (req, res) => {
 exports.create = (req, res) => {
   console.log(req.body);
   const personalnumber = req.body.personalnumber;
-  const date_need = req.body.date_need;
+  const date_update = req.body.date_update;
   const eged = req.body.eged;
   const hatal = req.body.hatal;
   const masha = req.body.masha;
@@ -31,7 +31,7 @@ exports.create = (req, res) => {
 
   const holiyot = new Holiyot({
     personalnumber,
-    date_need,
+    date_update,
     eged,
     hatal,
     masha,
@@ -52,7 +52,7 @@ exports.update = (req, res) => {
   console.log(req.body);
   Holiyot.findById(req.params.id).then((request) => {
     request.personalnumber = req.body.personalnumber;
-    request.date_need = req.body.date_need;
+    request.date_update = req.body.date_update;
     request.eged = req.body.eged;
     request.hatal = req.body.hatal;
     request.masha = req.body.masha;

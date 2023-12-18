@@ -77,7 +77,7 @@ export default function HoliyaRequestForm() {
     personalnumber: user.personalnumber,
     urgent: false,
 
-    date_need: new Date().toISOString(),
+    date_update: new Date().toISOString(),
 
     ztakahim: 0,
     tvachOgdati: 0,
@@ -110,15 +110,14 @@ export default function HoliyaRequestForm() {
     setData({ ...data, [evt.target.name]: value });
   }
 
-  const ksirotColor = (value) => {
+  const ksirotColor = (num) => {
+    const value = Math.round(num);
     let color = "";
-    if (value >= 0 && value <= 45) {
+    if (value >= 0 && value <= 59) {
       color = "error";
-    } else if (value > 45 && value < 70) {
+    } else if (value >= 60 && value <= 79) {
       color = "warning";
-    } else if (value > 70 && value <= 85) {
-      color = "info";
-    } else if (value > 85 && value <= 100) {
+    } else if (value >= 80 && value <= 100) {
       color = "success";
     }
     return [color];
@@ -172,7 +171,7 @@ export default function HoliyaRequestForm() {
       ErrorReason.push("יחידות מטכ''ליות לא תקין");
     }
 
-    if (!data.date_need) {
+    if (!data.date_update) {
       flag = false;
       ErrorReason.push(" תאריך ריק ");
     }
@@ -213,7 +212,7 @@ export default function HoliyaRequestForm() {
       unitsMatkaliyot: data.unitsMatkaliyot,
 
       personalnumber: data.personalnumber,
-      date_need: data.date_need,
+      date_update: data.date_update,
     };
 
     console.log(checkData);

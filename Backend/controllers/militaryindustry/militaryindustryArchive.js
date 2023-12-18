@@ -23,7 +23,7 @@ exports.read = async (req, res) => {
 exports.create = (req, res) => {
   console.log(req.body);
   const personalnumber = req.body.personalnumber;
-  const date_need = req.body.date_need;
+  const date_update = req.body.date_update;
   const ztakahim = req.body.ztakahim;
   const tvachOgdati = req.body.tvachOgdati;
   const egedTeneVeMerhavim = req.body.egedTeneVeMerhavim;
@@ -36,7 +36,7 @@ exports.create = (req, res) => {
 
   const militaryindustry = new Militaryindustry({
     personalnumber,
-    date_need,
+    date_update,
     ztakahim,
     tvachOgdati,
     egedTeneVeMerhavim,
@@ -62,7 +62,7 @@ exports.update = (req, res) => {
   console.log(req.body);
   Militaryindustry.findById(req.params.id).then((request) => {
     request.personalnumber = req.body.personalnumber;
-    request.date_need = req.body.date_need;
+    request.date_update = req.body.date_update;
 
     request.ztakahim = req.body.ztakahim;
     request.tvachOgdati = req.body.tvachOgdati;

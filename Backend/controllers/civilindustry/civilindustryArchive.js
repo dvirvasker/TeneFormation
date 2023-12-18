@@ -23,7 +23,7 @@ exports.read = async (req, res) => {
 exports.create = (req, res) => {
   console.log(req.body);
   const personalnumber = req.body.personalnumber;
-  const date_need = req.body.date_need;
+  const date_update = req.body.date_update;
 
   const batashVeKravi = req.body.batashVeKravi;
   const trucksAndMinhala = req.body.trucksAndMinhala;
@@ -40,7 +40,7 @@ exports.create = (req, res) => {
 
   const civilindustry = new Civilindustry({
     personalnumber,
-    date_need,
+    date_update,
     batashVeKravi,
     trucksAndMinhala,
     ztmaVeMi,
@@ -70,7 +70,7 @@ exports.update = (req, res) => {
   console.log(req.body);
   Civilindustry.findById(req.params.id).then((request) => {
     request.personalnumber = req.body.personalnumber;
-    request.date_need = req.body.date_need;
+    request.date_update = req.body.date_update;
 
     request.batashVeKravi = req.body.batashVeKravi;
     request.trucksAndMinhala = req.body.trucksAndMinhala;

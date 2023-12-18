@@ -5,7 +5,7 @@ const { ObjectId } = mongoose.Schema;
 const militaryindustrySchema = new mongoose.Schema(
   {
     personalnumber: { type: String },
-    date_need: { type: Date, default: new Date() },
+    date_update: { type: Date, default: new Date() },
     ztakahim: { type: Number, default: 0 },
     tvachOgdati: { type: Number, default: 0 },
     egedTeneVeMerhavim: { type: Number, default: 0 },

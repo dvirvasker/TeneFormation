@@ -77,7 +77,7 @@ export default function HoliyaRequestForm() {
     personalnumber: user.personalnumber,
     urgent: false,
 
-    date_need: new Date().toISOString(),
+    date_update: new Date().toISOString(),
 
     batashVeKravi: 0,
     trucksAndMinhala: 0,
@@ -182,7 +182,7 @@ export default function HoliyaRequestForm() {
       ErrorReason.push("מפעלים מרותקים לא תקין");
     }
 
-    if (!data.date_need) {
+    if (!data.date_update) {
       flag = false;
       ErrorReason.push(" תאריך ריק ");
     }
@@ -226,7 +226,7 @@ export default function HoliyaRequestForm() {
       mifalimMerotakim: data.mifalimMerotakim,
 
       personalnumber: data.personalnumber,
-      date_need: data.date_need,
+      date_update: data.date_update,
     };
 
     console.log(checkData);
@@ -281,15 +281,14 @@ export default function HoliyaRequestForm() {
   const handleCloseLoadingModal = () => {
     setData({ ...data, loading: false });
   };
-  const ksirotColor = (value) => {
+  const ksirotColor = (num) => {
+    const value = Math.round(num);
     let color = "";
-    if (value >= 0 && value <= 45) {
+    if (value >= 0 && value <= 59) {
       color = "error";
-    } else if (value > 45 && value < 70) {
+    } else if (value >= 60 && value <= 79) {
       color = "warning";
-    } else if (value > 70 && value <= 85) {
-      color = "info";
-    } else if (value > 85 && value <= 100) {
+    } else if (value >= 80 && value <= 100) {
       color = "success";
     }
     return [color];
