@@ -80,23 +80,23 @@ const damagedtoolsDashbord = () => {
   const [today, setToday] = useState(new Date());
   const [damagedtool, setDamagedtool] = useState([]);
 
-  const [alltrained, setAlltrained] = useState();
-  const [alltreatment, setAlltreatment] = useState();
-  const [allshutdown, setAllshutdown] = useState();
-  const [allrescue, setAllrescue] = useState();
+  const [alltrained, setAlltrained] = useState(0);
+  const [alltreatment, setAlltreatment] = useState(0);
+  const [allshutdown, setAllshutdown] = useState(0);
+  const [allrescue, setAllrescue] = useState(0);
 
-  const [untiltank, setUntiltank] = useState();
-  const [untilmalar, setUntilmalar] = useState();
-  const [untilnamer, setUntilnamer] = useState();
-  const [untildahfor, setUntildahfor] = useState();
-  const [untilhasz, setUntilhasz] = useState();
-  const [untiltrained, setUntiltrained] = useState();
+  const [untiltank, setUntiltank] = useState(0);
+  const [untilmalar, setUntilmalar] = useState(0);
+  const [untilnamer, setUntilnamer] = useState(0);
+  const [untildahfor, setUntildahfor] = useState(0);
+  const [untilhasz, setUntilhasz] = useState(0);
+  const [untiltrained, setUntiltrained] = useState(0);
 
-  const [fromtank, setFromtank] = useState();
-  const [frommalar, setFrommalar] = useState();
-  const [fromnamer, setFromnamer] = useState();
-  const [fromdahfor, setFromdahfor] = useState();
-  const [fromhasz, setFromhasz] = useState();
+  const [fromtank, setFromtank] = useState(0);
+  const [frommalar, setFrommalar] = useState(0);
+  const [fromnamer, setFromnamer] = useState(0);
+  const [fromdahfor, setFromdahfor] = useState(0);
+  const [fromhasz, setFromhasz] = useState(0);
   const [fromtrained, setFromtrained] = useState();
 
   useEffect(() => {
@@ -205,6 +205,19 @@ const damagedtoolsDashbord = () => {
     }
   }, [num]);
 
+  const ksirotColor = (trained, tank, malar, namer, dahfor, hasz) => {
+    let sum = (trained * 100) / (tank + malar + namer + dahfor + hasz);
+    let color = "";
+    if (sum >= 0 && sum <= 59) {
+      color = "#D80032";
+    } else if (sum >= 60 && sum <= 79) {
+      color = "#FFE382";
+    } else if (sum >= 80 && sum <= 100) {
+      color = "#65B741";
+    }
+    return color;
+  };
+
   const addFile = () => (
     <Dialog
       px={5}
@@ -293,7 +306,18 @@ const damagedtoolsDashbord = () => {
                 <>
                   <Row>
                     <Col>
-                      <h1 style={{ color: "#FFE382" }}>
+                      <h1
+                        style={{
+                          color: ksirotColor(
+                            untiltrained,
+                            untiltank,
+                            untilmalar,
+                            untilnamer,
+                            untildahfor,
+                            untilhasz
+                          ),
+                        }}
+                      >
                         {(
                           (untiltrained * 100) /
                           (untiltank + untilmalar + untilnamer + untildahfor + untilhasz)
@@ -360,7 +384,18 @@ const damagedtoolsDashbord = () => {
                 <>
                   <Row>
                     <Col>
-                      <h1 style={{ color: "#FFE382" }}>
+                      <h1
+                        style={{
+                          color: ksirotColor(
+                            fromtrained,
+                            fromtank,
+                            frommalar,
+                            fromnamer,
+                            fromdahfor,
+                            fromhasz
+                          ),
+                        }}
+                      >
                         {(
                           (fromtrained * 100) /
                           (fromtank + frommalar + fromnamer + fromdahfor + fromhasz)
