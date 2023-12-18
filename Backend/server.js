@@ -107,6 +107,13 @@ app.use("/TapiTableApi/Hativa", Hativa);
 const Gdod = require("./routes/units/gdod");
 app.use("/TapiTableApi/Gdod", Gdod);
 
+
+const MashkTeh = require("./routes/mashkTeh/mashkTeh");
+app.use("/TapiTableApi/mashkTeh", MashkTeh);
+
+const MashkTehArchive = require("./routes/mashkTeh/mashkTehArchive");
+app.use("/TapiTableApi/mashkTehArchive", MashkTehArchive);
+
 const Holiyot = require("./routes/holiyot/holiyot");
 app.use("/TapiTableApi/Holiyot", Holiyot);
 const HoliyotArchive = require("./routes/holiyot/holiyotArchive");
@@ -121,6 +128,7 @@ const Civilindustry = require("./routes/civilindustry/civilindustry");
 app.use("/TapiTableApi/Civilindustry", Civilindustry);
 const CivilindustryArchive = require("./routes/civilindustry/civilindustryArchive");
 app.use("/TapiTableApi/CivilindustryArchive", CivilindustryArchive);
+
 
 //* file uploader Routes
 // upload files

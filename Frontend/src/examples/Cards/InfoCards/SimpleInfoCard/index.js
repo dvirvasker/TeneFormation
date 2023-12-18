@@ -1,3 +1,4 @@
+/* eslint-disable import/no-unresolved */
 /**
 =========================================================
 * Material Dashboard 2 React - v2.1.0
@@ -46,14 +47,14 @@ function SimpleInfoCard({ color, icon, title, description, value }) {
           </MDBox>
         )}
       </MDBox>
-      <MDBox pb={2} px={1} textAlign="center" lineHeight={1.25}>
+      <MDBox pb={1} px={1} textAlign="center" lineHeight={1}>
         {value && (
           <MDTypography variant="h5" fontWeight="medium">
             {value}
           </MDTypography>
         )}
         {description && !value ? null : <Divider />}
-        <MDTypography variant="h6" fontWeight="medium" textTransform="capitalize">
+        <MDTypography variant="h6" fontWeight="large" textTransform="capitalize">
           {title}
         </MDTypography>
         {description && (
