@@ -317,10 +317,10 @@ function Overview(props) {
         // setReportData(response.data);
         setProfile(response.data);
         if (response.data.date_death_heb != "") {
-          const inputDate = new Date(response.data.date_death_heb);
-          const hebcalDate = new HDate(inputDate);
-          // console.log(hebcalDate.renderGematriya());
-          const hebrewDate = hebcalDate.renderGematriya();
+          // const inputDate = new Date(response.data.date_death_heb);
+          // const hebcalDate = new HDate(inputDate);
+          // // console.log(hebcalDate.renderGematriya());
+          // const hebrewDate = hebcalDate.renderGematriya();
           // console.log(hebrewDate);
 
           setProfileHeaderData([
@@ -384,7 +384,7 @@ function Overview(props) {
             { label: "שכול מרובה", value: response.data.bereavement },
 
             { label: "תאריך פטירה", value: response.data.date_death },
-            { label: "תאריך פטירה עברי", value: hebrewDate },
+            { label: "תאריך פטירה עברי", value: response.data.date_death },
 
             {
               label: "נסיבות נפילה ראשי",

@@ -77,7 +77,7 @@ const damagedtoolsDashbord = () => {
   const [num, setNum] = useState("");
   const { user } = isAuthenticated();
 
-  const [today, setToday] = useState(new Date());
+  const [update, setUpdate] = useState();
   const [damagedtool, setDamagedtool] = useState([]);
 
   const [alltrained, setAlltrained] = useState(0);
@@ -97,7 +97,7 @@ const damagedtoolsDashbord = () => {
   const [fromnamer, setFromnamer] = useState(0);
   const [fromdahfor, setFromdahfor] = useState(0);
   const [fromhasz, setFromhasz] = useState(0);
-  const [fromtrained, setFromtrained] = useState();
+  const [fromtrained, setFromtrained] = useState(0);
 
   useEffect(() => {
     axios
@@ -198,6 +198,8 @@ const damagedtoolsDashbord = () => {
               response.data[0].from_timron_dahfor_trained +
               response.data[0].from_timron_hasz_trained
           );
+         setUpdate(response.data[0].updatedAt);
+
         })
         .catch((error) => {
           console.log(error);
@@ -235,6 +237,11 @@ const damagedtoolsDashbord = () => {
   );
   const dashbord = () => (
     <MDBox py={1.5}>
+      {update  && 
+      <MDTypography variant="h6" textGradient color="dark">
+          עדכון אחרון:{update.slice(0,10)} {update.slice(11,16)}
+        </MDTypography>
+      }
       <MDBox mb={4}>
         <MDTypography variant="h3" fontWeight="medium" textGradient color="mekatnar">
           כלים פגועים
