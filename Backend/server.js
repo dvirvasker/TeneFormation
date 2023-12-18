@@ -127,6 +127,12 @@ app.use("/TapiTableApi/CivilindustryArchive", CivilindustryArchive);
 const fileuploaderRoutes = require("./routes/fileuploader/fileuploader");
 app.use("/TapiTableApi", fileuploaderRoutes);
 
+const damagedtools = require("./routes/damagedtools/damagedtools");
+app.use("/TapiTableApi/damagedtools", damagedtools);
+
+const archiveddamagedtools = require("./routes/damagedtools/archiveddamagedtools");
+app.use("/TapiTableApi/archiveddamagedtools", archiveddamagedtools);
+
 //! ----------------- nodemailer --------------------
 // app.use(express.static(path.join(__dirname, "./public")));
 // app.post("/TapiTableApi/sendemail", (req, res) => {

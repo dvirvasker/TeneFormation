@@ -44,6 +44,7 @@ Coded by www.creative-tim.com
 // import SystemAlerts from "layouts/SystemAlerts";
 import Dashboard from "layouts/dashboard/Tene/dashMain";
 import KshirotMisgrot from "layouts/dashboard/kshirotMisgrot";
+import Pagedamagedtools from "layouts/dashboard/damagedtools";
 import HomePage from "layouts/home";
 // import RequiredProjects from "layouts/requiedProjects";
 import CasualtiesFamilyTable from "layouts/tables/casualtiesFamilyTable";
@@ -54,6 +55,7 @@ import AdminManagementTable from "layouts/tables/userManagementTable";
 import Icon from "@mui/material/Icon";
 //my components
 // import AdminHome from "layouts/Forms/AdminHome";
+import NesoaShchikaDashbord from "layouts/dashboard/nesoaShchika";
 import Overview from "layouts/profile";
 import AboutPage from "views/aboutpage/AboutPage";
 // import Error404 from "views/Error404";
@@ -155,7 +157,7 @@ const AdminRoutes = [
     key: "damegedTools",
     icon: <Icon fontSize="small">car_crash</Icon>,
     route: "/damegedTools",
-    component: <Dashboard />,
+    component: <Pagedamagedtools />,
   },
   {
     type: "collapse",
@@ -163,7 +165,7 @@ const AdminRoutes = [
     key: "nesoaShchika",
     icon: <Icon fontSize="small">handyman</Icon>,
     route: "/nesoaShchika",
-    component: <Dashboard />,
+    component: <NesoaShchikaDashbord />,
   },
   {
     type: "collapse",
