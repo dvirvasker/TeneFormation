@@ -50,6 +50,7 @@ import AdminManagementTable from "layouts/tables/userManagementTable";
 import Icon from "@mui/material/Icon";
 //my components
 import AboutPage from "views/aboutpage/AboutPage";
+import Pagedamagedtools from "layouts/dashboard/damagedtools";
 // import Error404 from "views/Error404";
 
 const routes = [
@@ -91,7 +92,7 @@ const routes = [
     key: "damegedTools",
     icon: <Icon fontSize="small">car_crash</Icon>,
     route: "/damegedTools",
-    component: <Dashboard />,
+    component: <Pagedamagedtools />,
   },
   {
     type: "collapse",

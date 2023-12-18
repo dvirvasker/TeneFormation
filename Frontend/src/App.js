@@ -251,7 +251,7 @@ export default function App() {
                       ? AdminRoutes
                       : user.user.admin === "1"
                       ? UserRoutes
-                      : SemiAdminRoutes
+                      : UserRoutes
                   }
                   onMouseEnter={handleOnMouseEnter}
                   onMouseLeave={handleOnMouseLeave}
@@ -318,14 +318,14 @@ export default function App() {
                     <Route path=":id" element={<EditUser />} />
                   </Route> */}
 
-                  <Route path="/soldiersKeva/profile/">
+                  {/* <Route path="/soldiersKeva/profile/">
                     <Route path=":id" element={<SoldierKevaFormDB />} />
                   </Route>
 
                   <Route path="/soldiersHalal/profile/">
                     <Route path=":id" element={<SoldierHalalFormDB />} />
                   </Route>
-
+ */}
                   <Route path="/Error404" element={<Error404 />} />
                   <Route path="/" element={<Navigate to="/dashboard" />} />
                   <Route path="*" element={<Error404 />} />

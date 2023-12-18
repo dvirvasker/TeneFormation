@@ -43,6 +43,8 @@ Coded by www.creative-tim.com
 
 // import SystemAlerts from "layouts/SystemAlerts";
 import Dashboard from "layouts/dashboard/Tene/dashMain";
+import KshirotMisgrot from "layouts/dashboard/kshirotMisgrot";
+import Pagedamagedtools from "layouts/dashboard/damagedtools";
 import HomePage from "layouts/home";
 // import RequiredProjects from "layouts/requiedProjects";
 import CasualtiesFamilyTable from "layouts/tables/casualtiesFamilyTable";
@@ -82,7 +84,7 @@ const AdminRoutes = [
     key: "kshirotMisgrot",
     icon: <Icon fontSize="small">build</Icon>,
     route: "/kshirotMisgrot",
-    component: <Dashboard />,
+    component: <KshirotMisgrot />,
   },
   // {
   //   type: "collapseMulti",
@@ -156,7 +158,7 @@ const AdminRoutes = [
     key: "damegedTools",
     icon: <Icon fontSize="small">car_crash</Icon>,
     route: "/damegedTools",
-    component: <Dashboard />,
+    component: <Pagedamagedtools />,
   },
   {
     type: "collapse",

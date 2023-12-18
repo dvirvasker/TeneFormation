@@ -107,16 +107,39 @@ app.use("/TapiTableApi/Hativa", Hativa);
 const Gdod = require("./routes/units/gdod");
 app.use("/TapiTableApi/Gdod", Gdod);
 
+
 const MashkTeh = require("./routes/mashkTeh/mashkTeh");
 app.use("/TapiTableApi/mashkTeh", MashkTeh);
 
 const MashkTehArchive = require("./routes/mashkTeh/mashkTehArchive");
 app.use("/TapiTableApi/mashkTehArchive", MashkTehArchive);
 
+const Holiyot = require("./routes/holiyot/holiyot");
+app.use("/TapiTableApi/Holiyot", Holiyot);
+const HoliyotArchive = require("./routes/holiyot/holiyotArchive");
+app.use("/TapiTableApi/HoliyotArchive", HoliyotArchive);
+
+const Militaryindustry = require("./routes/militaryindustry/militaryindustry");
+app.use("/TapiTableApi/Militaryindustry", Militaryindustry);
+const MilitaryindustryArchive = require("./routes/militaryindustry/militaryindustryArchive");
+app.use("/TapiTableApi/MilitaryindustryArchive", MilitaryindustryArchive);
+
+const Civilindustry = require("./routes/civilindustry/civilindustry");
+app.use("/TapiTableApi/Civilindustry", Civilindustry);
+const CivilindustryArchive = require("./routes/civilindustry/civilindustryArchive");
+app.use("/TapiTableApi/CivilindustryArchive", CivilindustryArchive);
+
+
 //* file uploader Routes
 // upload files
 const fileuploaderRoutes = require("./routes/fileuploader/fileuploader");
 app.use("/TapiTableApi", fileuploaderRoutes);
+
+const damagedtools = require("./routes/damagedtools/damagedtools");
+app.use("/TapiTableApi/damagedtools", damagedtools);
+
+const archiveddamagedtools = require("./routes/damagedtools/archiveddamagedtools");
+app.use("/TapiTableApi/archiveddamagedtools", archiveddamagedtools);
 
 //! ----------------- nodemailer --------------------
 // app.use(express.static(path.join(__dirname, "./public")));
