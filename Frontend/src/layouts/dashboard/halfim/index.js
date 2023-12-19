@@ -51,19 +51,59 @@ const { user } = isAuthenticated();
 function Dashboard() {
   const [halfimDate, setHalfimDate] = useState("1900-01-01T00:01");
   const [halfimData, setHalfimData] = useState({
-    ztakahim: "",
-    tvachOgdati: "",
-    egedTeneVeMerhavim: "",
-    matkaliyot: "",
-    atoda: "",
+    mk4Number: 0,
+    malarGinsNumber: 0,
+    mk3Number: 0,
+    namerNumber: 0,
+    pumaNumber: 0,
+    achzaritNumber: 0,
+    dahporimNumber: 0,
+    tomatNumber: 0,
+    hamerNumber: 0,
+    s3ramahHalfim: 0,
+    tomatHalfim: 0,
+    s3ramahKshirot: 0,
+    trucks: 0,
 
-    reservationCenters: "",
-    yachsam: "",
-    pakladVeMesayat: "",
-    unitsMatkaliyot: "",
+    itemsInStockZero: 0,
+
+    ogda162: 0,
+    ogda36: 0,
+    ogda252: 0,
+    ogda143: 0,
+    ogda98: 0,
+
+    drishotDarom: 0,
+    dhiyotDarom: 0,
+    nipukimDarom: 0,
+    drishotZtafon: 0,
+    dhiyotZtafon: 0,
+    nipukimZtafon: 0,
+
+    merkavamk4Text: "",
+    merkavamk3Text: "",
+    tomatText: "",
+    ginsText: "",
+    namerText: "",
+    pumaText: "",
+    achzaritText: "",
+    dahpurText: "",
   });
 
   const [halfim, setHalfim] = useState(false);
+
+  const hanztlatHalfim = Number(halfimData.tomatHalfim) + Number(halfimData.s3ramahHalfim);
+  const hahzaraLekshirot = Number(halfimData.trucks) + Number(halfimData.s3ramahKshirot);
+  const sumItems =
+    Number(halfimData.mk4Number) +
+    Number(halfimData.malarGinsNumber) +
+    Number(halfimData.mk3Number) +
+    Number(halfimData.namerNumber) +
+    Number(halfimData.pumaNumber) +
+    Number(halfimData.achzaritNumber) +
+    Number(halfimData.dahporimNumber) +
+    Number(halfimData.tomatNumber) +
+    Number(halfimData.hamerNumber);
 
   const ksirotColor = (num) => {
     const value = Math.round(num);
@@ -122,22 +162,22 @@ function Dashboard() {
           <Grid container sx={{ justifyContent: "space-evenly" }} spacing={2}>
             <Grid item xs={6} md={4} lg={2}>
               <MDBox mb={1}>
-                <SimpleInfoCard title="סך כלים עומדים על ח''ח" value="76" />
+                <SimpleInfoCard title="סך כלים עומדים על ח''ח" value={sumItems} />
               </MDBox>
             </Grid>
             <Grid item xs={6} md={4} lg={2}>
               <MDBox mb={1}>
-                <SimpleInfoCard title="פריטים במלאי 0" value="32" />
+                <SimpleInfoCard title="פריטים במלאי 0" value={halfimData.itemsInStockZero} />
               </MDBox>
             </Grid>
             <Grid item xs={6} md={4} lg={2}>
               <MDBox mb={1}>
-                <SimpleInfoCard title="כלים ששימשו להנצלת חלפים" value="65" />
+                <SimpleInfoCard title="כלים ששימשו להנצלת חלפים" value={hanztlatHalfim} />
               </MDBox>
             </Grid>
             <Grid item xs={6} md={4} lg={2}>
               <MDBox mb={1}>
-                <SimpleInfoCard title="כלים שהוחזרו מבלוק 2" value="66" />
+                <SimpleInfoCard title="כלים שהוחזרו מבלוק 2" value={hahzaraLekshirot} />
               </MDBox>
             </Grid>
           </Grid>
@@ -167,7 +207,17 @@ function Dashboard() {
                     {
                       label: "אחוז",
                       color: "mekatnar",
-                      data: [76, 76, 67, 56, 65, 76, 69, 52, 15],
+                      data: [
+                        halfimData.mk4Number,
+                        halfimData.malarGinsNumber,
+                        halfimData.mk3Number,
+                        halfimData.namerNumber,
+                        halfimData.pumaNumber,
+                        halfimData.achzaritNumber,
+                        halfimData.dahporimNumber,
+                        halfimData.tomatNumber,
+                        halfimData.hamerNumber,
+                      ],
                     },
                   ],
                 }}
@@ -184,7 +234,13 @@ function Dashboard() {
                     {
                       label: "כמות",
                       color: "dark",
-                      data: [52, 56, 87, 23, 43],
+                      data: [
+                        halfimData.ogda162,
+                        halfimData.ogda36,
+                        halfimData.ogda252,
+                        halfimData.ogda143,
+                        halfimData.ogda98,
+                      ],
                     },
                   ],
                 }}
@@ -210,35 +266,35 @@ function Dashboard() {
                   rows: [
                     {
                       platform: "מרכבה ס 4",
-                      textArea: "Data Coordiator",
+                      textArea: halfimData.merkavamk4Text === "" ? "-" : halfimData.merkavamk4Text,
                     },
                     {
                       platform: "מרכבה ס3",
-                      textArea: "Payment Adjustment Coordinator",
+                      textArea: halfimData.merkavamk3Text === "" ? "-" : halfimData.merkavamk3Text,
                     },
                     {
                       platform: "תומת",
-                      textArea: "Administrative Officer",
+                      textArea: halfimData.tomatText === "" ? "-" : halfimData.tomatText,
                     },
                     {
                       platform: "גינס",
-                      textArea: "Help Desk Technician",
+                      textArea: halfimData.ginsText === "" ? "-" : halfimData.ginsText,
                     },
                     {
                       platform: "נמר",
-                      textArea: "Help Desk Technician",
+                      textArea: halfimData.namerText === "" ? "-" : halfimData.namerText,
                     },
                     {
                       platform: "פומה",
-                      textArea: "Account Representative II",
+                      textArea: halfimData.pumaText === "" ? "-" : halfimData.pumaText,
                     },
                     {
                       platform: "אכזרית",
-                      textArea: "Professor",
+                      textArea: halfimData.achzaritText === "" ? "-" : halfimData.achzaritText,
                     },
                     {
                       platform: "דחפור",
-                      textArea: "Design Engineer",
+                      textArea: halfimData.dahpurText === "" ? "-" : halfimData.dahpurText,
                     },
                   ],
                 }}
@@ -256,11 +312,15 @@ function Dashboard() {
                   title="פד''ם"
                   description=""
                   chart={{
-                    labels: ["V", "X"],
+                    labels: ["דרישות", "דחיות", "ניפוקים"],
                     datasets: {
                       label: "Projects",
-                      backgroundColors: ["error", "light"],
-                      data: [90, 100 - 90, 78],
+                      backgroundColors: ["info", "error", "success"],
+                      data: [
+                        halfimData.drishotDarom,
+                        halfimData.dhiyotDarom,
+                        halfimData.nipukimDarom,
+                      ],
                     },
                   }}
                   donatImg={Img3}
@@ -275,11 +335,15 @@ function Dashboard() {
                   title="פצ''ן"
                   description=""
                   chart={{
-                    labels: ["V", "X"],
+                    labels: ["דרישות", "דחיות", "ניפוקים"],
                     datasets: {
                       label: "Projects",
-                      backgroundColors: ["error", "light"],
-                      data: [90, 100 - 90, 72],
+                      backgroundColors: ["info", "error", "success"],
+                      data: [
+                        halfimData.drishotZtafon,
+                        halfimData.dhiyotZtafon,
+                        halfimData.nipukimZtafon,
+                      ],
                     },
                   }}
                   donatImg={Img2}
@@ -293,17 +357,53 @@ function Dashboard() {
   );
 
   useEffect(async () => {
-    // await axios
-    //   .get(`http://localhost:5000/TapiTableApi/Holiyot/`)
-    //   .then(async (response) => {
-    //     console.log(response.data);
-    //     if (response.data !== null) {
-    //       setHalfimDate(response.data.date_update);
-    //     }
-    //   })
-    //   .catch((error) => {
-    //     console.error(error);
-    //   });
+    await axios
+      .get(`http://localhost:5000/TapiTableApi/Halfim/`)
+      .then(async (response) => {
+        console.log(response.data);
+        if (response.data !== null) {
+          setHalfimData({
+            ...halfimData,
+            mk4Number: response.data.mk4Number,
+            malarGinsNumber: response.data.malarGinsNumber,
+            mk3Number: response.data.mk3Number,
+            namerNumber: response.data.namerNumber,
+            pumaNumber: response.data.pumaNumber,
+            achzaritNumber: response.data.achzaritNumber,
+            dahporimNumber: response.data.dahporimNumber,
+            tomatNumber: response.data.tomatNumber,
+            hamerNumber: response.data.hamerNumber,
+            s3ramahHalfim: response.data.s3ramahHalfim,
+            tomatHalfim: response.data.tomatHalfim,
+            s3ramahKshirot: response.data.s3ramahKshirot,
+            trucks: response.data.trucks,
+            itemsInStockZero: response.data.itemsInStockZero,
+            ogda162: response.data.ogda162,
+            ogda36: response.data.ogda36,
+            ogda252: response.data.ogda252,
+            ogda143: response.data.ogda143,
+            ogda98: response.data.ogda98,
+            drishotDarom: response.data.drishotDarom,
+            dhiyotDarom: response.data.dhiyotDarom,
+            nipukimDarom: response.data.nipukimDarom,
+            drishotZtafon: response.data.drishotZtafon,
+            dhiyotZtafon: response.data.dhiyotZtafon,
+            nipukimZtafon: response.data.nipukimZtafon,
+            merkavamk4Text: response.data.merkavamk4Text,
+            merkavamk3Text: response.data.merkavamk3Text,
+            tomatText: response.data.tomatText,
+            ginsText: response.data.ginsText,
+            namerText: response.data.namerText,
+            pumaText: response.data.pumaText,
+            achzaritText: response.data.achzaritText,
+            dahpurText: response.data.dahpurText,
+          });
+          setHalfimDate(response.data.date_update);
+        }
+      })
+      .catch((error) => {
+        console.error(error);
+      });
   }, []);
 
   return (

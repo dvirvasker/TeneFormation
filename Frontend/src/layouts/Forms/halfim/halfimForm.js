@@ -244,47 +244,47 @@ export default function HoliyaRequestForm() {
     console.log(checkData);
     console.log(requestData);
     console.log(archiveData);
-    // axios
-    //   .post(`http://localhost:5000/TapiTableApi/Civilindustry/${checkData}`, requestData)
-    //   .then((response) => {
-    //     // toast.success(`הטופס נשלח בהצלחה`);
-    //     console.log(response.data);
-    //     if (checkData === "update") {
-    //       axios
-    //         .post(`http://localhost:5000/TapiTableApi/CivilindustryArchive/add`, archiveData)
-    //         .then((res) => {
-    //           // toast.success(`הטופס נשלח בהצלחה`);
-    //           console.log(res.data);
-    //         })
-    //         .catch((error) => {
-    //           // console.log(error);
-    //           setData({
-    //             ...data,
-    //             errortype: error.response,
-    //             loading: false,
-    //             error: true,
-    //             NavigateToReferrer: false,
-    //           });
-    //         });
-    //     }
-    //     setData({
-    //       ...data,
-    //       loading: false,
-    //       error: false,
-    //       successmsg: true,
-    //       NavigateToReferrer: true,
-    //     });
-    //   })
-    //   .catch((error) => {
-    //     // console.log(error);
-    //     setData({
-    //       ...data,
-    //       errortype: error.response,
-    //       loading: false,
-    //       error: true,
-    //       NavigateToReferrer: false,
-    //     });
-    //   });
+    axios
+      .post(`http://localhost:5000/TapiTableApi/Halfim/${checkData}`, requestData)
+      .then((response) => {
+        // toast.success(`הטופס נשלח בהצלחה`);
+        console.log(response.data);
+        if (checkData === "update") {
+          axios
+            .post(`http://localhost:5000/TapiTableApi/HalfimArchive/add`, archiveData)
+            .then((res) => {
+              // toast.success(`הטופס נשלח בהצלחה`);
+              console.log(res.data);
+            })
+            .catch((error) => {
+              // console.log(error);
+              setData({
+                ...data,
+                errortype: error.response,
+                loading: false,
+                error: true,
+                NavigateToReferrer: false,
+              });
+            });
+        }
+        setData({
+          ...data,
+          loading: false,
+          error: false,
+          successmsg: true,
+          NavigateToReferrer: true,
+        });
+      })
+      .catch((error) => {
+        // console.log(error);
+        setData({
+          ...data,
+          errortype: error.response,
+          loading: false,
+          error: true,
+          NavigateToReferrer: false,
+        });
+      });
   };
 
   const handleCloseSuccsecModal = () => {
@@ -317,39 +317,60 @@ export default function HoliyaRequestForm() {
   const NavigateUser = () => {
     if (data.NavigateToReferrer) {
       window.location.href = window.location.href;
-      return <Navigate to="/kshirotMisgrot" />;
+      return <Navigate to="/halfim" />;
     }
   };
 
   useEffect(() => {
-    // axios
-    //   .get(`http://localhost:5000/TapiTableApi/Civilindustry/`)
-    //   .then(async (response) => {
-    //     console.log(response.data);
-    //     if (response.data !== null) {
-    //       setData({
-    //         ...data,
-    //         batashVeKravi: response.data.batashVeKravi,
-    //         trucksAndMinhala: response.data.trucksAndMinhala,
-    //         ztmaVeMi: response.data.ztmaVeMi,
-    //         merkazHovala: response.data.merkazHovala,
-    //         pikudHaoref: response.data.pikudHaoref,
-    //         hatal: response.data.hatal,
-    //         masha: response.data.masha,
-    //         maharas: response.data.maharas,
-    //         krtfilerVeZoko: response.data.krtfilerVeZoko,
-    //         machpileKoach: response.data.machpileKoach,
-    //         tosefetHozit: response.data.tosefetHozit,
-    //         mifalimMerotakim: response.data.mifalimMerotakim,
-    //       });
-    //       setArchiveData(response.data);
-    //     } else {
-    //       setCheckData("add");
-    //     }
-    //   })
-    //   .catch((error) => {
-    //     console.error(error);
-    //   });
+    axios
+      .get(`http://localhost:5000/TapiTableApi/Halfim/`)
+      .then(async (response) => {
+        console.log(response.data);
+        if (response.data !== null) {
+          setData({
+            ...data,
+            mk4Number: response.data.mk4Number,
+            malarGinsNumber: response.data.malarGinsNumber,
+            mk3Number: response.data.mk3Number,
+            namerNumber: response.data.namerNumber,
+            pumaNumber: response.data.pumaNumber,
+            achzaritNumber: response.data.achzaritNumber,
+            dahporimNumber: response.data.dahporimNumber,
+            tomatNumber: response.data.tomatNumber,
+            hamerNumber: response.data.hamerNumber,
+            s3ramahHalfim: response.data.s3ramahHalfim,
+            tomatHalfim: response.data.tomatHalfim,
+            s3ramahKshirot: response.data.s3ramahKshirot,
+            trucks: response.data.trucks,
+            itemsInStockZero: response.data.itemsInStockZero,
+            ogda162: response.data.ogda162,
+            ogda36: response.data.ogda36,
+            ogda252: response.data.ogda252,
+            ogda143: response.data.ogda143,
+            ogda98: response.data.ogda98,
+            drishotDarom: response.data.drishotDarom,
+            dhiyotDarom: response.data.dhiyotDarom,
+            nipukimDarom: response.data.nipukimDarom,
+            drishotZtafon: response.data.drishotZtafon,
+            dhiyotZtafon: response.data.dhiyotZtafon,
+            nipukimZtafon: response.data.nipukimZtafon,
+            merkavamk4Text: response.data.merkavamk4Text,
+            merkavamk3Text: response.data.merkavamk3Text,
+            tomatText: response.data.tomatText,
+            ginsText: response.data.ginsText,
+            namerText: response.data.namerText,
+            pumaText: response.data.pumaText,
+            achzaritText: response.data.achzaritText,
+            dahpurText: response.data.dahpurText,
+          });
+          setArchiveData(response.data);
+        } else {
+          setCheckData("add");
+        }
+      })
+      .catch((error) => {
+        console.error(error);
+      });
   }, []);
 
   const showSuccess = () => (
