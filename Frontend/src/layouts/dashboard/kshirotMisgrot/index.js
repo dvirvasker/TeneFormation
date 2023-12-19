@@ -169,14 +169,16 @@ function Dashboard() {
 
   const dashboard = () => (
     <>
-      {user.admin === "0" || user.admin === "4" ? (
+      {user.admin === "0" || user.admin === "4" || user.admin === "5" ? (
         <MDButton onClick={() => setShowButton(!showButton)} color="mekatnar" iconOnly>
           <Icon>edit</Icon>
         </MDButton>
       ) : null}
 
       <MDBox py={3}>
-        {(holiyotDate!== "1900-01-01T00:01" || civilindustryDate!=="1900-01-01T00:01" || militaryindustryDate!=="1900-01-01T00:01") && (
+        {(holiyotDate !== "1900-01-01T00:01" ||
+          civilindustryDate !== "1900-01-01T00:01" ||
+          militaryindustryDate !== "1900-01-01T00:01") && (
           <MDTypography variant="h6" textGradient color="secondary">
             עדכון אחרון:
             {dateUpdate(holiyotDate, civilindustryDate, militaryindustryDate)}
@@ -188,7 +190,7 @@ function Dashboard() {
               <MDTypography variant="h4" color="mekatnar">
                 אחזקה צבאית
               </MDTypography>
-              {(showButton && user.admin === "0") || user.admin === "4" ? (
+              {showButton && (user.admin === "0" || user.admin === "4") ? (
                 <>
                   <Grid container py={2}>
                     <MDButton
@@ -229,7 +231,7 @@ function Dashboard() {
                 אחזקה אזרחית
               </MDTypography>
 
-              {(showButton && user.admin === "0") || user.admin === "5" ? (
+              {showButton && (user.admin === "0" || user.admin === "5") ? (
                 <Grid container py={5}>
                   <MDButton
                     variant="gradient"
