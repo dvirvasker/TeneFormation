@@ -21,7 +21,6 @@ exports.read = async (req, res) => {
 };
 
 exports.create = (req, res) => {
-  console.log(req.body);
   const personalnumber = req.body.personalnumber;
   const date_update = req.body.date_update;
   const eged = req.body.eged;
@@ -48,8 +47,6 @@ exports.create = (req, res) => {
 };
 
 exports.update = (req, res) => {
-  console.log(req.params.id);
-  console.log(req.body);
   Holiyot.findOne().then((request) => {
     request.personalnumber = req.body.personalnumber;
     request.date_update = req.body.date_update;

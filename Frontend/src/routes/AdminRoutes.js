@@ -45,6 +45,7 @@ Coded by www.creative-tim.com
 import Dashboard from "layouts/dashboard/Tene/dashMain";
 import KshirotMisgrot from "layouts/dashboard/kshirotMisgrot";
 import Pagedamagedtools from "layouts/dashboard/damagedtools";
+import Halfim from "layouts/dashboard/halfim";
 import HomePage from "layouts/home";
 // import RequiredProjects from "layouts/requiedProjects";
 import CasualtiesFamilyTable from "layouts/tables/casualtiesFamilyTable";
@@ -174,7 +175,7 @@ const AdminRoutes = [
     key: "halfim",
     icon: <Icon fontSize="small">autorenew</Icon>,
     route: "/halfim",
-    component: <Dashboard />,
+    component: <Halfim />,
   },
   {
     type: "collapse",

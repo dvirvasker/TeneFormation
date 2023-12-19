@@ -21,7 +21,6 @@ exports.read = async (req, res) => {
 };
 
 exports.create = (req, res) => {
-  console.log(req.body);
   const personalnumber = req.body.personalnumber;
   const date_update = req.body.date_update;
 
@@ -66,8 +65,6 @@ exports.create = (req, res) => {
 };
 
 exports.update = (req, res) => {
-  console.log(req.params.id);
-  console.log(req.body);
   Civilindustry.findById(req.params.id).then((request) => {
     request.personalnumber = req.body.personalnumber;
     request.date_update = req.body.date_update;
