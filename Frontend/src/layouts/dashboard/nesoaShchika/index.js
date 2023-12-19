@@ -67,10 +67,26 @@ import HorizontalBarChart from "examples/Charts/BarCharts/HorizontalBarChart";
 import VerticalBarChart from "examples/Charts/BarCharts/VerticalBarChart";
 import VerticalBarChartStacked from "examples/Charts/BarCharts/VerticalBarChartStacked";
 import CasualtiesFamilyForm from "layouts/Forms/CasualtiesFamilyForms/CasualtiesFamilyForm";
-import DashboardHeader from "../components/DashboardHeader";
+import NesoaShchikaForm from "layouts/Forms/nesoashchika/nesoashchikaForm";
+import NesoaShchikaFormDB from "layouts/Forms/nesoashchika/nesoashchikaFormDB";
 
 const NesoaShchikaDashbord = () => {
   const [toAddFile, setToAddFile] = useState(false);
+  const [num, setNum] = useState("");
+  const { user } = isAuthenticated();
+  const [update, setUpdate] = useState();
+
+  useEffect(() => {
+    axios
+      .get(`http://localhost:5000/TapiTableApi/nesoashchika/`)
+      .then((response) => {
+        console.log(response.data.length);
+        setNum(response.data.length);
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  }, []);
 
   const addFile = () => (
     <Dialog
@@ -83,14 +99,18 @@ const NesoaShchikaDashbord = () => {
       maxWidth="xl"
     >
       <MDBox variant="gradient" bgColor="mekatnar" coloredShadow="mekatnar" borderRadius="l">
-        <DialogContent>
-          <CasualtiesFamilyForm />
-        </DialogContent>
+        <DialogContent>{num > 0 ? <NesoaShchikaFormDB /> : <NesoaShchikaForm />}</DialogContent>
       </MDBox>
     </Dialog>
   );
   const dashbord = () => (
     <MDBox py={1.5}>
+      {update && (
+        <MDTypography variant="h6" textGradient color="dark">
+          עדכון אחרון:{update.slice(0, 10)} {update.slice(11, 16)}
+        </MDTypography>
+      )}
+
       <MDBox mb={4}>
         <MDTypography variant="h3" fontWeight="medium" textGradient color="mekatnar">
           נסועה ושחיקה
@@ -102,7 +122,6 @@ const NesoaShchikaDashbord = () => {
           variant="h3"
           sx={{ justifySelf: "center" }}
           fontWeight="medium"
-          // textGradient
           color="light"
           m={1}
         >
@@ -112,9 +131,7 @@ const NesoaShchikaDashbord = () => {
           <Grid item xs={6} md={4} lg={2}>
             <MDBox mb={1.5}>
               <SimpleInfoCard
-                // icon="account_balance"
                 title="סימן 4"
-                // description="Belong Interactive"
                 value={6.2}
               />
             </MDBox>
@@ -122,9 +139,7 @@ const NesoaShchikaDashbord = () => {
           <Grid item xs={6} md={4} lg={2}>
             <MDBox mb={1.5}>
               <SimpleInfoCard
-                // icon="account_balance"
                 title="סימן 3"
-                // description="Belong Interactive"
                 value={6.8}
               />
             </MDBox>
@@ -132,9 +147,7 @@ const NesoaShchikaDashbord = () => {
           <Grid item xs={6} md={4} lg={2}>
             <MDBox mb={1.5}>
               <SimpleInfoCard
-                // icon="account_balance"
                 title="נמר"
-                // description="Belong Interactive"
                 value={5.7}
               />
             </MDBox>
@@ -142,9 +155,7 @@ const NesoaShchikaDashbord = () => {
           <Grid item xs={6} md={4} lg={2}>
             <MDBox mb={1.5}>
               <SimpleInfoCard
-                // icon="account_balance"
                 title="פומה"
-                // description="Belong Interactive"
                 value={7.8}
               />
             </MDBox>
@@ -152,9 +163,7 @@ const NesoaShchikaDashbord = () => {
           <Grid item xs={6} md={4} lg={2}>
             <MDBox mb={1.5}>
               <SimpleInfoCard
-                // icon="account_balance"
                 title="אכזרית"
-                // description="Belong Interactive"
                 value={3.5}
               />
             </MDBox>
@@ -166,8 +175,7 @@ const NesoaShchikaDashbord = () => {
           <MDBox mb={3}>
             <VerticalBarChart
               icon={{ color: "info", component: "local_shipping" }}
-              title='ק"מ ממוצע לכלי (מתחילת התמרון)'
-              // description="Sales related to age average"
+              title='ק"מ ממוצע לכלי (מתחילת התמרון עד דלתות שמים)'
               chart={{
                 labels: ["אכזרית", "פומה", "נמר", "סימן 3", "סימן 4"],
                 datasets: [
@@ -185,8 +193,7 @@ const NesoaShchikaDashbord = () => {
           <MDBox mb={3}>
             <VerticalBarChart
               icon={{ color: "info", component: "local_shipping" }}
-              title='שע"מ ממוצע לכלי (מתחילת התמרון)'
-              // description="Sales related to age average"
+              title='שע"מ ממוצע לכלי (מתחילת התמרון עד דלתות שמים)'
               chart={{
                 labels: ["דחפורים", "פומה", "נמר", "סימן 3", "סימן 4"],
                 datasets: [
@@ -206,18 +213,9 @@ const NesoaShchikaDashbord = () => {
               icon={{ color: "success", component: "leaderboard" }}
               title="שחיקה מבצעית"
               chart={{
-                labels: ["דחפורים", "נמר", "סימן 3 רמח", "סימן 3 בז", "סימן 4"],
+                labels: ["דחפורים", "נמר", "סימן 3", "סימן 4"],
 
                 datasets: [
-                  // {
-                  //   label: "כמות כלים",
-                  //   color: "success",
-                  //   barPercentage: 0.5,
-                  //   barThickness: 6,
-                  //   maxBarThickness: 8,
-                  //   minBarLength: 2,
-                  //   data: [10, 20, 30, 40, 50, 60, 70],
-                  // },
                   {
                     label: "כלים פגועים",
                     color: "error",
@@ -227,7 +225,6 @@ const NesoaShchikaDashbord = () => {
                     label: "כמות כלים תקינים",
                     color: "success",
                     data: [136, 232, 90, 117, 299],
-                    // data: [172, 282, 90, 121, 379],
                   },
                 ],
               }}
@@ -239,9 +236,8 @@ const NesoaShchikaDashbord = () => {
             <HorizontalBarChart
               icon={{ color: "info", component: "local_shipping" }}
               title="אחוז שחיקה לפי פלטפורמה"
-              // description="Sales related to age average"
               chart={{
-                labels: ["דחפורים", "נמר", "סימן 3 רמח", "סימן 3 בז", "סימן 4"],
+                labels: ["דחפורים", "נמר", "סימן 3 ", "סימן 4"],
                 datasets: [
                   {
                     label: "אחוז שחיקה",
@@ -253,40 +249,24 @@ const NesoaShchikaDashbord = () => {
             />
           </MDBox>
         </Grid>
-        {/* <Grid item xs={12} md={6} lg={3}>
-          <MDBox mb={3}>
-            <ComplexStatisticsCard
-              color="error"
-              icon="clear"
-              title="בקשות שנדחו ביממה האחרונה"
-              count={5}
-              percentage={{
-                color: "success",
-                label: `${new Date().toISOString().split("T")[0]}`,
-              }}
-            />
-          </MDBox>
-        </Grid> */}
       </Grid>
     </MDBox>
   );
   return (
     <DashboardLayout>
       <DashboardNavbar />
-      <MDButton
-        variant="gradient"
-        onClick={() => setToAddFile(true)}
-        // onClick={() => {
-        //   // setIsInfoPressed(true);
-        //   // setpressedID(hozla._id);
-        // }}
-        circular="true"
-        iconOnly="true"
-        size="medium"
-      >
-        <Icon>add</Icon>
-      </MDButton>
-      {/* <DashboardHeader /> */}
+      {(user.admin === "0" || user.admin === "3") && (
+        <MDButton
+          variant="gradient"
+          onClick={() => setToAddFile(true)}
+          circular="true"
+          iconOnly="true"
+          size="medium"
+        >
+          <Icon>add</Icon>
+        </MDButton>
+      )}
+
       {dashbord()}
       {addFile()}
       <Outlet />

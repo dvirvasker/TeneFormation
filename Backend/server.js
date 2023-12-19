@@ -141,6 +141,13 @@ app.use("/TapiTableApi/damagedtools", damagedtools);
 const archiveddamagedtools = require("./routes/damagedtools/archiveddamagedtools");
 app.use("/TapiTableApi/archiveddamagedtools", archiveddamagedtools);
 
+const nesoashchika = require("./routes/nesoashchika/nesoashchika");
+app.use("/TapiTableApi/nesoashchika", nesoashchika);
+
+const archivenesoashchika = require("./routes/nesoashchika/archivenesoashchika");
+app.use("/TapiTableApi/archivenesoashchika", archivenesoashchika);
+
+
 //! ----------------- nodemailer --------------------
 // app.use(express.static(path.join(__dirname, "./public")));
 // app.post("/TapiTableApi/sendemail", (req, res) => {
