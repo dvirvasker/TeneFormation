@@ -76,6 +76,13 @@ const NesoaShchikaDashbord = () => {
   const { user } = isAuthenticated();
   const [update, setUpdate] = useState();
 
+  const [nesoaShchika, setNesoashchika] = useState([]);
+  const [c4, setc4] = useState(0);
+  const [c3, setc3] = useState(0);
+  const [namer, setnamer] = useState(0);
+  const [dahforim, setdahforim] = useState(0);
+
+
   useEffect(() => {
     axios
       .get(`http://localhost:5000/TapiTableApi/nesoashchika/`)
@@ -87,6 +94,27 @@ const NesoaShchikaDashbord = () => {
         console.log(error);
       });
   }, []);
+
+  useEffect(() => {
+    if (num > 0) {
+      axios
+        .get(`http://localhost:5000/TapiTableApi/nesoashchika/`)
+        .then((response) => {
+          console.log(response.data.length);
+          setNesoashchika(response.data[0]);
+         setUpdate(response.data[0].updatedAt);
+         setc4((response.data[0].c4_tools_damaged*100/response.data[0].c4_tools).toFixed(0));
+         setc3(((response.data[0].c3_bz_tools_damaged+response.data[0].c3_rmh_tools_damaged)*100/(response.data[0].c3_bz_tools+response.data[0].c3_rmh_tools)).toFixed(0));
+         setnamer((response.data[0].namer_tools_damaged*100/response.data[0].namer_tools).toFixed(0));
+         setdahforim((response.data[0].dahforim_tools_damaged*100/response.data[0].dahforim_tools).toFixed(0));
+
+        })
+        .catch((error) => {
+          console.log(error);
+        });
+    }
+  }, [num]);
+
 
   const addFile = () => (
     <Dialog
@@ -132,7 +160,7 @@ const NesoaShchikaDashbord = () => {
             <MDBox mb={1.5}>
               <SimpleInfoCard
                 title="סימן 4"
-                value={6.2}
+                value={nesoaShchika.c4_km_day}
               />
             </MDBox>
           </Grid>
@@ -140,7 +168,7 @@ const NesoaShchikaDashbord = () => {
             <MDBox mb={1.5}>
               <SimpleInfoCard
                 title="סימן 3"
-                value={6.8}
+                value={nesoaShchika.c3_km_day}
               />
             </MDBox>
           </Grid>
@@ -148,7 +176,7 @@ const NesoaShchikaDashbord = () => {
             <MDBox mb={1.5}>
               <SimpleInfoCard
                 title="נמר"
-                value={5.7}
+                value={nesoaShchika.namer_km_day}
               />
             </MDBox>
           </Grid>
@@ -156,7 +184,7 @@ const NesoaShchikaDashbord = () => {
             <MDBox mb={1.5}>
               <SimpleInfoCard
                 title="פומה"
-                value={7.8}
+                value={nesoaShchika.puma_km_day}
               />
             </MDBox>
           </Grid>
@@ -164,7 +192,7 @@ const NesoaShchikaDashbord = () => {
             <MDBox mb={1.5}>
               <SimpleInfoCard
                 title="אכזרית"
-                value={3.5}
+                value={nesoaShchika.ahzarit_km_day}
               />
             </MDBox>
           </Grid>
@@ -182,7 +210,7 @@ const NesoaShchikaDashbord = () => {
                   {
                     label: "כמות",
                     color: "info",
-                    data: [156, 261, 183, 199, 223],
+                    data: [nesoaShchika.ahzarit_km_avg, nesoaShchika.puma_km_avg, nesoaShchika.namer_km_avg, nesoaShchika.c3_km_avg, nesoaShchika.c4_km_avg],
                   },
                 ],
               }}
@@ -200,7 +228,7 @@ const NesoaShchikaDashbord = () => {
                   {
                     label: "כמות",
                     color: "dark",
-                    data: [249, 206, 367, 172, 341],
+                    data: [nesoaShchika.dahforim_sham_avg, nesoaShchika.puma_sham_avg, nesoaShchika.namer_sham_avg, nesoaShchika.c3_sham_avg, nesoaShchika.c4_sham_avg],
                   },
                 ],
               }}
@@ -219,12 +247,12 @@ const NesoaShchikaDashbord = () => {
                   {
                     label: "כלים פגועים",
                     color: "error",
-                    data: [36, 50, 0, 4, 80],
+                    data: [nesoaShchika.dahforim_tools_damaged, nesoaShchika.namer_tools_damaged, nesoaShchika.c3_rmh_tools_damaged+nesoaShchika.c3_bz_tools_damaged, nesoaShchika.c4_tools_damaged],
                   },
                   {
                     label: "כמות כלים תקינים",
                     color: "success",
-                    data: [136, 232, 90, 117, 299],
+                    data: [nesoaShchika.dahforim_tools, nesoaShchika.namer_tools, nesoaShchika.c3_rmh_tools+nesoaShchika.c3_bz_tools, nesoaShchika.c4_tools],
                   },
                 ],
               }}
@@ -242,7 +270,7 @@ const NesoaShchikaDashbord = () => {
                   {
                     label: "אחוז שחיקה",
                     color: "black",
-                    data: [21, 18, 9, 3, 21],
+                    data: [dahforim, namer, c3, c4],
                   },
                 ],
               }}
