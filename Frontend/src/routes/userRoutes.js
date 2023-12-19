@@ -41,6 +41,8 @@ Coded by www.creative-tim.com
 // Material Dashboard 2 React layouts
 import MashkTech from "layouts/dashboard/mashkTeh";
 import Dashboard from "layouts/dashboard/Tene/dashMain";
+import KshirotMisgrot from "layouts/dashboard/kshirotMisgrot";
+import Halfim from "layouts/dashboard/halfim";
 import HomePage from "layouts/home";
 import CasualtiesFamilyTable from "layouts/tables/casualtiesFamilyTable";
 import SoldierKevaTable from "layouts/tables/soldierKevaTable";
@@ -76,7 +78,7 @@ const routes = [
     key: "kshirotMisgrot",
     icon: <Icon fontSize="small">build</Icon>,
     route: "/kshirotMisgrot",
-    component: <Dashboard />,
+    component: <KshirotMisgrot />,
   },
   {
     type: "collapse",
@@ -108,7 +110,7 @@ const routes = [
     key: "halfim",
     icon: <Icon fontSize="small">autorenew</Icon>,
     route: "/halfim",
-    component: <Dashboard />,
+    component: <Halfim />,
   },
   {
     type: "collapse",
