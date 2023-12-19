@@ -24,6 +24,7 @@ import { setMiniSidenav, setOpenConfigurator, useMaterialUIController } from "co
 
 // Material Dashboard 2 React components
 import MDBox from "components/MDBox";
+import MDBadge from "components/MDBadge";
 
 // Material Dashboard 2 React example components
 import DashboardLayout from "examples/LayoutContainers/DashboardLayout";
@@ -252,7 +253,7 @@ function Dashboard() {
       <MDBox py={3}>
         <MDBox>
           <Grid container spacing={3}>
-            <Grid item xs={12} md={6} lg={5}>
+            <Grid item xs={12} md={12} lg={5}>
               <DataTable
                 entriesPerPage={false}
                 noEndBorder={false}
@@ -348,6 +349,32 @@ function Dashboard() {
                   }}
                   donatImg={Img2}
                 />
+                <MDBox py={4}>
+                  <MDBadge
+                    style={{ padding: "3%" }}
+                    badgeContent="דרישות"
+                    color="info"
+                    size="sm"
+                    variant="contained"
+                    container
+                  />
+                  <MDBadge
+                    style={{ padding: "3%" }}
+                    badgeContent="דחיות"
+                    color="error"
+                    size="sm"
+                    variant="contained"
+                    container
+                  />
+                  <MDBadge
+                    style={{ padding: "3%" }}
+                    badgeContent="ניפוקים"
+                    color="success"
+                    size="sm"
+                    variant="contained"
+                    container
+                  />
+                </MDBox>
               </MDBox>
             </Grid>
           </Grid>

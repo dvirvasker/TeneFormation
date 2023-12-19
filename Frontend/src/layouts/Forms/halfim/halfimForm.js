@@ -25,7 +25,6 @@ import Icon from "@mui/material/Icon";
 import MDBox from "components/MDBox";
 import MDButton from "components/MDButton";
 import MDTypography from "components/MDTypography";
-import MDBadge from "components/MDBadge";
 
 import axios from "axios";
 import React, { useEffect, useState } from "react";
@@ -92,15 +91,12 @@ export default function HoliyaRequestForm() {
     tomatHalfim: 0,
     s3ramahKshirot: 0,
     trucks: 0,
-
     itemsInStockZero: 0,
-
     ogda162: 0,
     ogda36: 0,
     ogda252: 0,
     ogda143: 0,
     ogda98: 0,
-
     drishotDarom: 0,
     dhiyotDarom: 0,
     nipukimDarom: 0,
@@ -157,23 +153,6 @@ export default function HoliyaRequestForm() {
   const CheckFormData = () => {
     let flag = true;
     const ErrorReason = [];
-
-    if (Number(data.krtfilerVeZoko) < 0) {
-      flag = false;
-      ErrorReason.push("אוגדה 162 לא תקין");
-    }
-    if (Number(data.machpileKoach) < 0) {
-      flag = false;
-      ErrorReason.push("מכפילי כוח לא תקין");
-    }
-    if (Number(data.tosefetHozit) < 0) {
-      flag = false;
-      ErrorReason.push("תוספת חוזית לא תקין");
-    }
-    if (Number(data.mifalimMerotakim) < 0) {
-      flag = false;
-      ErrorReason.push("מפעלים מרותקים לא תקין");
-    }
 
     if (!data.date_update) {
       flag = false;
@@ -241,9 +220,6 @@ export default function HoliyaRequestForm() {
       date_update: data.date_update,
     };
 
-    console.log(checkData);
-    console.log(requestData);
-    console.log(archiveData);
     axios
       .post(`http://localhost:5000/TapiTableApi/Halfim/${checkData}`, requestData)
       .then((response) => {
@@ -392,7 +368,7 @@ export default function HoliyaRequestForm() {
         textAlign="center"
       >
         <MDTypography variant="h1" fontWeight="medium" color="white" mt={1}>
-          טופס אחזקה צבאית עודכן{" "}
+          טופס חלפים עודכן{" "}
         </MDTypography>
 
         {/* <DialogContent>
@@ -605,7 +581,7 @@ export default function HoliyaRequestForm() {
 
                 <Row style={{ paddingRight: "1%", paddingLeft: "1%" }}>
                   <Col>
-                    <MDTypography variant="h4" fontWeight="large" color="mekatnar" mt={1}>
+                    <MDTypography variant="h5" fontWeight="large" color="mekatnar" mt={1}>
                       הנצלת חלפים:
                     </MDTypography>
                     <FormGroup>
@@ -621,7 +597,7 @@ export default function HoliyaRequestForm() {
                   </Col>
 
                   <Col>
-                    <MDTypography variant="h4" fontWeight="large" color="dark" mt={1}>
+                    <MDTypography variant="h5" fontWeight="large" color="dark" mt={1}>
                       {hanztlatHalfim}
                     </MDTypography>
                     <FormGroup>
@@ -636,7 +612,7 @@ export default function HoliyaRequestForm() {
                     </FormGroup>
                   </Col>
                   <Col>
-                    <MDTypography variant="h4" fontWeight="large" color="mekatnar" mt={1}>
+                    <MDTypography variant="h5" fontWeight="large" color="mekatnar" mt={1}>
                       החזרה לכשירות:
                     </MDTypography>
                     <FormGroup>
@@ -651,7 +627,7 @@ export default function HoliyaRequestForm() {
                     </FormGroup>
                   </Col>
                   <Col>
-                    <MDTypography variant="h4" fontWeight="large" color="dark" mt={1}>
+                    <MDTypography variant="h5" fontWeight="large" color="dark" mt={1}>
                       {hahzaraLekshirot}
                     </MDTypography>
                     <FormGroup>
@@ -668,17 +644,17 @@ export default function HoliyaRequestForm() {
                 </Row>
                 <Row style={{ paddingRight: "1%", paddingLeft: "1%" }}>
                   <Col>
-                    <MDTypography variant="h4" fontWeight="large" color="mekatnar" mt={1}>
+                    <MDTypography variant="h5" fontWeight="large" color="mekatnar" mt={1}>
                       סך כלים עומדים:
                     </MDTypography>
                   </Col>
                   <Col>
-                    <MDTypography variant="h4" fontWeight="large" color="dark" mt={1}>
+                    <MDTypography variant="h5" fontWeight="large" color="dark" mt={1}>
                       {sumItems}
                     </MDTypography>
                   </Col>
                   <Col>
-                    <MDTypography variant="h4" fontWeight="large" color="mekatnar" mt={1}>
+                    <MDTypography variant="h5" fontWeight="large" color="mekatnar" mt={1}>
                       פריטים במלאי אפס:
                     </MDTypography>
                   </Col>
@@ -956,7 +932,7 @@ export default function HoliyaRequestForm() {
                     className="btn-new-blue"
                     type="submit"
                   >
-                    עדכן טופס אחזקה אזרחית
+                    עדכן טופס חלפים
                     <Icon fontSize="small">upload</Icon>&nbsp;
                   </MDButton>
                 </div>
