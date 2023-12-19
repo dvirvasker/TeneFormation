@@ -229,7 +229,7 @@ function Dashboard() {
                 אחזקה אזרחית
               </MDTypography>
 
-              {(showButton && user.admin === "0") || user.admin === "4" ? (
+              {(showButton && user.admin === "0") || user.admin === "5" ? (
                 <Grid container py={5}>
                   <MDButton
                     variant="gradient"

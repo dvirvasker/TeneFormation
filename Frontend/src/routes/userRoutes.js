@@ -43,7 +43,6 @@ import KshirotMisgrot from "layouts/dashboard/kshirotMisgrot";
 import MashkTech from "layouts/dashboard/mashkTeh";
 import NesoaShchikaDashbord from "layouts/dashboard/nesoaShchika";
 import Dashboard from "layouts/dashboard/Tene/dashMain";
-import KshirotMisgrot from "layouts/dashboard/kshirotMisgrot";
 import Halfim from "layouts/dashboard/halfim";
 import HomePage from "layouts/home";
 import CasualtiesFamilyTable from "layouts/tables/casualtiesFamilyTable";
