@@ -1,3 +1,4 @@
+/* eslint-disable import/no-unresolved */
 /**
 =========================================================
 * Material Dashboard 2 React - v2.1.0
@@ -33,7 +34,7 @@ const MDProgress = forwardRef(({ variant, color, value, label, ...rest }, ref) =
       flexWrap: "wrap",
       alignItems: "center",
       justifyContent: "space-around",
-      height: "10vh",
+      height: "15vh",
     }}
   >
     <MDProgressRoot

@@ -23,15 +23,21 @@ exports.read = async (req, res) => {
 exports.create = (req, res) => {
   const personalnumber = req.body.personalnumber;
   const hatcim = req.body.hatcim;
+  const hatcim_kshirot = req.body.hatcim_kshirot;
   const bkhas = req.body.bkhas;
+  const bkhas_kshirot = req.body.bkhas_kshirot;
   const malar = req.body.malar;
+  const malar_kshirot = req.body.malar_kshirot;
   const malarCars = req.body.malarCars;
+  const malarCars_kshirot = req.body.malarCars_kshirot;
   const departments_caza = req.body.departments_caza;
   const migunim = req.body.migunim;
   const Pergolas = req.body.Pergolas;
 
-  const pikodZafon_num = req.body.pikodZafon_num;
-  const pikodDarom_num = req.body.pikodDarom_num;
+  const pikodZafon_totalNum = req.body.pikodZafon_totalNum;
+  const pikodZafon_totalNum_kshirot = req.body.pikodZafon_totalNum_kshirot;
+  const pikodDarom_totalNum = req.body.pikodDarom_totalNum;
+  const pikodDarom_totalNum_kshirot = req.body.pikodDarom_totalNum_kshirot;
 
   const raklar = req.body.raklar;
   const lhat = req.body.lhat;
@@ -53,15 +59,21 @@ exports.create = (req, res) => {
   const mashkTehArchive = new MashkTehArchive({
     personalnumber,
     hatcim,
+    hatcim_kshirot,
     bkhas,
+    bkhas_kshirot,
     malar,
+    malar_kshirot,
     malarCars,
+    malarCars_kshirot,
     departments_caza,
     migunim,
     Pergolas,
 
-    pikodZafon_num,
-    pikodDarom_num,
+    pikodZafon_totalNum,
+    pikodZafon_totalNum_kshirot,
+    pikodDarom_totalNum,
+    pikodDarom_totalNum_kshirot,
 
     raklar,
     lhat,
@@ -92,15 +104,21 @@ exports.update = (req, res) => {
   MashkTehArchive.findOne().then((request) => {
     request.personalnumber = req.body.personalnumber;
     request.hatcim = req.body.hatcim;
+    request.hatcim_kshirot = req.body.hatcim_kshirot;
     request.bkhas = req.body.bkhas;
+    request.bkhas_kshirot = req.body.bkhas_kshirot;
     request.malar = req.body.malar;
+    request.malar_kshirot = req.body.malar_kshirot;
     request.malarCars = req.body.malarCars;
+    request.malarCars_kshirot = req.body.malarCars_kshirot;
     request.departments_caza = req.body.departments_caza;
     request.migunim = req.body.migunim;
     request.Pergolas = req.body.Pergolas;
-
-    request.pikodZafon_num = req.body.pikodZafon_num;
-    request.pikodDarom_num = req.body.pikodDarom_num;
+  
+    request.pikodZafon_totalNum = req.body.pikodZafon_totalNum;
+    request.pikodZafon_totalNum_kshirot = req.body.pikodZafon_totalNum_kshirot;
+    request.pikodDarom_totalNum = req.body.pikodDarom_totalNum;
+    request.pikodDarom_totalNum_kshirot = req.body.pikodDarom_totalNum_kshirot;
 
     request.raklar = req.body.raklar;
     request.lhat = req.body.lhat;
