@@ -4,17 +4,24 @@ const { ObjectId } = mongoose.Schema;
 const mashkTehArchiveSchema = new mongoose.Schema(
   {
     personalnumber: { type: String},
-
+    
     hatcim: { type: Number, default: 0},
+    hatcim_kshirot: { type: Number, default: 0},
     bkhas: { type: Number, default: 0},
+    bkhas_kshirot: { type: Number, default: 0},
     malar: { type: Number, default: 0},
+    malar_kshirot: { type: Number, default: 0},
     malarCars: { type: Number, default: 0},
+    malarCars_kshirot: { type: Number, default: 0},
     departments_caza: { type: Number, default: 0},
     migunim: { type: Number, default: 0},
     Pergolas: { type: Number, default: 0},
 
-    pikodZafon_num: { type: Number, default: 0},
-    pikodDarom_num: { type: Number, default: 0},
+    pikodZafon_totalNum: { type: Number, default: 0},
+    pikodZafon_totalNum_kshirot: { type: Number, default: 0},
+    pikodDarom_totalNum: { type: Number, default: 0},
+    pikodDarom_totalNum_kshirot: { type: Number, default: 0},
+
 
     //platformot
     raklar: { type: Number, default: 0},
