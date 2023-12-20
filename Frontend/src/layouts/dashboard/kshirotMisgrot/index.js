@@ -177,14 +177,6 @@ function Dashboard() {
       ) : null}
 
       <MDBox py={3}>
-        {(holiyotDate !== "1900-01-01T00:01" ||
-          civilindustryDate !== "1900-01-01T00:01" ||
-          militaryindustryDate !== "1900-01-01T00:01") && (
-          <MDTypography variant="h6" textGradient color="secondary">
-            עדכון אחרון:
-            {dateUpdate(holiyotDate, civilindustryDate, militaryindustryDate)}
-          </MDTypography>
-        )}
         <MDBox bgColor="light" borderRadius="lg" variant="gradient" opacity={3} p={3}>
           <Grid container spacing={3}>
             <Grid item xs={12} md={6} lg={3}>
@@ -393,6 +385,15 @@ function Dashboard() {
           </Grid>
         </MDBox>
       </MDBox>
+      {(holiyotDate !== "1900-01-01T00:01" ||
+          civilindustryDate !== "1900-01-01T00:01" ||
+          militaryindustryDate !== "1900-01-01T00:01") && (
+          <MDTypography variant="h6" textGradient color="secondary">
+            עדכון אחרון:
+            {dateUpdate(holiyotDate, civilindustryDate, militaryindustryDate)}
+          </MDTypography>
+        )}
+
     </>
   );
 

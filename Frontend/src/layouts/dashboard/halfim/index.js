@@ -150,12 +150,6 @@ function Dashboard() {
       ) : null}
 
       <MDBox py={3}>
-        {halfimDate !== "1900-01-01T00:01" && (
-          <MDTypography variant="h6" textGradient color="secondary">
-            עדכון אחרון:
-            {dateUpdate(halfimDate)}
-          </MDTypography>
-        )}
         <MDTypography variant="h4" color="mekatnar">
           חלפים
         </MDTypography>
@@ -380,6 +374,13 @@ function Dashboard() {
           </Grid>
         </MDBox>
       </MDBox>
+      {halfimDate !== "1900-01-01T00:01" && (
+          <MDTypography variant="h6" textGradient color="secondary">
+            עדכון אחרון:
+            {dateUpdate(halfimDate)}
+          </MDTypography>
+        )}
+
     </>
   );
 

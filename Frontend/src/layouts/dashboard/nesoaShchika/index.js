@@ -133,12 +133,6 @@ const NesoaShchikaDashbord = () => {
   );
   const dashbord = () => (
     <MDBox py={1.5}>
-      {update && (
-        <MDTypography variant="h6" textGradient color="dark">
-          עדכון אחרון:{update.slice(0, 10)} {update.slice(11, 16)}
-        </MDTypography>
-      )}
-
       <MDBox mb={4}>
         <MDTypography variant="h3" fontWeight="medium" textGradient color="mekatnar">
           נסועה ושחיקה
@@ -278,6 +272,11 @@ const NesoaShchikaDashbord = () => {
           </MDBox>
         </Grid>
       </Grid>
+      {update && (
+        <MDTypography variant="h6" textGradient color="dark">
+          עדכון אחרון:{update.slice(0, 10)} {update.slice(11, 16)}
+        </MDTypography>
+      )}
     </MDBox>
   );
   return (
