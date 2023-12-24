@@ -91,19 +91,19 @@ const MainDashbord = () => {
       linkType: "internal",
       image: Img3,
     },
-    {
-      name: "תובנות מרכזיות",
-      link: "/summaryInsights",
-      linkType: "internal",
-      image: Img3,
-    },
+    // {
+    //   name: "תובנות מרכזיות",
+    //   link: "/summaryInsights",
+    //   linkType: "internal",
+    //   image: Img3,
+    // },
   ];
 
   const dashbord = () => (
     <MDBox pt={6} pb={3}>
       <Grid container spacing={6}>
         {tableApps.map((app, index) => (
-          <Grid item xs={12} md={6} lg={3} key={index}>
+          <Grid item xs={12} md={8} lg={4} key={index}>
             <AppThumnailCard
               color="mekatnar"
               title={app.name}

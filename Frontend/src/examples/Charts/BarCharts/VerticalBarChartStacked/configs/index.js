@@ -1,3 +1,4 @@
+/* eslint-disable consistent-return */
 /**
 =========================================================
 * Material Dashboard 2 React - v2.1.0
@@ -16,7 +17,7 @@ Coded by www.creative-tim.com
 // Material Dashboard 2 React base styles
 import typography from "assets/theme/base/typography";
 
-function configs(labels, datasets) {
+function configs(labels, datasets, datalabels) {
   return {
     data: {
       labels,
@@ -27,7 +28,21 @@ function configs(labels, datasets) {
       maintainAspectRatio: false,
       plugins: {
         legend: {
-          display: false,
+          display: true,
+        },
+        datalabels: {
+          font: {
+            size: 14,
+            weight: "bold",
+          },
+          textAlign: "center",
+          textFont: "Rubik",
+          color: "rgb(246, 241, 238)",
+          formatter: (value) => {
+            if (value === 0) {
+              return "";
+            }
+          },
         },
       },
       scales: {
@@ -76,6 +91,7 @@ function configs(labels, datasets) {
         },
       },
     },
+    plugins: [datalabels],
   };
 }
 

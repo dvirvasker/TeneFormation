@@ -113,14 +113,14 @@ const routes = [
     route: "/halfim",
     component: <Halfim />,
   },
-  {
-    type: "collapse",
-    name: "תובנות מרכזיות",
-    key: "summaryInsights",
-    icon: <Icon fontSize="small">bar_chart</Icon>,
-    route: "/summaryInsights",
-    component: <Dashboard />,
-  },
+  // {
+  //   type: "collapse",
+  //   name: "תובנות מרכזיות",
+  //   key: "summaryInsights",
+  //   icon: <Icon fontSize="small">bar_chart</Icon>,
+  //   route: "/summaryInsights",
+  //   component: <Dashboard />,
+  // },
 ];
 
 export default routes;

@@ -1,3 +1,4 @@
+/* eslint-disable prefer-template */
 /* eslint-disable import/no-unresolved */
 /* eslint-disable react/no-unescaped-entities */
 /* eslint-disable react/no-array-index-key */
@@ -82,7 +83,6 @@ const NesoaShchikaDashbord = () => {
   const [namer, setnamer] = useState(0);
   const [dahforim, setdahforim] = useState(0);
 
-
   useEffect(() => {
     axios
       .get(`http://localhost:5000/TapiTableApi/nesoashchika/`)
@@ -102,19 +102,30 @@ const NesoaShchikaDashbord = () => {
         .then((response) => {
           console.log(response.data.length);
           setNesoashchika(response.data[0]);
-         setUpdate(response.data[0].updatedAt);
-         setc4((response.data[0].c4_tools_damaged*100/response.data[0].c4_tools).toFixed(0));
-         setc3(((response.data[0].c3_bz_tools_damaged+response.data[0].c3_rmh_tools_damaged)*100/(response.data[0].c3_bz_tools+response.data[0].c3_rmh_tools)).toFixed(0));
-         setnamer((response.data[0].namer_tools_damaged*100/response.data[0].namer_tools).toFixed(0));
-         setdahforim((response.data[0].dahforim_tools_damaged*100/response.data[0].dahforim_tools).toFixed(0));
-
+          setUpdate(response.data[0].updatedAt);
+          setc4(((response.data[0].c4_tools_damaged * 100) / response.data[0].c4_tools).toFixed(0));
+          setc3(
+            (
+              ((response.data[0].c3_bz_tools_damaged + response.data[0].c3_rmh_tools_damaged) *
+                100) /
+              (response.data[0].c3_bz_tools + response.data[0].c3_rmh_tools)
+            ).toFixed(0)
+          );
+          setnamer(
+            ((response.data[0].namer_tools_damaged * 100) / response.data[0].namer_tools).toFixed(0)
+          );
+          setdahforim(
+            (
+              (response.data[0].dahforim_tools_damaged * 100) /
+              response.data[0].dahforim_tools
+            ).toFixed(0)
+          );
         })
         .catch((error) => {
           console.log(error);
         });
     }
   }, [num]);
-
 
   const addFile = () => (
     <Dialog
@@ -152,42 +163,27 @@ const NesoaShchikaDashbord = () => {
         <Grid container sx={{ justifyContent: "space-evenly" }} spacing={2}>
           <Grid item xs={6} md={4} lg={2}>
             <MDBox mb={1.5}>
-              <SimpleInfoCard
-                title="סימן 4"
-                value={nesoaShchika.c4_km_day}
-              />
+              <SimpleInfoCard title="סימן 4" value={nesoaShchika.c4_km_day} />
             </MDBox>
           </Grid>
           <Grid item xs={6} md={4} lg={2}>
             <MDBox mb={1.5}>
-              <SimpleInfoCard
-                title="סימן 3"
-                value={nesoaShchika.c3_km_day}
-              />
+              <SimpleInfoCard title="סימן 3" value={nesoaShchika.c3_km_day} />
             </MDBox>
           </Grid>
           <Grid item xs={6} md={4} lg={2}>
             <MDBox mb={1.5}>
-              <SimpleInfoCard
-                title="נמר"
-                value={nesoaShchika.namer_km_day}
-              />
+              <SimpleInfoCard title="נמר" value={nesoaShchika.namer_km_day} />
             </MDBox>
           </Grid>
           <Grid item xs={6} md={4} lg={2}>
             <MDBox mb={1.5}>
-              <SimpleInfoCard
-                title="פומה"
-                value={nesoaShchika.puma_km_day}
-              />
+              <SimpleInfoCard title="פומה" value={nesoaShchika.puma_km_day} />
             </MDBox>
           </Grid>
           <Grid item xs={6} md={4} lg={2}>
             <MDBox mb={1.5}>
-              <SimpleInfoCard
-                title="אכזרית"
-                value={nesoaShchika.ahzarit_km_day}
-              />
+              <SimpleInfoCard title="אכזרית" value={nesoaShchika.ahzarit_km_day} />
             </MDBox>
           </Grid>
         </Grid>
@@ -204,7 +200,13 @@ const NesoaShchikaDashbord = () => {
                   {
                     label: "כמות",
                     color: "info",
-                    data: [nesoaShchika.ahzarit_km_avg, nesoaShchika.puma_km_avg, nesoaShchika.namer_km_avg, nesoaShchika.c3_km_avg, nesoaShchika.c4_km_avg],
+                    data: [
+                      nesoaShchika.ahzarit_km_avg,
+                      nesoaShchika.puma_km_avg,
+                      nesoaShchika.namer_km_avg,
+                      nesoaShchika.c3_km_avg,
+                      nesoaShchika.c4_km_avg,
+                    ],
                   },
                 ],
               }}
@@ -222,7 +224,13 @@ const NesoaShchikaDashbord = () => {
                   {
                     label: "כמות",
                     color: "dark",
-                    data: [nesoaShchika.dahforim_sham_avg, nesoaShchika.puma_sham_avg, nesoaShchika.namer_sham_avg, nesoaShchika.c3_sham_avg, nesoaShchika.c4_sham_avg],
+                    data: [
+                      nesoaShchika.dahforim_sham_avg,
+                      nesoaShchika.puma_sham_avg,
+                      nesoaShchika.namer_sham_avg,
+                      nesoaShchika.c3_sham_avg,
+                      nesoaShchika.c4_sham_avg,
+                    ],
                   },
                 ],
               }}
@@ -241,12 +249,22 @@ const NesoaShchikaDashbord = () => {
                   {
                     label: "כלים פגועים",
                     color: "error",
-                    data: [nesoaShchika.dahforim_tools_damaged, nesoaShchika.namer_tools_damaged, nesoaShchika.c3_rmh_tools_damaged+nesoaShchika.c3_bz_tools_damaged, nesoaShchika.c4_tools_damaged],
+                    data: [
+                      nesoaShchika.dahforim_tools_damaged,
+                      nesoaShchika.namer_tools_damaged,
+                      nesoaShchika.c3_rmh_tools_damaged + nesoaShchika.c3_bz_tools_damaged,
+                      nesoaShchika.c4_tools_damaged,
+                    ],
                   },
                   {
                     label: "כמות כלים תקינים",
                     color: "success",
-                    data: [nesoaShchika.dahforim_tools, nesoaShchika.namer_tools, nesoaShchika.c3_rmh_tools+nesoaShchika.c3_bz_tools, nesoaShchika.c4_tools],
+                    data: [
+                      nesoaShchika.dahforim_tools,
+                      nesoaShchika.namer_tools,
+                      nesoaShchika.c3_rmh_tools + nesoaShchika.c3_bz_tools,
+                      nesoaShchika.c4_tools,
+                    ],
                   },
                 ],
               }}
