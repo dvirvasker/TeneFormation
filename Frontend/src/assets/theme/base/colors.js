@@ -93,6 +93,16 @@ const colors = {
     focus: "#2c3c58",
   },
 
+  blue_dark: {
+    main: "#3081D0",
+    focus: "#0766AD",
+  },
+
+  blue_light: {
+    main: "#6DB9EF",
+    focus: "#5FBDFF",
+  },
+
   grey: {
     100: "#f8f9fa",
     200: "#f0f2f5",

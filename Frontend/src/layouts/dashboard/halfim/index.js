@@ -343,32 +343,6 @@ function Dashboard() {
                   }}
                   donatImg={Img2}
                 />
-                <MDBox py={4}>
-                  <MDBadge
-                    style={{ padding: "3%" }}
-                    badgeContent="דרישות"
-                    color="info"
-                    size="sm"
-                    variant="contained"
-                    container
-                  />
-                  <MDBadge
-                    style={{ padding: "3%" }}
-                    badgeContent="דחיות"
-                    color="error"
-                    size="sm"
-                    variant="contained"
-                    container
-                  />
-                  <MDBadge
-                    style={{ padding: "3%" }}
-                    badgeContent="ניפוקים"
-                    color="success"
-                    size="sm"
-                    variant="contained"
-                    container
-                  />
-                </MDBox>
               </MDBox>
             </Grid>
           </Grid>

@@ -199,7 +199,7 @@ const NesoaShchikaDashbord = () => {
                 datasets: [
                   {
                     label: "כמות",
-                    color: "info",
+                    color: "blue_light",
                     data: [
                       nesoaShchika.ahzarit_km_avg,
                       nesoaShchika.puma_km_avg,
@@ -223,7 +223,7 @@ const NesoaShchikaDashbord = () => {
                 datasets: [
                   {
                     label: "כמות",
-                    color: "dark",
+                    color: "blue_dark",
                     data: [
                       nesoaShchika.dahforim_sham_avg,
                       nesoaShchika.puma_sham_avg,

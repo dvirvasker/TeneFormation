@@ -351,7 +351,7 @@ const damagedtoolsDashbord = () => {
                 datasets: [
                   {
                     label: "נותרו",
-                    color: "dark",
+                    color: "blue_dark",
                     data: [
                       damagedtool.until_timron_tank_left,
                       damagedtool.until_timron_malar_left,
@@ -362,7 +362,7 @@ const damagedtoolsDashbord = () => {
                   },
                   {
                     label: "הוכשרו",
-                    color: "info",
+                    color: "blue_light",
                     data: [
                       damagedtool.until_timron_tank_trained,
                       damagedtool.until_timron_malar_trained,
@@ -428,7 +428,7 @@ const damagedtoolsDashbord = () => {
                 datasets: [
                   {
                     label: "נותרו",
-                    color: "dark",
+                    color: "blue_dark",
                     data: [
                       damagedtool.from_timron_tank_left,
                       damagedtool.from_timron_malar_left,
@@ -439,7 +439,7 @@ const damagedtoolsDashbord = () => {
                   },
                   {
                     label: "הוכשרו",
-                    color: "info",
+                    color: "blue_light",
                     data: [
                       damagedtool.from_timron_tank_trained,
                       damagedtool.from_timron_malar_trained,
@@ -477,7 +477,7 @@ const damagedtoolsDashbord = () => {
                     },
                     {
                       label: "עד שבועיים",
-                      color: "info",
+                      color: "blue_light",
                       data: [
                         damagedtool.tank_till_weeks,
                         damagedtool.malar_till_weeks,
@@ -488,7 +488,7 @@ const damagedtoolsDashbord = () => {
                     },
                     {
                       label: "עד חודש",
-                      color: "dark",
+                      color: "blue_dark",
                       data: [
                         damagedtool.tank_till_month,
                         damagedtool.malar_till_month,
@@ -545,7 +545,7 @@ const damagedtoolsDashbord = () => {
                     },
                     {
                       label: "עד שבועיים",
-                      color: "info",
+                      color: "blue_light",
                       data: [
                         damagedtool.pikod_till_weeks,
                         damagedtool.egad_till_weeks,
@@ -555,7 +555,7 @@ const damagedtoolsDashbord = () => {
                     },
                     {
                       label: "עד חודש",
-                      color: "dark",
+                      color: "blue_dark",
                       data: [
                         damagedtool.pikod_till_month,
                         damagedtool.egad_till_month,

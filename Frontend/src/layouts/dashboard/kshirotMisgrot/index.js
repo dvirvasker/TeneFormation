@@ -296,7 +296,7 @@ function Dashboard() {
                   datasets: [
                     {
                       label: "אחוז",
-                      color: "info",
+                      color: "blue_light",
                       data: [
                         civilindustry.batashVeKravi,
                         civilindustry.trucksAndMinhala,
