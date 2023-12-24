@@ -38,16 +38,24 @@ const MDProgress = forwardRef(({ variant, color, value, label, ...rest }, ref) =
     }}
   >
     <MDProgressRoot
-      size={100}
+      size={130}
       thickness={5}
-      color={color}
+      color={value === "0" || value === 0 ? "light" : color}
       // {...rest}
       // ref={ref}
       variant="determinate"
-      value={value}
+      value={value === "0" || value === 0 ? 100 : value}
       ownerState={{ color, value, variant }}
     />
-    <MDBadge color={color} badgeContent={`${value}%`} variant="contained" container />
+    <MDBadge
+      style={{
+        position: "absolute",
+      }}
+      color={color}
+      badgeContent={`${value}%`}
+      variant="contained"
+      container
+    />
   </div>
 ));
 

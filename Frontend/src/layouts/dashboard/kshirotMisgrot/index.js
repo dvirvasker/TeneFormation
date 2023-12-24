@@ -386,14 +386,13 @@ function Dashboard() {
         </MDBox>
       </MDBox>
       {(holiyotDate !== "1900-01-01T00:01" ||
-          civilindustryDate !== "1900-01-01T00:01" ||
-          militaryindustryDate !== "1900-01-01T00:01") && (
-          <MDTypography variant="h6" textGradient color="secondary">
-            עדכון אחרון:
-            {dateUpdate(holiyotDate, civilindustryDate, militaryindustryDate)}
-          </MDTypography>
-        )}
-
+        civilindustryDate !== "1900-01-01T00:01" ||
+        militaryindustryDate !== "1900-01-01T00:01") && (
+        <MDTypography variant="h6" textGradient color="secondary">
+          עדכון אחרון:
+          {dateUpdate(holiyotDate, civilindustryDate, militaryindustryDate)}
+        </MDTypography>
+      )}
     </>
   );
 

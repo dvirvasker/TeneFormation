@@ -15,9 +15,9 @@ Coded by www.creative-tim.com
 
 // @mui material components
 import { styled } from "@mui/material/styles";
-import LinearProgress from "@mui/material/CircularProgress";
+import CircularProgress from "@mui/material/CircularProgress";
 
-export default styled(LinearProgress)(({ theme, ownerState }) => {
+export default styled(CircularProgress)(({ theme, ownerState }) => {
   const { palette, functions } = theme;
   const { color, value, variant } = ownerState;
 
@@ -36,7 +36,7 @@ export default styled(LinearProgress)(({ theme, ownerState }) => {
   }
 
   return {
-    "& .MuiLinearProgress-bar": {
+    "& .MuiCircularProgress-bar": {
       background: backgroundValue,
       width: `${value}%`,
       color: text.main,

@@ -86,11 +86,11 @@ function ImgDoughnutChart({ icon, title, description, height, chart, donatImg })
                 src={donatImg}
                 style={{
                   position: "absolute",
-                  top: "60%",
+                  top: "64%",
                   left: "50%",
                   transform: "translate(-50%, -50%)",
-                  width: "60px",
-                  height: "60px;",
+                  width: "100px",
+                  height: "100px",
                 }}
                 alt=""
               />
