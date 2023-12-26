@@ -113,41 +113,6 @@ export default function MashkTechFormDB() {
    const [archiveData, setArchiveData] = useState({});
 
   const [dataDB, setDataDB] = useState({
-    hatcim: 0,
-    hatcim_kshirot: 0,
-    bkhas: 0,
-    bkhas_kshirot: 0,
-    malar: 0,
-    malar_kshirot: 0,
-    malarCars: 0,
-    malarCars_kshirot: 0,
-    departments_caza: 0,
-    migunim: 0,
-    Pergolas: 0,
-
-    pikodZafon_totalNum: 0,
-    pikodZafon_totalNum_kshirot: 0,
-    pikodDarom_totalNum: 0,
-    pikodDarom_totalNum_kshirot: 0,
-
-
-    raklar:  0,
-    lhat:  0,
-    nativ_hasra:  0,
-    robotics:  0,
-    barack:  0,
-
-    life_support:  0,
-    bow:  0,
-    windbreaker:  0,
-    hanit:  0,
-
-    dummy_platforms:  0,
-    rear_line_platforms:  0,
-    rock_pos:  0,
-    military_profession:  0,
-    outpost_defenses:  0,
-
     error: false,
     successmsg: false,
     loading: false,

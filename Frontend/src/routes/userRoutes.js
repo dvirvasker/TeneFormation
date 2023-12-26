@@ -40,6 +40,7 @@ Coded by www.creative-tim.com
 
 // Material Dashboard 2 React layouts
 import KshirotMisgrot from "layouts/dashboard/kshirotMisgrot";
+import GenralInfo from "layouts/dashboard/genralInfo";
 import MashkTech from "layouts/dashboard/mashkTeh";
 import NesoaShchikaDashbord from "layouts/dashboard/nesoaShchika";
 import Dashboard from "layouts/dashboard/Tene/dashMain";
@@ -71,7 +72,7 @@ const routes = [
     key: "genralInfo",
     icon: <Icon fontSize="small">troubleshoot</Icon>,
     route: "/genralInfo",
-    component: <Dashboard />,
+    component: <GenralInfo />,
   },
   {
     type: "collapse",

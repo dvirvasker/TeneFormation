@@ -43,6 +43,7 @@ Coded by www.creative-tim.com
 
 // import SystemAlerts from "layouts/SystemAlerts";
 import Dashboard from "layouts/dashboard/Tene/dashMain";
+import GenralInfo from "layouts/dashboard/genralInfo";
 import KshirotMisgrot from "layouts/dashboard/kshirotMisgrot";
 import Pagedamagedtools from "layouts/dashboard/damagedtools";
 import Halfim from "layouts/dashboard/halfim";
@@ -77,7 +78,7 @@ const AdminRoutes = [
     key: "genralInfo",
     icon: <Icon fontSize="small">troubleshoot</Icon>,
     route: "/genralInfo",
-    component: <Dashboard />,
+    component: <GenralInfo />,
   },
   {
     type: "collapse",
