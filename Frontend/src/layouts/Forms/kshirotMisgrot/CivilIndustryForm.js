@@ -72,6 +72,7 @@ const { user } = isAuthenticated();
 
 export default function HoliyaRequestForm() {
   const [archiveData, setArchiveData] = useState([]);
+  const [civilindustryDate, setcivilindustryDate] = useState("1900-01-01T00:01");
   const [checkData, setCheckData] = useState("update");
   const [data, setData] = useState({
     personalnumber: user.personalnumber,
@@ -128,6 +129,12 @@ export default function HoliyaRequestForm() {
       SendFormData(event);
     }
   };
+
+  const dateUpdate = (date1) => {
+    const newestDate = date1;
+    return `${newestDate.slice(0, 10)} ${newestDate.slice(11, 16)}`;
+  };
+
   const CheckFormData = () => {
     let flag = true;
     const ErrorReason = [];
@@ -331,6 +338,7 @@ export default function HoliyaRequestForm() {
             tosefetHozit: response.data.tosefetHozit,
             mifalimMerotakim: response.data.mifalimMerotakim,
           });
+          setcivilindustryDate(response.data.date_update);
           setArchiveData(response.data);
         } else {
           setCheckData("add");
@@ -455,7 +463,7 @@ export default function HoliyaRequestForm() {
                 </MDTypography>
               </MDBox>
               <Form style={{ textAlign: "right", paddingBottom: "5%" }} role="form">
-                <Row style={{ padding: "1%" }}>
+                <Row>
                   <Col>
                     <FormGroup>
                       <h6 style={{}}>בט''ש וקרבי</h6>
@@ -672,6 +680,12 @@ export default function HoliyaRequestForm() {
                   </MDButton>
                 </div>
               </Form>
+              {civilindustryDate !== "1900-01-01T00:01" && (
+                <MDTypography variant="h6" textGradient color="secondary">
+                  עדכון אחרון:
+                  {dateUpdate(civilindustryDate)}
+                </MDTypography>
+              )}
             </CardBody>
           </Card>
         </Col>

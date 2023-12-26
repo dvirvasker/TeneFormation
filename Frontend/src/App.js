@@ -239,23 +239,28 @@ export default function App() {
                 {/* {console.log(user.user.admin !== "0" ? AdminRoutes : routes)} */}
                 {/* {console.groupEnd()} */}
                 {/* {console.log("inside the sidenav")} */}
-                <Sidenav
-                  color={sidenavColor}
-                  brand={(transparentSidenav && !darkMode) || whiteSidenav ? brandDark : brandWhite}
-                  brandName={brandName}
-                  // hozla
-                  // routes={user.user.admin !== "0" ? AdminRoutes : routes}
-                  // tora heilit
-                  routes={
-                    user.user.admin === "0"
-                      ? AdminRoutes
-                      : user.user.admin === "1"
-                      ? UserRoutes
-                      : UserRoutes
-                  }
-                  onMouseEnter={handleOnMouseEnter}
-                  onMouseLeave={handleOnMouseLeave}
-                />
+                {pathname !== "/dashboard" ? (
+                  <Sidenav
+                    color={sidenavColor}
+                    brand={
+                      (transparentSidenav && !darkMode) || whiteSidenav ? brandDark : brandWhite
+                    }
+                    brandName={brandName}
+                    // hozla
+                    // routes={user.user.admin !== "0" ? AdminRoutes : routes}
+                    // tora heilit
+                    routes={
+                      user.user.admin === "0"
+                        ? AdminRoutes
+                        : user.user.admin === "1"
+                        ? UserRoutes
+                        : UserRoutes
+                    }
+                    onMouseEnter={handleOnMouseEnter}
+                    onMouseLeave={handleOnMouseLeave}
+                  />
+                ) : null}
+
                 <Configurator />
                 {configsButton}
               </>

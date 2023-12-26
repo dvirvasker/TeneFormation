@@ -72,6 +72,7 @@ const { user } = isAuthenticated();
 export default function HoliyaRequestForm() {
   const [archiveData, setArchiveData] = useState([]);
   const [checkData, setCheckData] = useState("update");
+  const [holiyotDate, setHoliyotDate] = useState("1900-01-01T00:01");
   const [data, setData] = useState({
     personalnumber: user.personalnumber,
     urgent: false,
@@ -204,6 +205,11 @@ export default function HoliyaRequestForm() {
       });
   };
 
+  const dateUpdate = (date1) => {
+    const newestDate = date1;
+    return `${newestDate.slice(0, 10)} ${newestDate.slice(11, 16)}`;
+  };
+
   const handleCloseSuccsecModal = () => {
     setData({ ...data, loading: false, error: false, successmsg: false, NavigateToReferrer: true });
   };
@@ -239,6 +245,7 @@ export default function HoliyaRequestForm() {
             rapat: response.data.rapat,
             hatal: response.data.hatal,
           });
+          setHoliyotDate(response.data.date_update);
           setArchiveData(response.data);
         } else {
           setCheckData("add");
@@ -363,16 +370,9 @@ export default function HoliyaRequestForm() {
                 </MDTypography>
               </MDBox>
               <Form style={{ textAlign: "right", paddingBottom: "5%" }} role="form">
-                <FormGroup style={{ textAlign: "right", padding: "10%", border: "10%" }}>
-                  <Row>
-                    <Col
-                      style={{
-                        justifyContent: "right",
-                        alignContent: "right",
-                        textAlign: "right",
-                        padding: "10%",
-                      }}
-                    >
+                <Row style={{ padding: "5%" }}>
+                  <Col>
+                    <FormGroup>
                       <h6 style={{}}>מש"א</h6>
                       <Input
                         placeholder='מש"א'
@@ -383,17 +383,10 @@ export default function HoliyaRequestForm() {
                         value={data.masha}
                         onChange={handleChange}
                       />
-                    </Col>
-                  </Row>
-                  <Row>
-                    <Col
-                      style={{
-                        justifyContent: "right",
-                        alignContent: "right",
-                        textAlign: "right",
-                        padding: "10%",
-                      }}
-                    >
+                    </FormGroup>
+                  </Col>
+                  <Col>
+                    <FormGroup>
                       <h6 style={{}}>אגד</h6>
                       <Input
                         placeholder="אגד"
@@ -404,17 +397,10 @@ export default function HoliyaRequestForm() {
                         value={data.eged}
                         onChange={handleChange}
                       />
-                    </Col>
-                  </Row>
-                  <Row>
-                    <Col
-                      style={{
-                        justifyContent: "right",
-                        alignContent: "right",
-                        textAlign: "right",
-                        padding: "10%",
-                      }}
-                    >
+                    </FormGroup>
+                  </Col>
+                  <Col>
+                    <FormGroup>
                       <h6 style={{}}>רפ"ט</h6>
                       <Input
                         placeholder="רפ''ט"
@@ -425,17 +411,10 @@ export default function HoliyaRequestForm() {
                         value={data.rapat}
                         onChange={handleChange}
                       />
-                    </Col>
-                  </Row>
-                  <Row>
-                    <Col
-                      style={{
-                        justifyContent: "right",
-                        alignContent: "right",
-                        textAlign: "right",
-                        padding: "10%",
-                      }}
-                    >
+                    </FormGroup>
+                  </Col>
+                  <Col>
+                    <FormGroup>
                       <h6 style={{}}>חט"ל</h6>
                       <Input
                         placeholder="חט''ל"
@@ -446,9 +425,9 @@ export default function HoliyaRequestForm() {
                         value={data.hatal}
                         onChange={handleChange}
                       />
-                    </Col>
-                  </Row>
-                </FormGroup>
+                    </FormGroup>
+                  </Col>
+                </Row>
 
                 <div className="text-center">
                   <MDButton
@@ -463,6 +442,12 @@ export default function HoliyaRequestForm() {
                   </MDButton>
                 </div>
               </Form>
+              {holiyotDate !== "1900-01-01T00:01" && (
+                <MDTypography variant="h6" textGradient color="secondary">
+                  עדכון אחרון:
+                  {dateUpdate(holiyotDate)}
+                </MDTypography>
+              )}
             </CardBody>
           </Card>
         </Col>

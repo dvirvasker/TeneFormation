@@ -73,6 +73,7 @@ const { user } = isAuthenticated();
 export default function HoliyaRequestForm() {
   const [archiveData, setArchiveData] = useState([]);
   const [checkData, setCheckData] = useState("update");
+  const [militaryindustryDate, setmilitaryindustryDate] = useState("1900-01-01T00:01");
   const [data, setData] = useState({
     personalnumber: user.personalnumber,
     urgent: false,
@@ -261,6 +262,11 @@ export default function HoliyaRequestForm() {
       });
   };
 
+  const dateUpdate = (date1) => {
+    const newestDate = date1;
+    return `${newestDate.slice(0, 10)} ${newestDate.slice(11, 16)}`;
+  };
+
   const handleCloseSuccsecModal = () => {
     setData({ ...data, loading: false, error: false, successmsg: false, NavigateToReferrer: true });
   };
@@ -302,6 +308,7 @@ export default function HoliyaRequestForm() {
             pakladVeMesayat: response.data.pakladVeMesayat,
             unitsMatkaliyot: response.data.unitsMatkaliyot,
           });
+          setmilitaryindustryDate(response.data.date_update);
           setArchiveData(response.data);
         } else {
           setCheckData("add");
@@ -601,6 +608,12 @@ export default function HoliyaRequestForm() {
                   </MDButton>
                 </div>
               </Form>
+              {militaryindustryDate !== "1900-01-01T00:01" && (
+                <MDTypography variant="h6" textGradient color="secondary">
+                  עדכון אחרון:
+                  {dateUpdate(militaryindustryDate)}
+                </MDTypography>
+              )}
             </CardBody>
           </Card>
         </Col>

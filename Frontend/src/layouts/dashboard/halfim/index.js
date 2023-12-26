@@ -200,7 +200,7 @@ function Dashboard() {
                   ],
                   datasets: [
                     {
-                      label: "אחוז",
+                      label: "כמות",
                       color: "mekatnar",
                       data: [
                         halfimData.mk4Number,
@@ -349,12 +349,11 @@ function Dashboard() {
         </MDBox>
       </MDBox>
       {halfimDate !== "1900-01-01T00:01" && (
-          <MDTypography variant="h6" textGradient color="secondary">
-            עדכון אחרון:
-            {dateUpdate(halfimDate)}
-          </MDTypography>
-        )}
-
+        <MDTypography variant="h6" textGradient color="secondary">
+          עדכון אחרון:
+          {dateUpdate(halfimDate)}
+        </MDTypography>
+      )}
     </>
   );
 
