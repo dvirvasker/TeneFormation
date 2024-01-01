@@ -1,97 +1,46 @@
-const MashkTehArchive = require("../../models/mashkTeh/mashkTehArchive");
+const KshirotArchive = require("../../models/kshirot/kshirotArchive");
 
 exports.find = (req, res) => {
-  MashkTehArchive.findOne((err, mashkTeh) => {
+  KshirotArchive.findOne((err, kshirotArchive) => {
     if (err) res.send(err);
-    res.json(mashkTeh);
+    res.json(kshirotArchive);
   }).sort({ createdAt: -1 });
 };
 
 exports.findById = (req, res) => {
-  MashkTehArchive.findById(req.params.id, (err, mashkTeh) => {
+  KshirotArchive.findById(req.params.id, (err, kshirotArchive) => {
     if (err) res.send(err);
-    res.json(mashkTeh);
+    res.json(kshirotArchive);
   });
 };
 
 exports.read = async (req, res) => {
-  MashkTehArchive.findById(req.params.id)
+  KshirotArchive.findById(req.params.id)
     .then((request) => res.json(request))
     .catch((err) => res.status(400).json("Error: " + err));
 };
 
 exports.create = (req, res) => {
-  const personalnumber = req.body.personalnumber;
-  const hatcim = req.body.hatcim;
-  const hatcim_kshirot = req.body.hatcim_kshirot;
-  const bkhas = req.body.bkhas;
-  const bkhas_kshirot = req.body.bkhas_kshirot;
-  const malar = req.body.malar;
-  const malar_kshirot = req.body.malar_kshirot;
-  const malarCars = req.body.malarCars;
-  const malarCars_kshirot = req.body.malarCars_kshirot;
-  const departments_caza = req.body.departments_caza;
-  const migunim = req.body.migunim;
-  const Pergolas = req.body.Pergolas;
-
-  const pikodZafon_totalNum = req.body.pikodZafon_totalNum;
-  const pikodZafon_totalNum_kshirot = req.body.pikodZafon_totalNum_kshirot;
-  const pikodDarom_totalNum = req.body.pikodDarom_totalNum;
-  const pikodDarom_totalNum_kshirot = req.body.pikodDarom_totalNum_kshirot;
-
-  const raklar = req.body.raklar;
-  const lhat = req.body.lhat;
-  const nativ_hasra = req.body.nativ_hasra;
-  const robotics = req.body.robotics;
-  const barack = req.body.barack;
-  
-  const life_support = req.body.life_support;
-  const bow = req.body.bow;
-  const windbreaker = req.body.windbreaker;
-  const hanit = req.body.hanit;
-
-  const dummy_platforms = req.body.dummy_platforms;
-  const rear_line_platforms = req.body.rear_line_platforms;
-  const rock_pos = req.body.rock_pos;
-  const outpost_defenses = req.body.outpost_defenses;
-
-
-  const mashkTehArchive = new MashkTehArchive({
-    personalnumber,
-    hatcim,
-    hatcim_kshirot,
-    bkhas,
-    bkhas_kshirot,
-    malar,
-    malar_kshirot,
-    malarCars,
-    malarCars_kshirot,
-    departments_caza,
-    migunim,
-    Pergolas,
-
-    pikodZafon_totalNum,
-    pikodZafon_totalNum_kshirot,
-    pikodDarom_totalNum,
-    pikodDarom_totalNum_kshirot,
-
-    raklar,
-    lhat,
-    nativ_hasra,
-    robotics,
-    barack,
-
-    life_support,
-    bow,
-    windbreaker,
-    hanit,
-
-    dummy_platforms,
-    rear_line_platforms,
-    rock_pos,
-    outpost_defenses,
+  const weeks_Array  = [];
+  req.body.weeksArray.forEach((element) => {
+    const weeks ={
+       week_name: element.week_name,
+       c3: Number(element.c3),
+       c4: Number(element.c4),
+       namer: Number(element.namer),
+       zma: Number(element.zma),
+    };
+    weeks_Array.push(weeks);
   });
-  mashkTehArchive.save((err, data) => {
+
+ const weeksArray = weeks_Array;
+ const personalnumber = req.body.personalnumber;
+ 
+  const kshirot = new KshirotArchive({
+    weeksArray,
+    personalnumber,
+  });
+  kshirot.save((err, data) => {
     if (err) {
       return res.status(400).json({
         error: err,
@@ -101,40 +50,22 @@ exports.create = (req, res) => {
   });
 };
 exports.update = (req, res) => {
-  MashkTehArchive.findOne().then((request) => {
+  KshirotArchive.findOne().then((request) => {
+    const weeks_Array  = [];
+    req.body.weeksArray.forEach((element) => {
+      const weeks ={
+         week_name: element.week_name,
+         c3: Number(element.c3),
+         c4: Number(element.c4),
+         namer: Number(element.namer),
+         zma: Number(element.zma),
+      };
+      weeks_Array.push(weeks);
+    });
+    request.weeksArray = weeks_Array;
+
     request.personalnumber = req.body.personalnumber;
-    request.hatcim = req.body.hatcim;
-    request.hatcim_kshirot = req.body.hatcim_kshirot;
-    request.bkhas = req.body.bkhas;
-    request.bkhas_kshirot = req.body.bkhas_kshirot;
-    request.malar = req.body.malar;
-    request.malar_kshirot = req.body.malar_kshirot;
-    request.malarCars = req.body.malarCars;
-    request.malarCars_kshirot = req.body.malarCars_kshirot;
-    request.departments_caza = req.body.departments_caza;
-    request.migunim = req.body.migunim;
-    request.Pergolas = req.body.Pergolas;
-  
-    request.pikodZafon_totalNum = req.body.pikodZafon_totalNum;
-    request.pikodZafon_totalNum_kshirot = req.body.pikodZafon_totalNum_kshirot;
-    request.pikodDarom_totalNum = req.body.pikodDarom_totalNum;
-    request.pikodDarom_totalNum_kshirot = req.body.pikodDarom_totalNum_kshirot;
-
-    request.raklar = req.body.raklar;
-    request.lhat = req.body.lhat;
-    request.nativ_hasra = req.body.nativ_hasra;
-    request.robotics = req.body.robotics;
-    request.barack = req.body.barack;
-
-    request.life_support = req.body.life_support;
-    request.bow = req.body.bow;
-    request.windbreaker = req.body.windbreaker;
-    request.hanit = req.body.hanit;
-
-    request.dummy_platforms = req.body.dummy_platforms;
-    request.rear_line_platforms = req.body.rear_line_platforms;
-    request.rock_pos = req.body.rock_pos;
-    request.outpost_defenses = req.body.outpost_defenses;
+   
 
     request.save((err, data) => {
       if (err) {
@@ -148,8 +79,8 @@ exports.update = (req, res) => {
 };
 
 exports.remove = (req, res) => {
-  MashkTehArchive.findByIdAndDelete(req.params.id)
-    .then((mashkTeh) => res.json(mashkTeh))
+  KshirotArchive.findByIdAndDelete(req.params.id)
+    .then((kshirotArchive) => res.json(kshirotArchive))
     .catch((err) => res.status(400).json("Error: " + err));
 };
 

@@ -120,7 +120,7 @@ export default function KshirotForm() {
 
   });
   const [weekArray, setWeekArray] = useState([
-    {week_name:" ",
+    {week_name:"שבוע 1",
       c3: 0,
       c4: 0,
       namer:0,
@@ -128,45 +128,35 @@ export default function KshirotForm() {
     }
   ]);
   const min = 0;
+  const max = 100;
 
-  function handleChange(evt) {
-    const { value } = evt.target;
-    setDataDB({ ...dataDB, [evt.target.name]: value });
-  }
-
-  const handleChangeWeekName = (index) => (evt) => {
-    const newWeek = [...weekArray];
-    newWeek[index].week_name = evt.target.value;
-    setWeekArray(newWeek);
-    console.log(newWeek)
-  };
   const handleChangeC3 = (index) => (evt) => {
     const newWeek = [...weekArray];
-    newWeek[index].c3 = evt.target.value;
+    newWeek[index].c3 = Math.max(min, Math.min(max, Number(evt.target.value)));
     setWeekArray(newWeek);
     console.log(newWeek)
   };
   const handleChangeC4 = (index) => (evt) => {
     const newWeek = [...weekArray];
-    newWeek[index].c4 = evt.target.value;
+    newWeek[index].c4 = Math.max(min, Math.min(max, Number(evt.target.value)));
     setWeekArray(newWeek);
     console.log(newWeek)
   };
   const handleChangeNamer = (index) => (evt) => {
     const newWeek = [...weekArray];
-    newWeek[index].namer = evt.target.value;
+    newWeek[index].namer = Math.max(min, Math.min(max, Number(evt.target.value)));
     setWeekArray(newWeek);
     console.log(newWeek)
   };
   const handleChangeZma = (index) => (evt) => {
     const newWeek = [...weekArray];
-    newWeek[index].zma = evt.target.value;
+    newWeek[index].zma = Math.max(min, Math.min(max, Number(evt.target.value)));
     setWeekArray(newWeek);
     console.log(newWeek)
   };
   const addWeek = () => {
     const addNewWeek ={
-      week_name:" ",
+      week_name:`שבוע ${weekArray.length+1}`,
       c3: 0,
       c4: 0,
       namer:0,
@@ -248,13 +238,6 @@ export default function KshirotForm() {
           <MDTypography variant="h1" fontWeight="medium" color="white" mt={1}>
             הטופס נוסף בהצלחה
           </MDTypography>
-          <DialogContent>
-            <MDTypography variant="h6" fontWeight="medium" color="white" mt={1}>
-              <MDButton variant="outlined" onClick={handleCloseSuccsecModal}>
-                סגור
-              </MDButton>
-            </MDTypography>
-          </DialogContent>
         </MDBox>
       </Dialog>
     );
@@ -361,7 +344,7 @@ export default function KshirotForm() {
                         textAlign: "center",
                       }}
                     >
-                      <h6 style={{fontWeight: "bold",}}>סימןן 3</h6>
+                      <h6 style={{fontWeight: "bold",}}>סימן 3</h6>
                     </Col>
                     <Col
                       style={{
@@ -401,17 +384,11 @@ export default function KshirotForm() {
                       style={{
                         justifyContent: "right",
                         alignContent: "right",
-                        textAlign: "right",
+                        textAlign: "center",
                       }}
                     >
-                        <Input
-                          placeholder=" שבוע מספר.."
-                          type="string"
-                          min={0}
-                          name="week_name"
-                          value={weekArray[index].week_name}
-                          onChange={handleChangeWeekName(index)} />
-                      </Col><Col
+                      <h6 style={{fontWeight: "bold",paddingTop:"7px"}}> {weekArray[index].week_name} </h6>
+                    </Col><Col
                       style={{
                         justifyContent: "right",
                         alignContent: "right",

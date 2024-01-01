@@ -131,7 +131,7 @@ export default function PersonnelForm() {
   const min = 0;
 
   function handleChange(evt) {
-    const { value } = evt.target;
+    const  value = Math.max(min, Number(evt.target.value));
     setDataDB({ ...dataDB, [evt.target.name]: value });
   }
 
@@ -215,13 +215,6 @@ export default function PersonnelForm() {
           <MDTypography variant="h1" fontWeight="medium" color="white" mt={1}>
             הטופס נוסף בהצלחה
           </MDTypography>
-          <DialogContent>
-            <MDTypography variant="h6" fontWeight="medium" color="white" mt={1}>
-              <MDButton variant="outlined" onClick={handleCloseSuccsecModal}>
-                סגור
-              </MDButton>
-            </MDTypography>
-          </DialogContent>
         </MDBox>
       </Dialog>
     );

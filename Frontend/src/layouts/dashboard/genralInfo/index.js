@@ -121,18 +121,14 @@ const genralInfo = () => {
   });
 
   const [weeksName , setWeekName] = useState([]);
+  const [c3 , setC3] = useState([]);
+
   const [kshirotDate, setKshirotDate] = useState("1900-01-01T00:01");
   const [toAddFilekshirot, setToAddFileKshirot] = useState(false);
   const [checkDatakshirot, setCheckDatakshirot] = useState("update");
   const [kshirot, setkshirot] = useState({
-
-    weeksArray: "" ,
+    weeksArray : [{}],
   });
-
-
-  const [update, setUpdate] = useState();
-
-
 
 
   useEffect(() => {
@@ -214,6 +210,7 @@ const genralInfo = () => {
           weeksArray : response.data.weeksArray,
          });
         setWeekName(response.data.weeksArray.map((elment)=>elment.week_name));
+        setC3(response.data.weeksArray.map((elment)=>elment.c3));
        }
        else{
         setCheckDatakshirot("add");
@@ -276,6 +273,7 @@ const genralInfo = () => {
   );
 
   const lastDateUpdate = (date1, date2 , date3) => {
+    console.log(c3);
     let newestDate = date1;
     if (date2 > newestDate) {
       newestDate = date2;
@@ -492,9 +490,14 @@ const genralInfo = () => {
                 description="ממוצע מרחק מחלקתי"
                 date="just updated"
                 chart={{
-                  labels: ["שבוע 7","שבוע 6","שבוע 5", "שבוע 4", "שבוע 3", "שבוע 2", "שבוע 1"],
-                  // data:
+                  labels: weeksName.map((el ,index)=>weeksName[index]),
+                  datasets: {
+                    label: "אחוז ס'3",
+                    // data: c3.map((el ,index)=>c3[index]),
+                    data: kshirot.weeksArray.map((el ,index)=>kshirot.weeksArray[index].c3)
+                  },
                 }}
+                
               />
             </MDBox>
           </Grid>
@@ -506,8 +509,11 @@ const genralInfo = () => {
                 description="ממוצע מרחק מחלקתי"
                 date="just updated"
                 chart={{
-                  labels: ["שבוע 7","שבוע 6","שבוע 5", "שבוע 4", "שבוע 3", "שבוע 2", "שבוע 1"],
-                  // data:
+                  labels: weeksName.map((el ,index)=>weeksName[index]),
+                  datasets: {
+                    label: "אחוז ס'4",
+                    data: kshirot.weeksArray.map((el ,index)=>kshirot.weeksArray[index].c4)
+                  },
                 }}
               />
             </MDBox>
@@ -520,8 +526,11 @@ const genralInfo = () => {
                 description="ממוצע מרחק מחלקתי"
                 date="just updated"
                 chart={{
-                  labels: ["שבוע 7","שבוע 6","שבוע 5", "שבוע 4", "שבוע 3", "שבוע 2", "שבוע 1"],
-                  // data:
+                  labels: weeksName.map((el ,index)=>weeksName[index]),
+                  datasets: {
+                    label: "אחוז צמ''ה",
+                    data: kshirot.weeksArray.map((el ,index)=>kshirot.weeksArray[index].zma)
+                  },
                 }}
               />
             </MDBox>
@@ -534,8 +543,11 @@ const genralInfo = () => {
                 description="ממוצע מרחק מחלקתי"
                 date="just updated"
                 chart={{
-                  labels: ["שבוע 7","שבוע 6","שבוע 5", "שבוע 4", "שבוע 3", "שבוע 2", "שבוע 1"],
-                  // data:
+                  labels: weeksName.map((el ,index)=>weeksName[index]),
+                  datasets: {
+                    label: "אחוז נמר",
+                    data: kshirot.weeksArray.map((el ,index)=>kshirot.weeksArray[index].namer)
+                  },
                 }}
               />
             </MDBox>

@@ -122,6 +122,8 @@ export default function KshirotFormDB() {
   });
 
   const [weekArray, setWeekArray] = useState([]);
+  const min = 0;
+  const max = 100;
 
  // eslint-disable-next-line prefer-const
  // let weekArray =[];
@@ -132,7 +134,7 @@ export default function KshirotFormDB() {
       .then((response) => {
         console.log(response.data)
         setDataDB(response.data.weeksArray);
-       // setWeekArray(response.data[0].weeksArray);
+        setArchiveData(response.data.weeksArray);
        setWeekArray(response.data.weeksArray);
       })
       .catch((error) => {
@@ -141,53 +143,41 @@ export default function KshirotFormDB() {
       console.log(weekArray)
   }, []);
 
-
-  function handleChange(evt) {
-    const { value } = evt.target;
-    setDataDB({ ...dataDB, [evt.target.name]: value });
-  }
-
-  const handleChangeWeekName = (index) => (evt) => {
-    const newWeek = [...weekArray];
-    newWeek[index].week_name = evt.target.value;
-    setWeekArray(newWeek);
-    console.log(newWeek)
-  };
   const handleChangeC3 = (index) => (evt) => {
     const newWeek = [...weekArray];
-    newWeek[index].c3 = evt.target.value;
+    newWeek[index].c3 = Math.max(min, Math.min(max, Number(evt.target.value)));
     setWeekArray(newWeek);
     console.log(newWeek)
   };
   const handleChangeC4 = (index) => (evt) => {
     const newWeek = [...weekArray];
-    newWeek[index].c4 = evt.target.value;
+    newWeek[index].c4 = Math.max(min, Math.min(max, Number(evt.target.value)));
     setWeekArray(newWeek);
     console.log(newWeek)
   };
   const handleChangeNamer = (index) => (evt) => {
     const newWeek = [...weekArray];
-    newWeek[index].namer = evt.target.value;
+    newWeek[index].namer = Math.max(min, Math.min(max, Number(evt.target.value)));
     setWeekArray(newWeek);
     console.log(newWeek)
   };
   const handleChangeZma = (index) => (evt) => {
     const newWeek = [...weekArray];
-    newWeek[index].zma = evt.target.value;
+    newWeek[index].zma = Math.max(min, Math.min(max, Number(evt.target.value)));
     setWeekArray(newWeek);
     console.log(newWeek)
   };
   const addWeek = () => {
-    console.log(weekArray);
     const addNewWeek ={
-      week_name:" ",
+      num:5,
+      week_name:`שבוע ${weekArray.length+1}`,
       c3: 0,
       c4: 0,
       namer:0,
       zma:0,
     };
     setWeekArray([...weekArray , addNewWeek]);
-    console.log(weekArray);
+    console.log(weekArray.length);
   };
 
     const handleCloseSuccsecModal = () => {
@@ -228,16 +218,9 @@ export default function KshirotFormDB() {
           // mb={2}
           textAlign="center"
         >
-          <MDTypography variant="h1" fontWeight="medium" color="white" mt={1}>
+          <MDTypography variant="h3" fontWeight="medium" color="white">
             הטופס עודכן בהצלחה
           </MDTypography>
-          <DialogContent>
-            <MDTypography variant="h6" fontWeight="medium" color="white" mt={1}>
-              <MDButton variant="outlined" onClick={handleCloseSuccsecModal}>
-                סגור
-              </MDButton>
-            </MDTypography>
-          </DialogContent>
         </MDBox>
       </Dialog>
     );
@@ -306,7 +289,7 @@ export default function KshirotFormDB() {
     const onSubmit = (event) => {
       event.preventDefault();
         SendFormData(event);
-      //  SendarchiveFormData(event);
+        SendarchiveFormData(event);
       
 
     };
@@ -339,39 +322,39 @@ export default function KshirotFormDB() {
         });
       });
       }
-      // const SendarchiveFormData = async (event) => {
-      //   event.preventDefault();
+      const SendarchiveFormData = async (event) => {
+        event.preventDefault();
   
-      //   const archiverequestData  = {
-      //     personalnumber : user.personalnumber,
-      //     weeksArray: archiveData.weekArray ,
-      //   };
+        const archiverequestData  = {
+          weeksArray: archiveData ,
+          personalnumber : user.personalnumber,
+        };
         
-      //  await axios
-      // .post(`http://localhost:5000/TapiTableApi/sdacPowerArchive/add`, archiverequestData )
-      // .then((response) => {
-      //   console.log("response.data");
-      //   console.log(response.data);
-      //   setDataDB({
-      //     ...dataDB,
-      //     loading: false,
-      //     error: false,
-      //     successmsg: true,
-      //     NavigateToReferrer: false,
-      //   });
-      //   console.log(response.data);
-      // })
-      // .catch((error) => {
-      //   console.log(error);
-      //   setDataDB({
-      //     ...dataDB,
-      //     errortype: error.response,
-      //     loading: false,
-      //     error: true,
-      //     NavigateToReferrer: false,
-      //   });
-      // });
-      //   }
+       await axios
+      .post(`http://localhost:5000/TapiTableApi/kshirotArchive/add`, archiverequestData )
+      .then((response) => {
+        console.log("response.data");
+        console.log(response.data);
+        setDataDB({
+          ...dataDB,
+          loading: false,
+          error: false,
+          successmsg: true,
+          NavigateToReferrer: false,
+        });
+        console.log(response.data);
+      })
+      .catch((error) => {
+        console.log(error);
+        setDataDB({
+          ...dataDB,
+          errortype: error.response,
+          loading: false,
+          error: true,
+          NavigateToReferrer: false,
+        });
+      });
+        }
 
     const KshirotFormDB = () => (
       <Container className="" dir="rtl">
@@ -415,7 +398,7 @@ export default function KshirotFormDB() {
                         textAlign: "center",
                       }}
                     >
-                      <h6 style={{fontWeight: "bold",}}>סימןן 3</h6>
+                      <h6 style={{fontWeight: "bold",}}>סימן 3</h6>
                     </Col>
                     <Col
                       style={{
@@ -449,24 +432,17 @@ export default function KshirotFormDB() {
                  
                   {weekArray !== null ? (weekArray.map((weeksArrays , index) => (
                   <>
-                 
                   <FormGroup>
                   <Row xs={12} md={6} lg={6}>   
                   <Col
                       style={{
                         justifyContent: "right",
                         alignContent: "right",
-                        textAlign: "right",
+                        textAlign: "center",
                       }}
                     >
-                        <Input
-                          placeholder=" שבוע מספר.."
-                          type="string"
-                          min={0}
-                          name="week_name"
-                          value={weekArray[index].week_name}
-                          onChange={handleChangeWeekName(index)} />
-                      </Col><Col
+                      <h6 style={{fontWeight: "bold",paddingTop:"7px"}}> {weekArray[index].week_name}</h6>
+                    </Col><Col
                       style={{
                         justifyContent: "right",
                         alignContent: "right",

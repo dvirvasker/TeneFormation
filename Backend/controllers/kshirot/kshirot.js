@@ -21,13 +21,6 @@ exports.read = async (req, res) => {
 };
 
 exports.create = (req, res) => {
-  
-  // const week_name = req.body.week_name;
-  // const c3 = req.body.c3;
-  // const c4 = req.body.c4;
-  // const namer = req.body.namer;
-  // const zma = req.body.zma;
-  
   const weeks_Array  = [];
   req.body.weeksArray.forEach((element) => {
     const weeks ={
@@ -43,11 +36,6 @@ exports.create = (req, res) => {
  const weeksArray = weeks_Array;
 
   const kshirot = new Kshirot({
-    // week_name,
-    // c3,
-    // c4,
-    // namer,
-    // zma,
     weeksArray,
    
   });

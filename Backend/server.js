@@ -170,7 +170,7 @@ const Kshirot = require("./routes/kshirot/Kshirot");
 app.use("/TapiTableApi/kshirot", Kshirot);
 
 const KshirotrArchive = require("./routes/kshirot/kshirotArchive");
-app.use("/TapiTableApi/sdacPowerArchive", KshirotrArchive);
+app.use("/TapiTableApi/kshirotArchive", KshirotrArchive);
 
 
 //! ----------------- nodemailer --------------------
