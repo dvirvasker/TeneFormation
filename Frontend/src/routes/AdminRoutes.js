@@ -43,16 +43,19 @@ Coded by www.creative-tim.com
 
 // import SystemAlerts from "layouts/SystemAlerts";
 import Dashboard from "layouts/dashboard/Tene/dashMain";
+import GenralInfo from "layouts/dashboard/genralInfo";
+import KshirotMisgrot from "layouts/dashboard/kshirotMisgrot";
+import Pagedamagedtools from "layouts/dashboard/damagedtools";
+import Halfim from "layouts/dashboard/halfim";
 import HomePage from "layouts/home";
 // import RequiredProjects from "layouts/requiedProjects";
-import CasualtiesFamilyTable from "layouts/tables/casualtiesFamilyTable";
-import SoldierKevaTable from "layouts/tables/soldierKevaTable";
-import SoldierHalalTable from "layouts/tables/soliderHalalTable";
 import AdminManagementTable from "layouts/tables/userManagementTable";
 // @mui icons
 import Icon from "@mui/material/Icon";
 //my components
 // import AdminHome from "layouts/Forms/AdminHome";
+import MashkTech from "layouts/dashboard/mashkTeh";
+import NesoaShchikaDashbord from "layouts/dashboard/nesoaShchika";
 import Overview from "layouts/profile";
 import AboutPage from "views/aboutpage/AboutPage";
 // import Error404 from "views/Error404";
@@ -72,7 +75,7 @@ const AdminRoutes = [
     key: "genralInfo",
     icon: <Icon fontSize="small">troubleshoot</Icon>,
     route: "/genralInfo",
-    component: <Dashboard />,
+    component: <GenralInfo />,
   },
   {
     type: "collapse",
@@ -80,7 +83,7 @@ const AdminRoutes = [
     key: "kshirotMisgrot",
     icon: <Icon fontSize="small">build</Icon>,
     route: "/kshirotMisgrot",
-    component: <Dashboard />,
+    component: <KshirotMisgrot />,
   },
   // {
   //   type: "collapseMulti",
@@ -121,7 +124,7 @@ const AdminRoutes = [
     key: "mashkTech",
     icon: <Icon fontSize="small">supervisor_account</Icon>,
     route: "/mashkTech",
-    component: <Dashboard />,
+    component: <MashkTech />,
   },
   // {
   //   type: "collapseMulti",
@@ -154,7 +157,7 @@ const AdminRoutes = [
     key: "damegedTools",
     icon: <Icon fontSize="small">car_crash</Icon>,
     route: "/damegedTools",
-    component: <Dashboard />,
+    component: <Pagedamagedtools />,
   },
   {
     type: "collapse",
@@ -162,7 +165,7 @@ const AdminRoutes = [
     key: "nesoaShchika",
     icon: <Icon fontSize="small">handyman</Icon>,
     route: "/nesoaShchika",
-    component: <Dashboard />,
+    component: <NesoaShchikaDashbord />,
   },
   {
     type: "collapse",
@@ -170,16 +173,16 @@ const AdminRoutes = [
     key: "halfim",
     icon: <Icon fontSize="small">autorenew</Icon>,
     route: "/halfim",
-    component: <Dashboard />,
+    component: <Halfim />,
   },
-  {
-    type: "collapse",
-    name: "תובנות מרכזיות",
-    key: "summaryInsights",
-    icon: <Icon fontSize="small">bar_chart</Icon>,
-    route: "/summaryInsights",
-    component: <Dashboard />,
-  },
+  // {
+  //   type: "collapse",
+  //   name: "תובנות מרכזיות",
+  //   key: "summaryInsights",
+  //   icon: <Icon fontSize="small">bar_chart</Icon>,
+  //   route: "/summaryInsights",
+  //   component: <Dashboard />,
+  // },
   {
     type: "divider",
   },

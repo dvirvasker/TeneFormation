@@ -7,7 +7,7 @@ import CryptoJS from "crypto-js";
 
 export const signup = (user) => {
   axios
-    .post(`http://localhost:5000/TapiTableApi/signup`, user)
+    .post(`http://localhost:5000/TeneFormationApi/signup`, user)
     .then((response) => {
       return response.json();
     })
@@ -18,7 +18,7 @@ export const signup = (user) => {
 // not in use
 export const signin = (user) => {
   axios
-    .post(`http://localhost:5000/TapiTableApi/signin`, user)
+    .post(`http://localhost:5000/TeneFormationApi/signin`, user)
     .then((response) => {
       return response.json();
     })
@@ -32,7 +32,7 @@ export const signout = () => {
     localStorage.removeItem("RefreshCount");
 
     axios
-      .get(`http://localhost:5000/TapiTableApi/signout`)
+      .get(`http://localhost:5000/TeneFormationApi/signout`)
       .then((response) => {
         console.log("signout", response);
       })

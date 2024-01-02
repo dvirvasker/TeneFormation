@@ -32,8 +32,14 @@ import MDTypography from "components/MDTypography";
 // PieChart configurations
 import configs from "examples/Charts/PieChart/configs";
 
+import ChartDataLabels from "chartjs-plugin-datalabels";
+
 function PieChart({ icon, title, description, height, chart }) {
-  const { data, options } = configs(chart.labels || [], chart.datasets || {});
+  const { data, options, plugins } = configs(
+    chart.labels || [],
+    chart.datasets || {},
+    ChartDataLabels
+  );
 
   const renderChart = (
     <MDBox py={2} pr={2} pl={icon.component ? 1 : 2}>
@@ -70,7 +76,7 @@ function PieChart({ icon, title, description, height, chart }) {
       {useMemo(
         () => (
           <MDBox height={height}>
-            <Pie data={data} options={options} />
+            <Pie data={data} options={options} plugins={plugins} />
           </MDBox>
         ),
         [chart, height]

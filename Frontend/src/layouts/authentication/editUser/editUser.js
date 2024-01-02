@@ -90,7 +90,7 @@ function EditUser() {
   const [pikods, setPikods] = useState([]);
   useEffect(() => {
     axios
-      .get(`http://localhost:5000/TapiTableApi/Pikod/`)
+      .get(`http://localhost:5000/TeneFormationApi/Pikod/`)
       .then((response) => {
         setPikods(response.data);
       })
@@ -100,7 +100,7 @@ function EditUser() {
       });
 
     axios
-      .post(`http://localhost:5000/TapiTableApi/getuserbyid`, { userid: params.id })
+      .post(`http://localhost:5000/TeneFormationApi/getuserbyid`, { userid: params.id })
       .then((response) => {
         setEditUserData(response.data);
       })
@@ -284,7 +284,7 @@ function EditUser() {
       approved: editUserData.approved,
     };
     await axios
-      .put(`http://localhost:5000/TapiTableApi/user/update/${params.id}`, updateUser)
+      .put(`http://localhost:5000/TeneFormationApi/user/update/${params.id}`, updateUser)
       .then((res) => {
         if (res.data.personalnumber === user.personalnumber) {
           authenticate(res.data);
@@ -442,7 +442,7 @@ function EditUser() {
                 fullWidth
                 onClick={() => {
                   axios
-                    .post(`http://localhost:5000/TapiTableApi/user/remove/${params.id}`)
+                    .post(`http://localhost:5000/TeneFormationApi/user/remove/${params.id}`)
                     .then((response) => {
                       if (params.id === user.id) {
                         signout();

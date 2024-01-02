@@ -137,7 +137,7 @@ export default function HoliyaRequestFormDB() {
   useEffect(() => {
     let classReportTemp = "";
     axios
-      .get(`http://localhost:5000/TapiTableApi/HolyaReports/report/${params.id}`)
+      .get(`http://localhost:5000/TeneFormationApi/HolyaReports/report/${params.id}`)
       .then((response) => {
         setReportData(response.data);
         setmailsarray(response.data.mail);
@@ -155,7 +155,7 @@ export default function HoliyaRequestFormDB() {
       });
 
     axios
-      .get(`http://localhost:5000/TapiTableApi/Pikod/`)
+      .get(`http://localhost:5000/TeneFormationApi/Pikod/`)
       .then((response) => {
         setPikods(response.data);
       })
@@ -165,7 +165,7 @@ export default function HoliyaRequestFormDB() {
       });
 
     axios
-      .get(`http://localhost:5000/TapiTableApi/SourceHoliClassType/`)
+      .get(`http://localhost:5000/TeneFormationApi/SourceHoliClassType/`)
       .then((response) => {
         setClassReportDB(response.data);
         const temp = response.data.map((item) => ({ label: item.name, id: item._id }));
@@ -226,7 +226,7 @@ export default function HoliyaRequestFormDB() {
 
   function checkZadik(evt) {
     axios
-      .get(`http://localhost:5000/TapiTableApi/HolyaReports/report/forms/getAllZadikNotFinished`)
+      .get(`http://localhost:5000/TeneFormationApi/HolyaReports/report/forms/getAllZadikNotFinished`)
       .then((response) => {
         response.data.forEach((element) => {
           if (
@@ -602,12 +602,12 @@ export default function HoliyaRequestFormDB() {
     console.log(requestData.classReport);
     axios
       .post(
-        `http://localhost:5000/TapiTableApi/HolyaReports/report/update/${params.id}`,
+        `http://localhost:5000/TeneFormationApi/HolyaReports/report/update/${params.id}`,
         requestData
       )
       .then((response) => {
         axios
-          .post(`http://localhost:5000/TapiTableApi/sendemail`, {
+          .post(`http://localhost:5000/TeneFormationApi/sendemail`, {
             mail: mails,
             type: getWorkStuts(response.data.status)[0],
             msd: reportData.msd,
@@ -618,13 +618,13 @@ export default function HoliyaRequestFormDB() {
           .then(() => {
             if (response.data.status == 50) {
               axios
-                .post(`http://localhost:5000/TapiTableApi/user/getEmilListSourceHoli`, {
+                .post(`http://localhost:5000/TeneFormationApi/user/getEmilListSourceHoli`, {
                   source_holi: response.data.source_holi,
                 })
                 .then((r) => {
                   console.log(r.data);
                   axios
-                    .post(`http://localhost:5000/TapiTableApi/sendemail/sourceHoli`, {
+                    .post(`http://localhost:5000/TeneFormationApi/sendemail/sourceHoli`, {
                       mail: r.data,
                       msd: reportData.msd,
                       reportID: params.id,

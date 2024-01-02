@@ -1,3 +1,4 @@
+/* eslint-disable import/no-unresolved */
 /* eslint-disable no-underscore-dangle */
 /* eslint-disable no-plusplus */
 /* eslint-disable eqeqeq */
@@ -44,13 +45,11 @@ import DashboardNavbar from "examples/Navbars/DashboardNavbar";
 import Header from "layouts/profile/components/Header";
 import PlatformSettings from "layouts/profile/components/PlatformSettings";
 
-import CasualtiesFamilyTable from "layouts/tables/casualtiesFamilyTable";
-
 // Data
 import profilesListData from "layouts/profile/data/profilesListData";
 
 // Images
-// import { HDate } from "@hebcal/core";
+import { HDate } from "@hebcal/core";
 import { Dialog, DialogContent, Icon, Switch } from "@mui/material";
 import homeDecor1 from "assets/images/home-decor-1.jpg";
 import homeDecor2 from "assets/images/home-decor-2.jpg";
@@ -180,7 +179,7 @@ function Overview(props) {
     let gdodsUseEffect = [];
 
     axios
-      .get(`http://localhost:5000/TapiTableApi/ranks/`)
+      .get(`http://localhost:5000/TeneFormationApi/ranks/`)
       .then((response) => {
         // setRanks(response.data);
         ranksUseEffect = response.data;
@@ -191,7 +190,7 @@ function Overview(props) {
       });
 
     axios
-      .get(`http://localhost:5000/TapiTableApi/familystatus`)
+      .get(`http://localhost:5000/TeneFormationApi/familystatus`)
       .then((response) => {
         // setFamilyStatus(response.data);
         familyStatusUseEffect = response.data;
@@ -202,7 +201,7 @@ function Overview(props) {
       });
 
     axios
-      .get(`http://localhost:5000/TapiTableApi/forces`)
+      .get(`http://localhost:5000/TeneFormationApi/forces`)
       .then((response) => {
         // setForces(response.data);
         forcesUseEffect = response.data;
@@ -213,7 +212,7 @@ function Overview(props) {
       });
 
     axios
-      .get(`http://localhost:5000/TapiTableApi/servicetypes`)
+      .get(`http://localhost:5000/TeneFormationApi/servicetypes`)
       .then((response) => {
         // setTypeService(response.data);
         typeServiceUseEffect = response.data;
@@ -224,7 +223,7 @@ function Overview(props) {
       });
 
     axios
-      .get(`http://localhost:5000/TapiTableApi/professions`)
+      .get(`http://localhost:5000/TeneFormationApi/professions`)
       .then((response) => {
         // setProfession(response.data);
         professionsUseEffect = response.data;
@@ -235,7 +234,7 @@ function Overview(props) {
       });
 
     axios
-      .get(`http://localhost:5000/TapiTableApi/minoritys`)
+      .get(`http://localhost:5000/TeneFormationApi/minoritys`)
       .then((response) => {
         // setMinority(response.data);
         minoritysUseEffect = response.data;
@@ -246,7 +245,7 @@ function Overview(props) {
       });
 
     axios
-      .get(`http://localhost:5000/TapiTableApi/mainfalls`)
+      .get(`http://localhost:5000/TeneFormationApi/mainfalls`)
       .then((response) => {
         // setMainFall(response.data);
         mainFallUseEffect = response.data;
@@ -257,7 +256,7 @@ function Overview(props) {
       });
 
     axios
-      .get(`http://localhost:5000/TapiTableApi/cemetery`)
+      .get(`http://localhost:5000/TeneFormationApi/cemetery`)
       .then((response) => {
         // setCemetery(response.data);
         cemeterysUseEffect = response.data;
@@ -268,7 +267,7 @@ function Overview(props) {
       });
 
     axios
-      .get(`http://localhost:5000/TapiTableApi/Pikod/pikod`)
+      .get(`http://localhost:5000/TeneFormationApi/Pikod/pikod`)
       .then((response) => {
         // setPikods(response.data);
         pikodsUseEffect = response.data;
@@ -279,7 +278,7 @@ function Overview(props) {
       });
 
     axios
-      .get(`http://localhost:5000/TapiTableApi/Ogda/ogda`)
+      .get(`http://localhost:5000/TeneFormationApi/Ogda/ogda`)
       .then((response) => {
         // setOgdas(response.data);
         ogdasUseEffect = response.data;
@@ -290,7 +289,7 @@ function Overview(props) {
       });
 
     axios
-      .get(`http://localhost:5000/TapiTableApi/Hativa/hativa`)
+      .get(`http://localhost:5000/TeneFormationApi/Hativa/hativa`)
       .then((response) => {
         // setHativas(response.data);
         hativasUseEffect = response.data;
@@ -301,7 +300,7 @@ function Overview(props) {
       });
 
     axios
-      .get(`http://localhost:5000/TapiTableApi/Gdod/gdod`)
+      .get(`http://localhost:5000/TeneFormationApi/Gdod/gdod`)
       .then((response) => {
         // setGdods(response.data);
         gdodsUseEffect = response.data;
@@ -312,15 +311,15 @@ function Overview(props) {
       });
 
     axios
-      .get(`http://localhost:5000/TapiTableApi/halals/${params.id}`)
+      .get(`http://localhost:5000/TeneFormationApi/halals/${params.id}`)
       .then((response) => {
         // setReportData(response.data);
         setProfile(response.data);
         if (response.data.date_death_heb != "") {
-          const inputDate = new Date(response.data.date_death_heb);
-          const hebcalDate = new HDate(inputDate);
-          // console.log(hebcalDate.renderGematriya());
-          const hebrewDate = hebcalDate.renderGematriya();
+          // const inputDate = new Date(response.data.date_death_heb);
+          // const hebcalDate = new HDate(inputDate);
+          // // console.log(hebcalDate.renderGematriya());
+          // const hebrewDate = hebcalDate.renderGematriya();
           // console.log(hebrewDate);
 
           setProfileHeaderData([
@@ -384,7 +383,7 @@ function Overview(props) {
             { label: "שכול מרובה", value: response.data.bereavement },
 
             { label: "תאריך פטירה", value: response.data.date_death },
-            { label: "תאריך פטירה עברי", value: hebrewDate },
+            { label: "תאריך פטירה עברי", value: response.data.date_death },
 
             {
               label: "נסיבות נפילה ראשי",
@@ -636,9 +635,9 @@ function Overview(props) {
           </Grid>
         </MDBox> */}
       </Header>
-      <MDBox pt={1} pb={3}>
+      {/* <MDBox pt={1} pb={3}>
         <CasualtiesFamilyTable halalID={params.id} viewType="Halal" />
-      </MDBox>
+      </MDBox> */}
       {showError()}
       {showLoading()}
       {/* {NavigateUser()} */}

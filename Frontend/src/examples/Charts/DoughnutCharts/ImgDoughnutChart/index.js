@@ -1,3 +1,4 @@
+/* eslint-disable import/no-unresolved */
 /* eslint-disable react/default-props-match-prop-types */
 /* eslint-disable react/prop-types */
 /**
@@ -35,8 +36,15 @@ import MDTypography from "components/MDTypography";
 // import Img from "assets/images/logobazak.png";
 import configs from "examples/Charts/DoughnutCharts/ImgDoughnutChart/configs";
 
+import ChartDataLabels from "chartjs-plugin-datalabels";
+
 function ImgDoughnutChart({ icon, title, description, height, chart, donatImg }) {
-  const { data, options } = configs(chart.labels || [], chart.datasets || {}, chart.cutout);
+  const { data, options, plugins } = configs(
+    chart.labels || [],
+    chart.datasets || {},
+    chart.cutout,
+    ChartDataLabels
+  );
 
   const renderChart = (
     <MDBox py={2} pr={2} pl={icon.component ? 1 : 2}>
@@ -78,17 +86,17 @@ function ImgDoughnutChart({ icon, title, description, height, chart, donatImg })
                 src={donatImg}
                 style={{
                   position: "absolute",
-                  top: "55%",
+                  top: "64%",
                   left: "50%",
                   transform: "translate(-50%, -50%)",
-                  width: "60px",
-                  height: "60px;",
+                  width: "100px",
+                  height: "100px",
                 }}
                 alt=""
               />
             )}
 
-            <Doughnut data={data} options={options} />
+            <Doughnut data={data} options={options} plugins={plugins} />
           </MDBox>
         ),
         [chart, height]
@@ -104,7 +112,7 @@ ImgDoughnutChart.defaultProps = {
   icon: { color: "mekatnar", component: "" },
   title: "",
   description: "",
-  height: "19.125rem",
+  height: "12.5rem",
   donatImg: "",
 };
 

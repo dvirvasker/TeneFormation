@@ -39,17 +39,19 @@ Coded by www.creative-tim.com
 */
 
 // Material Dashboard 2 React layouts
-
+import KshirotMisgrot from "layouts/dashboard/kshirotMisgrot";
+import GenralInfo from "layouts/dashboard/genralInfo";
+import MashkTech from "layouts/dashboard/mashkTeh";
+import NesoaShchikaDashbord from "layouts/dashboard/nesoaShchika";
 import Dashboard from "layouts/dashboard/Tene/dashMain";
+import Halfim from "layouts/dashboard/halfim";
 import HomePage from "layouts/home";
-import CasualtiesFamilyTable from "layouts/tables/casualtiesFamilyTable";
-import SoldierKevaTable from "layouts/tables/soldierKevaTable";
-import SoldierHalalTable from "layouts/tables/soliderHalalTable";
 import AdminManagementTable from "layouts/tables/userManagementTable";
 // @mui icons
 import Icon from "@mui/material/Icon";
 //my components
 import AboutPage from "views/aboutpage/AboutPage";
+import Pagedamagedtools from "layouts/dashboard/damagedtools";
 // import Error404 from "views/Error404";
 
 const routes = [
@@ -67,7 +69,7 @@ const routes = [
     key: "genralInfo",
     icon: <Icon fontSize="small">troubleshoot</Icon>,
     route: "/genralInfo",
-    component: <Dashboard />,
+    component: <GenralInfo />,
   },
   {
     type: "collapse",
@@ -75,7 +77,7 @@ const routes = [
     key: "kshirotMisgrot",
     icon: <Icon fontSize="small">build</Icon>,
     route: "/kshirotMisgrot",
-    component: <Dashboard />,
+    component: <KshirotMisgrot />,
   },
   {
     type: "collapse",
@@ -83,7 +85,7 @@ const routes = [
     key: "mashkTech",
     icon: <Icon fontSize="small">supervisor_account</Icon>,
     route: "/mashkTech",
-    component: <Dashboard />,
+    component: <MashkTech />,
   },
   {
     type: "collapse",
@@ -91,7 +93,7 @@ const routes = [
     key: "damegedTools",
     icon: <Icon fontSize="small">car_crash</Icon>,
     route: "/damegedTools",
-    component: <Dashboard />,
+    component: <Pagedamagedtools />,
   },
   {
     type: "collapse",
@@ -99,7 +101,7 @@ const routes = [
     key: "nesoaShchika",
     icon: <Icon fontSize="small">handyman</Icon>,
     route: "/nesoaShchika",
-    component: <Dashboard />,
+    component: <NesoaShchikaDashbord />,
   },
   {
     type: "collapse",
@@ -107,16 +109,16 @@ const routes = [
     key: "halfim",
     icon: <Icon fontSize="small">autorenew</Icon>,
     route: "/halfim",
-    component: <Dashboard />,
+    component: <Halfim />,
   },
-  {
-    type: "collapse",
-    name: "תובנות מרכזיות",
-    key: "summaryInsights",
-    icon: <Icon fontSize="small">bar_chart</Icon>,
-    route: "/summaryInsights",
-    component: <Dashboard />,
-  },
+  // {
+  //   type: "collapse",
+  //   name: "תובנות מרכזיות",
+  //   key: "summaryInsights",
+  //   icon: <Icon fontSize="small">bar_chart</Icon>,
+  //   route: "/summaryInsights",
+  //   component: <Dashboard />,
+  // },
 ];
 
 export default routes;

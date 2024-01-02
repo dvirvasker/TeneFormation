@@ -1,3 +1,4 @@
+/* eslint-disable consistent-return */
 /**
 =========================================================
 * Material Dashboard 2 React - v2.1.0
@@ -19,7 +20,7 @@ import colors from "assets/theme/base/colors";
 
 const { gradients, dark } = colors;
 
-function configs(labels, datasets) {
+function configs(labels, datasets, datalabels) {
   const backgroundColors = [];
 
   if (datasets.backgroundColors) {
@@ -54,7 +55,21 @@ function configs(labels, datasets) {
       maintainAspectRatio: false,
       plugins: {
         legend: {
-          display: false,
+          display: true,
+        },
+        datalabels: {
+          font: {
+            size: 14,
+            weight: "bold",
+          },
+          textAlign: "center",
+          textFont: "Rubik",
+          color: "rgb(246, 241, 238)",
+          formatter: (value) => {
+            if (value === 0) {
+              return "";
+            }
+          },
         },
       },
       interaction: {
@@ -86,6 +101,7 @@ function configs(labels, datasets) {
         },
       },
     },
+    plugins: [datalabels],
   };
 }
 

@@ -52,69 +52,82 @@ mongoose
 //user routes
 const authRoutes = require("./routes/authentication/auth");
 const userRoutes = require("./routes/authentication/users");
-app.use("/TapiTableApi", authRoutes);
-app.use("/TapiTableApi", userRoutes);
+app.use("/TeneFormationApi", authRoutes);
+app.use("/TeneFormationApi", userRoutes);
 
 //Template Example Requests routes for Client
 // const HolyaReports = require("./routes/reports/report");
-// app.use("/TapiTableApi/HolyaReports", HolyaReports);
+// app.use("/TeneFormationApi/HolyaReports", HolyaReports);
 
-const CasualtiesFamily = require("./routes/casualtiesFamily/casualtiesFamily");
-app.use("/TapiTableApi/CasualtiesFamily", CasualtiesFamily);
+const MashkTeh = require("./routes/mashkTeh/mashkTeh");
+app.use("/TeneFormationApi/mashkTeh", MashkTeh);
 
-const SoldiersKeva = require("./routes/soldiersKeva/soldiersKeva");
-app.use("/TapiTableApi/SoldiersKeva", SoldiersKeva);
+const MashkTehArchive = require("./routes/mashkTeh/mashkTehArchive");
+app.use("/TeneFormationApi/mashkTehArchive", MashkTehArchive);
 
-const halals = require("./routes/halal/halal");
-app.use("/TapiTableApi/halals", halals);
+const Holiyot = require("./routes/holiyot/holiyot");
+app.use("/TeneFormationApi/Holiyot", Holiyot);
 
-const ranks = require("./routes/rank/rank");
-app.use("/TapiTableApi/ranks", ranks);
+const HoliyotArchive = require("./routes/holiyot/holiyotArchive");
+app.use("/TeneFormationApi/HoliyotArchive", HoliyotArchive);
 
-const familystatus = require("./routes/familystatus/familystatus");
-app.use("/TapiTableApi/familystatus", familystatus);
+const Militaryindustry = require("./routes/militaryindustry/militaryindustry");
+app.use("/TeneFormationApi/Militaryindustry", Militaryindustry);
 
-const forces = require("./routes/force/force");
-app.use("/TapiTableApi/forces", forces);
+const MilitaryindustryArchive = require("./routes/militaryindustry/militaryindustryArchive");
+app.use("/TeneFormationApi/MilitaryindustryArchive", MilitaryindustryArchive);
 
-const servicetypes = require("./routes/servicetype/servicetype");
-app.use("/TapiTableApi/servicetypes", servicetypes);
+const Civilindustry = require("./routes/civilindustry/civilindustry");
+app.use("/TeneFormationApi/Civilindustry", Civilindustry);
 
-const professions = require("./routes/profession/profession");
-app.use("/TapiTableApi/professions", professions);
+const CivilindustryArchive = require("./routes/civilindustry/civilindustryArchive");
+app.use("/TeneFormationApi/CivilindustryArchive", CivilindustryArchive);
 
-const minoritys = require("./routes/minority/minority");
-app.use("/TapiTableApi/minoritys", minoritys);
+const Halfim = require("./routes/halfim/halfim");
+app.use("/TeneFormationApi/Halfim", Halfim);
 
-const mainfalls = require("./routes/mainfall/mainfall");
-app.use("/TapiTableApi/mainfalls", mainfalls);
-
-const cemeterys = require("./routes/cemetery/cemetery");
-app.use("/TapiTableApi/cemetery", cemeterys);
-
-const relationships = require("./routes/relationship/relationship");
-app.use("/TapiTableApi/relationship", relationships);
-
-const Pikod = require("./routes/units/pikod");
-app.use("/TapiTableApi/Pikod", Pikod);
-
-const Ogda = require("./routes/units/ogda");
-app.use("/TapiTableApi/Ogda", Ogda);
-
-const Hativa = require("./routes/units/hativa");
-app.use("/TapiTableApi/Hativa", Hativa);
-
-const Gdod = require("./routes/units/gdod");
-app.use("/TapiTableApi/Gdod", Gdod);
+const HalfimArchive = require("./routes/halfim/halfimArchive");
+app.use("/TeneFormationApi/HalfimArchive", HalfimArchive);
 
 //* file uploader Routes
 // upload files
 const fileuploaderRoutes = require("./routes/fileuploader/fileuploader");
-app.use("/TapiTableApi", fileuploaderRoutes);
+app.use("/TeneFormationApi", fileuploaderRoutes);
+
+const damagedtools = require("./routes/damagedtools/damagedtools");
+app.use("/TeneFormationApi/damagedtools", damagedtools);
+
+const archiveddamagedtools = require("./routes/damagedtools/archiveddamagedtools");
+app.use("/TeneFormationApi/archiveddamagedtools", archiveddamagedtools);
+
+const nesoashchika = require("./routes/nesoashchika/nesoashchika");
+app.use("/TeneFormationApi/nesoashchika", nesoashchika);
+
+const archivenesoashchika = require("./routes/nesoashchika/archivenesoashchika");
+app.use("/TeneFormationApi/archivenesoashchika", archivenesoashchika);
+
+const Personnel = require("./routes/personnel/personnel");
+app.use("/TeneFormationApi/personnel", Personnel);
+
+const PersonnelArchive = require("./routes/personnel/personnelArchive");
+app.use("/TeneFormationApi/personnelArchive", PersonnelArchive);
+
+const SdacPower = require("./routes/sdacPower/sdacPower");
+app.use("/TeneFormationApi/sdacPower", SdacPower);
+
+const SdacPowerArchive = require("./routes/sdacPower/sdacPowerArchive");
+app.use("/TeneFormationApi/sdacPowerArchive", SdacPowerArchive);
+
+const Kshirot = require("./routes/kshirot/Kshirot");
+app.use("/TeneFormationApi/kshirot", Kshirot);
+
+const KshirotrArchive = require("./routes/kshirot/kshirotArchive");
+app.use("/TeneFormationApi/kshirotArchive", KshirotrArchive);
+
 
 //! ----------------- nodemailer --------------------
 // app.use(express.static(path.join(__dirname, "./public")));
-// app.post("/TapiTableApi/sendemail", (req, res) => {
+// app.post("/TeneFormationApi/sendemail", (req, res) => {
 //   console.log(req.body);
 //   const { mail } = req.body;
 //   const { type } = req.body;
@@ -129,7 +142,7 @@ app.use("/TapiTableApi", fileuploaderRoutes);
 //   });
 //   sendEmail(mailList, type, msd, reportID, zadik, amlah);
 // });
-// app.post("/TapiTableApi/sendemail/sourceHoli", (req, res) => {
+// app.post("/TeneFormationApi/sendemail/sourceHoli", (req, res) => {
 //   console.log("sendemail/sourceHoli");
 //   console.log(req.body);
 //   // const { sourceHoli } = req.body;

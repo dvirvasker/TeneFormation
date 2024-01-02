@@ -35,6 +35,8 @@ import configs from "examples/Charts/BarCharts/HorizontalBarChart/configs";
 // Material Dashboard 2 React base styles
 import colors from "assets/theme/base/colors";
 
+import ChartDataLabels from "chartjs-plugin-datalabels";
+
 function HorizontalBarChart({ icon, title, description, height, chart }) {
   const chartDatasets = chart.datasets
     ? chart.datasets.map((dataset) => ({
@@ -50,7 +52,7 @@ function HorizontalBarChart({ icon, title, description, height, chart }) {
       }))
     : [];
 
-  const { data, options } = configs(chart.labels || [], chartDatasets);
+  const { data, options, plugins } = configs(chart.labels || [], chartDatasets, ChartDataLabels);
 
   const renderChart = (
     <MDBox py={2} pr={2} pl={icon.component ? 1 : 2}>
@@ -87,7 +89,7 @@ function HorizontalBarChart({ icon, title, description, height, chart }) {
       {useMemo(
         () => (
           <MDBox height={height}>
-            <Bar data={data} options={options} />
+            <Bar data={data} options={options} plugins={plugins} />
           </MDBox>
         ),
         [chart, height]

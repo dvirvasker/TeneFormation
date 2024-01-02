@@ -1,3 +1,4 @@
+/* eslint-disable import/no-unresolved */
 /**
 =========================================================
 * Material Dashboard 2 React - v2.1.0
@@ -32,9 +33,14 @@ import MDTypography from "components/MDTypography";
 
 // ReportsLineChart configurations
 import configs from "examples/Charts/LineCharts/ReportsLineChart/configs";
+import ChartDataLabels from "chartjs-plugin-datalabels";
 
 function ReportsLineChart({ color, title, description, date, chart }) {
-  const { data, options } = configs(chart.labels || [], chart.datasets || {});
+  const { data, options, plugins } = configs(
+    chart.labels || [],
+    chart.datasets || {},
+    ChartDataLabels
+  );
 
   return (
     <Card sx={{ height: "100%" }}>
@@ -51,7 +57,7 @@ function ReportsLineChart({ color, title, description, date, chart }) {
               mt={-5}
               height="12.5rem"
             >
-              <Line data={data} options={options} />
+              <Line data={data} options={options} plugins={plugins} />
             </MDBox>
           ),
           [chart, color]

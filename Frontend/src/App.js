@@ -76,12 +76,9 @@ import SignUpUser from "layouts/authentication/sign-up/signUpUser";
 import { authenticate, isAuthenticated, signin, updateRefreshCount } from "auth/index";
 
 import sidenav from "assets/theme/components/sidenav";
-import CasualtiesFamilyFormDB from "layouts/Forms/CasualtiesFamilyForms/CasualtiesFamilyFormDB";
-import HoliyaRequestFormDB from "layouts/Forms/HoliyaRequestForms/HoliyaRequestFormDB";
-import SoldierKevaFormDB from "layouts/Forms/SoldierKevaForms/SoldierKevaFormDB";
-import SoldierHalalFormDB from "layouts/Forms/SoliderHalalForms/SoliderHalalFormDB";
 import EditUser from "layouts/authentication/editUser/editUser";
 import AboutPage from "views/aboutpage/AboutPage";
+import "./font.css";
 
 export default function App() {
   const brandName = 'תפ"י';
@@ -239,23 +236,28 @@ export default function App() {
                 {/* {console.log(user.user.admin !== "0" ? AdminRoutes : routes)} */}
                 {/* {console.groupEnd()} */}
                 {/* {console.log("inside the sidenav")} */}
-                <Sidenav
-                  color={sidenavColor}
-                  brand={(transparentSidenav && !darkMode) || whiteSidenav ? brandDark : brandWhite}
-                  brandName={brandName}
-                  // hozla
-                  // routes={user.user.admin !== "0" ? AdminRoutes : routes}
-                  // tora heilit
-                  routes={
-                    user.user.admin === "0"
-                      ? AdminRoutes
-                      : user.user.admin === "1"
-                      ? UserRoutes
-                      : SemiAdminRoutes
-                  }
-                  onMouseEnter={handleOnMouseEnter}
-                  onMouseLeave={handleOnMouseLeave}
-                />
+                {pathname !== "/dashboard" ? (
+                  <Sidenav
+                    color={sidenavColor}
+                    brand={
+                      (transparentSidenav && !darkMode) || whiteSidenav ? brandDark : brandWhite
+                    }
+                    brandName={brandName}
+                    // hozla
+                    // routes={user.user.admin !== "0" ? AdminRoutes : routes}
+                    // tora heilit
+                    routes={
+                      user.user.admin === "0"
+                        ? AdminRoutes
+                        : user.user.admin === "1"
+                        ? UserRoutes
+                        : UserRoutes
+                    }
+                    onMouseEnter={handleOnMouseEnter}
+                    onMouseLeave={handleOnMouseLeave}
+                  />
+                ) : null}
+
                 <Configurator />
                 {configsButton}
               </>
@@ -318,14 +320,14 @@ export default function App() {
                     <Route path=":id" element={<EditUser />} />
                   </Route> */}
 
-                  <Route path="/soldiersKeva/profile/">
+                  {/* <Route path="/soldiersKeva/profile/">
                     <Route path=":id" element={<SoldierKevaFormDB />} />
                   </Route>
 
                   <Route path="/soldiersHalal/profile/">
                     <Route path=":id" element={<SoldierHalalFormDB />} />
                   </Route>
-
+ */}
                   <Route path="/Error404" element={<Error404 />} />
                   <Route path="/" element={<Navigate to="/dashboard" />} />
                   <Route path="*" element={<Error404 />} />
