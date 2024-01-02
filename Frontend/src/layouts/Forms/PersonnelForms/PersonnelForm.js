@@ -152,14 +152,14 @@ export default function PersonnelForm() {
     };
     setDataDB({ ...dataDB, loading: true, successmsg: false, error: false, NavigateToReferrer: false });
       axios
-      .post(`http://localhost:5000/TapiTableApi/personnel/add`, requestData)
+      .post(`http://localhost:5000/TeneFormationApi/personnel/add`, requestData)
       .then((response) => {
         setDataDB({
           ...dataDB,
           loading: false,
           error: false,
           successmsg: true,
-          NavigateToReferrer: false,
+          NavigateToReferrer: true,
         });
         console.log(response.data);
       })
@@ -192,6 +192,7 @@ export default function PersonnelForm() {
     const NavigateUser = () => {
       if (dataDB.NavigateToReferrer) {
         window.location.href = window.location.href;
+        return <Navigate to="/genralInfo" />;
       }
     };
     const showSuccess = () => (

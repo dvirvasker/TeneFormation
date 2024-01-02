@@ -64,7 +64,7 @@ export default function data() {
 
   useEffect(() => {
     axios
-      .get(`http://localhost:5000/TapiTableApi/usersLevel`)
+      .get(`http://localhost:5000/TeneFormationApi/usersLevel`)
       .then((response) => {
         // console.log(response.data);
         if (user.user.admin === "0") {
@@ -116,7 +116,7 @@ export default function data() {
   };
 
   const handleChange = () => {
-    // axios.post(`http://localhost:5000/TapiTableApi/updateApproved`, ).then((res) => {
+    // axios.post(`http://localhost:5000/TeneFormationApi/updateApproved`, ).then((res) => {
     //   // toast.success(`הטופס נשלח בהצלחה`);
     //   // history.push(`/signin`);
     //   console.log(res.data);

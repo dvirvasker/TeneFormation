@@ -67,7 +67,6 @@ import ComplexStatisticsCard from "examples/Cards/StatisticsCards/ComplexStatist
 import HorizontalBarChart from "examples/Charts/BarCharts/HorizontalBarChart";
 import VerticalBarChart from "examples/Charts/BarCharts/VerticalBarChart";
 import VerticalBarChartStacked from "examples/Charts/BarCharts/VerticalBarChartStacked";
-import CasualtiesFamilyForm from "layouts/Forms/CasualtiesFamilyForms/CasualtiesFamilyForm";
 import NesoaShchikaForm from "layouts/Forms/nesoashchika/nesoashchikaForm";
 import NesoaShchikaFormDB from "layouts/Forms/nesoashchika/nesoashchikaFormDB";
 
@@ -85,7 +84,7 @@ const NesoaShchikaDashbord = () => {
 
   useEffect(() => {
     axios
-      .get(`http://localhost:5000/TapiTableApi/nesoashchika/`)
+      .get(`http://localhost:5000/TeneFormationApi/nesoashchika/`)
       .then((response) => {
         console.log(response.data.length);
         setNum(response.data.length);
@@ -98,7 +97,7 @@ const NesoaShchikaDashbord = () => {
   useEffect(() => {
     if (num > 0) {
       axios
-        .get(`http://localhost:5000/TapiTableApi/nesoashchika/`)
+        .get(`http://localhost:5000/TeneFormationApi/nesoashchika/`)
         .then((response) => {
           console.log(response.data.length);
           setNesoashchika(response.data[0]);
@@ -144,18 +143,13 @@ const NesoaShchikaDashbord = () => {
   );
   const dashbord = () => (
     <MDBox py={1.5}>
-      <MDBox mb={4}>
-        <MDTypography variant="h3" fontWeight="medium" textGradient color="mekatnar">
-          נסועה ושחיקה
-        </MDTypography>
-      </MDBox>
       {/* <MDBox bgColor="mekatnar" opacity={0.95} borderRadius="lg" mb={5}> */}
-      <MDBox bgColor="grey-600" borderRadius="lg" pb={1} mb={5}>
+      <MDBox bgColor="light" variant="gradient" borderRadius="lg" pb={1} mb={5} mt={5}>
         <MDTypography
-          variant="h3"
+          variant="h4"
           sx={{ justifySelf: "center" }}
           fontWeight="medium"
-          color="light"
+          color="dark"
           m={1}
         >
           ממוצע ק"מ לכלי ליום
@@ -240,7 +234,7 @@ const NesoaShchikaDashbord = () => {
         <Grid item xs={12} md={8} lg={8}>
           <MDBox mb={3}>
             <VerticalBarChartStacked
-              icon={{ color: "success", component: "leaderboard" }}
+              icon={{ color: "info", component: "leaderboard" }}
               title="שחיקה מבצעית"
               chart={{
                 labels: ["דחפורים", "נמר", "סימן 3", "סימן 4"],
@@ -248,7 +242,7 @@ const NesoaShchikaDashbord = () => {
                 datasets: [
                   {
                     label: "כלים פגועים",
-                    color: "error",
+                    color: "blue_5",
                     data: [
                       nesoaShchika.dahforim_tools_damaged,
                       nesoaShchika.namer_tools_damaged,
@@ -258,7 +252,7 @@ const NesoaShchikaDashbord = () => {
                   },
                   {
                     label: "כמות כלים תקינים",
-                    color: "success",
+                    color: "blue_4",
                     data: [
                       nesoaShchika.dahforim_tools,
                       nesoaShchika.namer_tools,
@@ -281,7 +275,7 @@ const NesoaShchikaDashbord = () => {
                 datasets: [
                   {
                     label: "אחוז שחיקה",
-                    color: "black",
+                    color: "blue_light",
                     data: [dahforim, namer, c3, c4],
                   },
                 ],
@@ -301,15 +295,14 @@ const NesoaShchikaDashbord = () => {
     <DashboardLayout>
       <DashboardNavbar />
       {(user.admin === "0" || user.admin === "3") && (
-        <MDButton
-          variant="gradient"
-          onClick={() => setToAddFile(true)}
-          circular="true"
-          iconOnly="true"
-          size="medium"
-        >
-          <Icon>add</Icon>
-        </MDButton>
+         <MDButton
+         variant="gradient"
+         onClick={() => setToAddFile(true)}
+         color="mekatnar"
+         iconOnly
+       >
+         <Icon>edit</Icon>    
+       </MDButton>
       )}
 
       {dashbord()}

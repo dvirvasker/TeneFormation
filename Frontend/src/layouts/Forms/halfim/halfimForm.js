@@ -221,13 +221,13 @@ export default function HoliyaRequestForm() {
     };
 
     axios
-      .post(`http://localhost:5000/TapiTableApi/Halfim/${checkData}`, requestData)
+      .post(`http://localhost:5000/TeneFormationApi/Halfim/${checkData}`, requestData)
       .then((response) => {
         // toast.success(`הטופס נשלח בהצלחה`);
         console.log(response.data);
         if (checkData === "update") {
           axios
-            .post(`http://localhost:5000/TapiTableApi/HalfimArchive/add`, archiveData)
+            .post(`http://localhost:5000/TeneFormationApi/HalfimArchive/add`, archiveData)
             .then((res) => {
               // toast.success(`הטופס נשלח בהצלחה`);
               console.log(res.data);
@@ -299,7 +299,7 @@ export default function HoliyaRequestForm() {
 
   useEffect(() => {
     axios
-      .get(`http://localhost:5000/TapiTableApi/Halfim/`)
+      .get(`http://localhost:5000/TeneFormationApi/Halfim/`)
       .then(async (response) => {
         console.log(response.data);
         if (response.data !== null) {
@@ -528,7 +528,7 @@ export default function HoliyaRequestForm() {
                     </FormGroup>
                   </Col>
                 </Row>
-                <Row style={{ paddingLeft: "1%", paddingRight: "1%", paddingBottom: "2%" }}>
+                <Row style={{ paddingLeft: "1%", paddingRight: "1%", paddingBottom: "0%" }}>
                   <Col>
                     <FormGroup>
                       <h6 style={{}}>אכזרית</h6>
@@ -578,13 +578,35 @@ export default function HoliyaRequestForm() {
                     </FormGroup>
                   </Col>
                 </Row>
-
-                <Row style={{ paddingRight: "1%", paddingLeft: "1%" }}>
-                  <Col>
+                <Row style={{ paddingRight: "35%", paddingLeft: "35%", paddingTop:"0%" , paddingBottom:"2%"}}>
+                <Col>
                     <MDTypography variant="h5" fontWeight="large" color="mekatnar" mt={1}>
+                      סך כלים עומדים:
+                    </MDTypography>
+                  </Col>
+                  <Col>
+                    <MDTypography variant="h5" fontWeight="large" color="dark" mt={1}>
+                      {sumItems}
+                    </MDTypography>
+                  </Col>
+
+                </Row>
+                <Row style={{ paddingRight: "1%", paddingLeft: "1%" }}>
+                  <Row>
+                  <Col>
+                  <MDTypography variant="h5" fontWeight="large" color="mekatnar" mt={1}>
                       הנצלת חלפים:
                     </MDTypography>
-                    <FormGroup>
+                  </Col>
+                   <Col>
+                   <MDTypography variant="h5" fontWeight="large" color="dark" mt={1}>
+                      {hanztlatHalfim}
+                    </MDTypography>
+                   </Col>
+                  </Row>
+                  <Row>
+                  <Col>
+                  <FormGroup>
                       <h6 style={{}}>ס'3 רמ"ח</h6>
                       <Input
                         placeholder="ס'3 רמ''ח"
@@ -595,11 +617,8 @@ export default function HoliyaRequestForm() {
                       />
                     </FormGroup>
                   </Col>
-
-                  <Col>
-                    <MDTypography variant="h5" fontWeight="large" color="dark" mt={1}>
-                      {hanztlatHalfim}
-                    </MDTypography>
+                   <Col>
+                   
                     <FormGroup>
                       <h6 style={{}}>תומ"ת</h6>
                       <Input
@@ -611,6 +630,9 @@ export default function HoliyaRequestForm() {
                       />
                     </FormGroup>
                   </Col>
+                  </Row>
+
+                 
                   <Col>
                     <MDTypography variant="h5" fontWeight="large" color="mekatnar" mt={1}>
                       החזרה לכשירות:
@@ -642,22 +664,7 @@ export default function HoliyaRequestForm() {
                     </FormGroup>
                   </Col>
                 </Row>
-                <Row style={{ paddingRight: "1%", paddingLeft: "1%" }}>
-                  <Col>
-                    <MDTypography variant="h5" fontWeight="large" color="mekatnar" mt={1}>
-                      סך כלים עומדים:
-                    </MDTypography>
-                  </Col>
-                  <Col>
-                    <MDTypography variant="h5" fontWeight="large" color="dark" mt={1}>
-                      {sumItems}
-                    </MDTypography>
-                  </Col>
-                  <Col>
-                    <MDTypography variant="h5" fontWeight="large" color="mekatnar" mt={1}>
-                      פריטים במלאי אפס:
-                    </MDTypography>
-                  </Col>
+                <Row style={{ paddingRight: "35%", paddingLeft: "35%", paddingTop:"1%" }}>
                   <Col>
                     <FormGroup>
                       <h6 style={{}}>פריטים במלאי אפס</h6>

@@ -123,7 +123,7 @@ export default function MashkTechFormDB() {
 
   useEffect(() => {
     axios
-      .get(`http://localhost:5000/TapiTableApi/mashkTeh`)
+      .get(`http://localhost:5000/TeneFormationApi/mashkTeh`)
       .then((response) => {
         setDataDB(response.data);
         setArchiveData(response.data)
@@ -161,6 +161,7 @@ export default function MashkTechFormDB() {
     const NavigateUser = () => {
       if (dataDB.NavigateToReferrer) {
         window.location.href = window.location.href;
+        return <Navigate to="/mashkTech" />;
       }
     };
     const showSuccess = () => (
@@ -185,11 +186,6 @@ export default function MashkTechFormDB() {
             הטופס עודכן בהצלחה
           </MDTypography>
           <DialogContent>
-            <MDTypography variant="h6" fontWeight="medium" color="white" mt={1}>
-              <MDButton variant="outlined" onClick={handleCloseSuccsecModal}>
-                סגור
-              </MDButton>
-            </MDTypography>
           </DialogContent>
         </MDBox>
       </Dialog>
@@ -321,14 +317,14 @@ export default function MashkTechFormDB() {
         outpost_defenses: dataDB.outpost_defenses,
       };
       axios
-      .post(`http://localhost:5000/TapiTableApi/mashkTeh/update`, requestData)
+      .post(`http://localhost:5000/TeneFormationApi/mashkTeh/update`, requestData)
       .then((response) => {
         setDataDB({
           ...dataDB,
           loading: false,
           error: false,
           successmsg: true,
-          NavigateToReferrer: false,
+          NavigateToReferrer: true,
         });
         console.log(response.data);
       })
@@ -383,7 +379,7 @@ export default function MashkTechFormDB() {
         };
         
        await axios
-      .post(`http://localhost:5000/TapiTableApi/mashkTehArchive/add`, archiverequestData )
+      .post(`http://localhost:5000/TeneFormationApi/mashkTehArchive/add`, archiverequestData )
       .then((response) => {
         console.log("response.data");
         console.log(response.data);

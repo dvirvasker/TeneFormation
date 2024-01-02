@@ -111,6 +111,7 @@ import {HDate, months} from '@hebcal/core';
 export default function KshirotFormDB() {
 
   const [archiveData, setArchiveData] = useState({});
+  const [timeUpdate, setTimeUpdate] = useState("1900-01-01T00:01");;
   const [dataDB, setDataDB] = useState({
     weeksArray : [{}],
 
@@ -130,12 +131,13 @@ export default function KshirotFormDB() {
 
   useEffect(() => {
     axios
-      .get(`http://localhost:5000/TapiTableApi/kshirot`)
+      .get(`http://localhost:5000/TeneFormationApi/kshirot`)
       .then((response) => {
         console.log(response.data)
         setDataDB(response.data.weeksArray);
         setArchiveData(response.data.weeksArray);
        setWeekArray(response.data.weeksArray);
+       setTimeUpdate(response.data.updatedAt);
       })
       .catch((error) => {
         console.log(error)
@@ -198,6 +200,7 @@ export default function KshirotFormDB() {
     const NavigateUser = () => {
       if (dataDB.NavigateToReferrer) {
         window.location.href = window.location.href;
+        return <Navigate to="/genralInfo" />;
       }
     };
     const showSuccess = () => (
@@ -300,14 +303,14 @@ export default function KshirotFormDB() {
        weeksArray: weekArray ,
       };
       axios
-      .post(`http://localhost:5000/TapiTableApi/kshirot/update`, requestData)
+      .post(`http://localhost:5000/TeneFormationApi/kshirot/update`, requestData)
       .then((response) => {
         setDataDB({
           ...dataDB,
           loading: false,
           error: false,
           successmsg: true,
-          NavigateToReferrer: false,
+          NavigateToReferrer: true,
         });
         console.log(response.data);
       })
@@ -331,7 +334,7 @@ export default function KshirotFormDB() {
         };
         
        await axios
-      .post(`http://localhost:5000/TapiTableApi/kshirotArchive/add`, archiverequestData )
+      .post(`http://localhost:5000/TeneFormationApi/kshirotArchive/add`, archiverequestData )
       .then((response) => {
         console.log("response.data");
         console.log(response.data);
@@ -525,6 +528,10 @@ export default function KshirotFormDB() {
                       <Icon fontSize="small">upload</Icon>&nbsp;
                     </MDButton>
                   </div>
+                  {timeUpdate !== "1900-01-01T00:01" &&
+               <MDTypography variant="h6" textGradient color="dark">
+                 עדכון אחרון:{timeUpdate.slice(0,10)} {timeUpdate.slice(11,16)}
+               </MDTypography>}
                 </Form>
               </CardBody>
             </Card>

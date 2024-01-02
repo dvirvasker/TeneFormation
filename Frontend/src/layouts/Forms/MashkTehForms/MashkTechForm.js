@@ -202,14 +202,14 @@ export default function MashkTechForm() {
     };
     setDataDB({ ...dataDB, loading: true, successmsg: false, error: false, NavigateToReferrer: false });
       axios
-      .post(`http://localhost:5000/TapiTableApi/mashkTeh/add`, requestData)
+      .post(`http://localhost:5000/TeneFormationApi/mashkTeh/add`, requestData)
       .then((response) => {
         setDataDB({
           ...dataDB,
           loading: false,
           error: false,
           successmsg: true,
-          NavigateToReferrer: false,
+          NavigateToReferrer: true,
         });
         console.log(response.data);
       })
@@ -242,6 +242,7 @@ export default function MashkTechForm() {
     const NavigateUser = () => {
       if (dataDB.NavigateToReferrer) {
         window.location.href = window.location.href;
+        return <Navigate to="/mashkTech" />;
       }
     };
     const showSuccess = () => (
@@ -266,11 +267,6 @@ export default function MashkTechForm() {
             הטופס נוסף בהצלחה
           </MDTypography>
           <DialogContent>
-            <MDTypography variant="h6" fontWeight="medium" color="white" mt={1}>
-              <MDButton variant="outlined" onClick={handleCloseSuccsecModal}>
-                סגור
-              </MDButton>
-            </MDTypography>
           </DialogContent>
         </MDBox>
       </Dialog>

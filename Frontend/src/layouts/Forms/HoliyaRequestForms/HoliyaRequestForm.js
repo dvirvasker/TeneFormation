@@ -230,7 +230,7 @@ export default function HoliyaRequestForm() {
 
   useEffect(() => {
     axios
-      .get(`http://localhost:5000/TapiTableApi/Pikod/`)
+      .get(`http://localhost:5000/TeneFormationApi/Pikod/`)
       .then((response) => {
         setPikods(response.data);
       })
@@ -240,7 +240,7 @@ export default function HoliyaRequestForm() {
       });
 
     axios
-      .get(`http://localhost:5000/TapiTableApi/SourceHoliClassType/`)
+      .get(`http://localhost:5000/TeneFormationApi/SourceHoliClassType/`)
       .then((response) => {
         setClassReportDB(response.data);
         const temp = response.data.map((item) => ({ label: item.name, id: item._id }));
@@ -275,7 +275,7 @@ export default function HoliyaRequestForm() {
 
   function checkZadik(evt) {
     axios
-      .get(`http://localhost:5000/TapiTableApi/HolyaReports/report/forms/getAllZadikNotFinished`)
+      .get(`http://localhost:5000/TeneFormationApi/HolyaReports/report/forms/getAllZadikNotFinished`)
       .then((response) => {
         response.data.forEach((element) => {
           if (data.zadik !== "" && element.zadik === data.zadik) {
@@ -512,7 +512,7 @@ export default function HoliyaRequestForm() {
 
     console.log(requestData);
     axios
-      .post(`http://localhost:5000/TapiTableApi/HolyaReports/report`, requestData)
+      .post(`http://localhost:5000/TeneFormationApi/HolyaReports/report`, requestData)
       .then((response) => {
         setData({
           ...data,
@@ -561,7 +561,7 @@ export default function HoliyaRequestForm() {
 
   useEffect(() => {
     axios
-      .get(`http://localhost:5000/TapiTableApi/HolyaReports/report`)
+      .get(`http://localhost:5000/TeneFormationApi/HolyaReports/report`)
       .then(async (response) => {
         response.data.forEach((element) => {
           msdArray.push(element.msd);

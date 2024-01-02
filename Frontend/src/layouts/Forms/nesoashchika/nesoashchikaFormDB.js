@@ -116,7 +116,7 @@ export default function NesoaShchikaFormDB() {
 
   useEffect(() => {
     axios
-      .get(`http://localhost:5000/TapiTableApi/nesoashchika/`)
+      .get(`http://localhost:5000/TeneFormationApi/nesoashchika/`)
       .then((response) => {
         setReportData(response.data[0]);
       })
@@ -205,14 +205,14 @@ export default function NesoaShchikaFormDB() {
 
     console.log(requestData);
     axios
-      .post(`http://localhost:5000/TapiTableApi/nesoashchika/update/${reportData._id}`, requestData)
+      .post(`http://localhost:5000/TeneFormationApi/nesoashchika/update/${reportData._id}`, requestData)
       .then((response) => {
         setData({
           ...data,
           loading: false,
           error: false,
           successmsg: true,
-          NavigateToReferrer: false,
+          NavigateToReferrer: true,
         });
         // toast.success(`הטופס נשלח בהצלחה`);
         // history.push(`/signin`);
@@ -300,7 +300,7 @@ export default function NesoaShchikaFormDB() {
 
     console.log(archiverequestData);
     axios
-      .post(`http://localhost:5000/TapiTableApi/archivenesoashchika/add`, archiverequestData)
+      .post(`http://localhost:5000/TeneFormationApi/archivenesoashchika/add`, archiverequestData)
       .then((response) => {
         setData({
           ...data,
@@ -429,8 +429,8 @@ export default function NesoaShchikaFormDB() {
 
   const NavigateUser = () => {
     if (data.NavigateToReferrer) {
-      // return <Navigate to="/damegedTools" />;
       window.location.href = window.location.href;
+      return <Navigate to="/nesoaShchika" />
     }
   };
 

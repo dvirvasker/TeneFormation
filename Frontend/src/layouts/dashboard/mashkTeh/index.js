@@ -105,7 +105,7 @@ const mashkTeh = () => {
 
     useEffect(() => {
       axios
-       .get(`http://localhost:5000/TapiTableApi/mashkTeh/`)
+       .get(`http://localhost:5000/TeneFormationApi/mashkTeh/`)
        .then((response) => {
          console.log(response.data);
          if (response.data !== null) {
@@ -221,17 +221,16 @@ const mashkTeh = () => {
               <MDButton
                   variant="gradient"
                   onClick={checkData === "add"? (() => setToAddFile(true)): (() => setToEditFile(true))}
-                  size="large"
                   color="mekatnar"
+                  iconOnly
                 >
-                   עדכן טופס
                   <Icon>edit</Icon>    
                 </MDButton>
             </MDBox>
         </MDBox>):null}
 
         
-        <MDBox bgColor="grey-700" borderRadius="lg" pb={1} mb={5} mt={5}>
+        <MDBox bgColor="light" variant="gradient" borderRadius="lg" pb={1} mb={5} mt={5}>
                 <Grid container sx={{ justifyContent: "space-evenly"}} spacing={2}>
                     <Grid item xs={6} md={4} lg={1.5}>
                         <MDBox mb={1}>
@@ -294,7 +293,7 @@ const mashkTeh = () => {
         <MDBox>
           <Grid container spacing={3}>
            <Grid item xs={12} md={6} lg={6}>
-           <MDBox bgColor="#fff" borderRadius="lg" variant="gradient" opacity={3} p={2}>
+           <MDBox bgColor="#fff" borderRadius="lg" variant="gradient" opacity={3} p={4.5}>
            <MDTypography variant="h5" color="mekatnar" >
                  כשירות משקים מטכליים
               </MDTypography>
@@ -323,7 +322,7 @@ const mashkTeh = () => {
               </Grid>
 
               <Grid item xs={12} md={6} lg={4}>
-              <h5 style={{textAlign:"center" , fontWeight:"bold" , marginTop:"2rem"}}> מלאר</h5>
+              <h5 style={{textAlign:"center" , fontWeight:"bold" , marginTop:"2rem"}}> מלאר  </h5>
               <MDCircularProgress
                 value={malarCalPercent.toFixed(0)}
                 color={ksirotColor(malarCalPercent)[0]}
@@ -339,7 +338,7 @@ const mashkTeh = () => {
           <Grid item xs={12} md={6} lg={6}>
           <MDBox mb={2}>
             <VerticalBarChart
-              icon={{ color: "mekatnar", component: "bar_chart_sharpIcon" }}
+              icon={{ color: "info", component: "bar_chart_sharpIcon" }}
               title="קליטות אמל'''ח - פלטפורמות"
               // description="Sales related to age average"
               chart={{
@@ -347,7 +346,7 @@ const mashkTeh = () => {
                 datasets: [
                   {
                     label: "כמות",
-                    color: "mekatnar",
+                    color: "blue_5",
                     data: [mashkTehDB.barack, mashkTehDB.robotics, mashkTehDB.nativ_hasra, mashkTehDB.lhat, mashkTehDB.raklar],
                   },
                 ],
@@ -362,13 +361,13 @@ const mashkTeh = () => {
         <MDBox>
          <Grid container spacing={3}>
            <Grid item xs={12} md={8} lg={4}>
-           <MDBox bgColor="#fff" borderRadius="lg" variant="gradient" opacity={3} p={2}>
+           <MDBox bgColor="#fff" borderRadius="lg" variant="gradient" opacity={3} p={4.5}>
            <MDTypography variant="h5" color="mekatnar">
                 כשירות מערך האיסוף
               </MDTypography>
               <Row>
              
-             <Grid item xs={12} md={6} lg={4}>
+             <Grid item xs={12} md={6} lg={6}>
              <h5 style={{textAlign:"center" , fontWeight:"bold" , marginTop:"2rem"}}> פיקוד צפון</h5>
               <MDCircularProgress
                 value={pikodZafonCal.toFixed(0)}
@@ -380,7 +379,7 @@ const mashkTeh = () => {
               </Grid>
             
             
-             <Grid item xs={12} md={6} lg={4}>
+             <Grid item xs={12} md={6} lg={6}>
              <h5 style={{textAlign:"center" , fontWeight:"bold" , marginTop:"2rem"}}> פיקוד דרום</h5>
               <MDCircularProgress
                 value={pikodDaromCal.toFixed(0)}
@@ -397,7 +396,7 @@ const mashkTeh = () => {
            <Grid item xs={12} md={4} lg={4}>
           <MDBox mb={3}>
             <HorizontalBarChart
-              icon={{ color: "dark", component: "bar_chart_sharpIcon" }}
+              icon={{ color: "info", component: "bar_chart_sharpIcon" }}
               title="קליטות אמל''ח - אמצעים טכנולוגיים"
               // description="Sales related to age average"
               chart={{
@@ -405,7 +404,7 @@ const mashkTeh = () => {
                 datasets: [
                   {
                     label: "אמצעים טכנולוגיים",
-                    color: "black",
+                    color: "blue_light",
                     data: [mashkTehDB.life_support, mashkTehDB.bow, mashkTehDB.windbreaker, mashkTehDB.hanit],
                   },
                 ],
@@ -416,7 +415,7 @@ const mashkTeh = () => {
         <Grid item xs={12} md={4} lg={4}>
           <MDBox mb={3}>
             <HorizontalBarChart
-              icon={{ color: "primary", component: "bar_chart_sharpIcon" }}
+              icon={{ color: "info", component: "bar_chart_sharpIcon" }}
               title=" קליטות אמל''ח -רוק''ק"
               // description="Sales related to age average"
               chart={{
@@ -424,7 +423,7 @@ const mashkTeh = () => {
                 datasets: [
                   {
                     label: "אחוז שחיקה",
-                    color: "dark",
+                    color: "blue_dark",
                     data: [mashkTehDB.dummy_platforms, mashkTehDB.rear_line_platforms, mashkTehDB.rock_pos, mashkTehDB.outpost_defenses],
                   },
                 ],

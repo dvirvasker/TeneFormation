@@ -45,9 +45,6 @@ Coded by www.creative-tim.com
 import Dashboard from "layouts/dashboard";
 import HomePage from "layouts/home";
 // import RequiredProjects from "layouts/requiedProjects";
-import CasualtiesFamilyTable from "layouts/tables/casualtiesFamilyTable";
-import SoldierKevaTable from "layouts/tables/soldierKevaTable";
-import SoldierHalalTable from "layouts/tables/soliderHalalTable";
 import AdminManagementTable from "layouts/tables/userManagementTable";
 // @mui icons
 import Icon from "@mui/material/Icon";
@@ -56,77 +53,77 @@ import Icon from "@mui/material/Icon";
 import AboutPage from "views/aboutpage/AboutPage";
 // import Error404 from "views/Error404";
 
-const SemiAdminRoutes = [
-  // {
-  //   type: "collapse",
-  //   name: "דף בית",
-  //   key: "HomePage",
-  //   icon: <Icon fontSize="small">home</Icon>,
-  //   route: "/HomePage",
-  //   component: <HomePage userView="" />,
-  // },
-  // {
-  //   type: "collapse",
-  //   name: "דשבורד",
-  //   key: "dashboard",
-  //   icon: <Icon fontSize="small">dashboard</Icon>,
-  //   route: "/dashboard",
-  //   component: <Dashboard />,
-  // },
-  {
-    type: "collapse",
-    name: "טבלת ניהול חללים",
-    key: "casualtiesTable",
-    icon: <Icon fontSize="small">military_tech</Icon>,
-    route: "/casualtiesTable",
-    component: <SoldierHalalTable />,
-  },
-  {
-    type: "collapse",
-    name: "ניהול קשרי קבע",
-    key: "soldiersTable",
-    icon: <Icon fontSize="small">contact_phone</Icon>,
-    route: "/soldiersTable",
-    component: <SoldierKevaTable />,
-  },
-  {
-    type: "collapse",
-    name: "דוחות קרובי חללים",
-    key: "CasualtiesFamilyTable",
-    icon: <Icon fontSize="small">family_restroom</Icon>,
-    route: "/CasualtiesFamilyTable",
-    component: <CasualtiesFamilyTable halalID="null" viewType="All" />,
-  },
-  {
-    type: "divider",
-  },
-  {
-    type: "collapse",
-    name: "ניהול משתמשים",
-    key: "AdminManagementTable",
-    icon: <Icon fontSize="small"> manage_accounts</Icon>,
-    route: "/AdminManagementTable",
-    component: <AdminManagementTable />,
-  },
-  // {
-  //   type: "collapse",
-  //   name: "בקשות החוליה שלי",
-  //   key: "Table2",
-  //   icon: <Icon fontSize="small">contact_page</Icon>,
-  //   route: "/Table2",
-  //   component: <HoliyotRequestsTablePersonal />,
-  // },
+// const SemiAdminRoutes = [
+//   // {
+//   //   type: "collapse",
+//   //   name: "דף בית",
+//   //   key: "HomePage",
+//   //   icon: <Icon fontSize="small">home</Icon>,
+//   //   route: "/HomePage",
+//   //   component: <HomePage userView="" />,
+//   // },
+//   // {
+//   //   type: "collapse",
+//   //   name: "דשבורד",
+//   //   key: "dashboard",
+//   //   icon: <Icon fontSize="small">dashboard</Icon>,
+//   //   route: "/dashboard",
+//   //   component: <Dashboard />,
+//   // },
+//   {
+//     type: "collapse",
+//     name: "טבלת ניהול חללים",
+//     key: "casualtiesTable",
+//     icon: <Icon fontSize="small">military_tech</Icon>,
+//     route: "/casualtiesTable",
+//     component: <SoldierHalalTable />,
+//   },
+//   {
+//     type: "collapse",
+//     name: "ניהול קשרי קבע",
+//     key: "soldiersTable",
+//     icon: <Icon fontSize="small">contact_phone</Icon>,
+//     route: "/soldiersTable",
+//     component: <SoldierKevaTable />,
+//   },
+//   {
+//     type: "collapse",
+//     name: "דוחות קרובי חללים",
+//     key: "CasualtiesFamilyTable",
+//     icon: <Icon fontSize="small">family_restroom</Icon>,
+//     route: "/CasualtiesFamilyTable",
+//     component: <CasualtiesFamilyTable halalID="null" viewType="All" />,
+//   },
+//   {
+//     type: "divider",
+//   },
+//   {
+//     type: "collapse",
+//     name: "ניהול משתמשים",
+//     key: "AdminManagementTable",
+//     icon: <Icon fontSize="small"> manage_accounts</Icon>,
+//     route: "/AdminManagementTable",
+//     component: <AdminManagementTable />,
+//   },
+//   // {
+//   //   type: "collapse",
+//   //   name: "בקשות החוליה שלי",
+//   //   key: "Table2",
+//   //   icon: <Icon fontSize="small">contact_page</Icon>,
+//   //   route: "/Table2",
+//   //   component: <HoliyotRequestsTablePersonal />,
+//   // },
 
-  // {
-  //   type: "divider",
-  // },
-  // {
-  //   type: "collapse",
-  //   name: "אודות",
-  //   key: "about-us",
-  //   icon: <Icon fontSize="small">info</Icon>,
-  //   route: "/about-us",
-  //   component: <AboutPage />,
-  // },
-];
-export default SemiAdminRoutes;
+//   // {
+//   //   type: "divider",
+//   // },
+//   // {
+//   //   type: "collapse",
+//   //   name: "אודות",
+//   //   key: "about-us",
+//   //   icon: <Icon fontSize="small">info</Icon>,
+//   //   route: "/about-us",
+//   //   component: <AboutPage />,
+//   // },
+// ];
+// export default SemiAdminRoutes;

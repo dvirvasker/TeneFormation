@@ -151,6 +151,6 @@ const archivedamagedToolsSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-const archiveDamagedTools = mongoose.model("archiveDamagedTools", archivedamagedToolsSchema);
+const DamagedToolsArchive = mongoose.model("damagedToolsArchive", archivedamagedToolsSchema);
 
-module.exports = archiveDamagedTools;
+module.exports = DamagedToolsArchive;

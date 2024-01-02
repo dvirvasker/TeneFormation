@@ -26,7 +26,7 @@ import Icon from "@mui/material/Icon";
 import MDBox from "components/MDBox";
 import MDTypography from "components/MDTypography";
 
-function SimpleInfoCard({ color, icon, title, description, value }) {
+function SimpleInfoCard({ color, icon, title, description, value, py }) {
   return (
     <Card>
       <MDBox p={1} mx={2} display="flex" justifyContent="center">
@@ -47,7 +47,7 @@ function SimpleInfoCard({ color, icon, title, description, value }) {
           </MDBox>
         )}
       </MDBox>
-      <MDBox pb={1} px={1} textAlign="center" lineHeight={1}>
+      <MDBox pb={1} py={py} px={1} textAlign="center" lineHeight={1}>
         {value && (
           <MDTypography variant="h5" fontWeight="medium">
             {value}
@@ -72,6 +72,7 @@ SimpleInfoCard.defaultProps = {
   color: "mekatnar",
   value: "",
   description: "",
+  py: 1,
 };
 
 // Typechecking props for the SimpleInfoCard
@@ -89,6 +90,7 @@ SimpleInfoCard.propTypes = {
   title: PropTypes.string.isRequired,
   description: PropTypes.string,
   value: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
+  py: PropTypes.number,
 };
 
 export default SimpleInfoCard;

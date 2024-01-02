@@ -1,3 +1,4 @@
+/* eslint-disable import/no-unresolved */
 /* eslint-disable prettier/prettier */
 /**
 =========================================================
@@ -145,15 +146,12 @@ function Dashboard() {
     <>
       {user.admin === "0" || user.admin === "6" ? (
         <MDButton onClick={() => setHalfim(true)} color="mekatnar" iconOnly>
-          <Icon>add</Icon>
+          <Icon>edit</Icon>
         </MDButton>
       ) : null}
 
       <MDBox py={3}>
-        <MDTypography variant="h4" color="mekatnar">
-          חלפים
-        </MDTypography>
-        <MDBox bgColor="grey-700" borderRadius="lg" pb={1} mb={5} mt={5}>
+        <MDBox bgColor="light" variant="gradient" borderRadius="lg" pb={1} mb={5} mt={3}>
           <Grid container sx={{ justifyContent: "space-evenly" }} spacing={2}>
             <Grid item xs={6} md={4} lg={2}>
               <MDBox mb={1}>
@@ -183,7 +181,7 @@ function Dashboard() {
           <Grid container spacing={3}>
             <Grid item xs={12} md={6} lg={6}>
               <VerticalBarChart
-                icon={{ color: "mekatnar", component: "leaderboard" }}
+                icon={{ color: "info", component: "leaderboard" }}
                 title="פלטפורמות"
                 description="עומד על ח''ח"
                 chart={{
@@ -201,7 +199,7 @@ function Dashboard() {
                   datasets: [
                     {
                       label: "כמות",
-                      color: "mekatnar",
+                      color: "blue_dark",
                       data: [
                         halfimData.mk4Number,
                         halfimData.malarGinsNumber,
@@ -220,7 +218,7 @@ function Dashboard() {
             </Grid>
             <Grid item xs={12} md={6} lg={6}>
               <HorizontalBarChart
-                icon={{ color: "mekatnar", component: "leaderboard" }}
+                icon={{ color: "info", component: "leaderboard" }}
                 title="כלים עומדים"
                 description="בפילוח אוגדות מתמרנות"
                 chart={{
@@ -228,7 +226,7 @@ function Dashboard() {
                   datasets: [
                     {
                       label: "כמות",
-                      color: "dark",
+                      color: "blue_light",
                       data: [
                         halfimData.ogda162,
                         halfimData.ogda36,
@@ -359,7 +357,7 @@ function Dashboard() {
 
   useEffect(async () => {
     await axios
-      .get(`http://localhost:5000/TapiTableApi/Halfim/`)
+      .get(`http://localhost:5000/TeneFormationApi/Halfim/`)
       .then(async (response) => {
         console.log(response.data);
         if (response.data !== null) {

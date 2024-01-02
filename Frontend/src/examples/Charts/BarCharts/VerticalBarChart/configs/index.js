@@ -59,7 +59,7 @@ function configs(labels, datasets, datalabels) {
             padding: 10,
             color: "#9ca2b7",
             font: {
-              size: 11,
+              size: 13,
               family: typography.fontFamily,
               style: "normal",
               lineHeight: 2,
@@ -78,7 +78,7 @@ function configs(labels, datasets, datalabels) {
             color: "#9ca2b7",
             padding: 10,
             font: {
-              size: 11,
+              size: 15,
               family: typography.fontFamily,
               style: "normal",
               lineHeight: 2,

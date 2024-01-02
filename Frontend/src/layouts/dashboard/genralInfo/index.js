@@ -133,7 +133,7 @@ const genralInfo = () => {
 
   useEffect(() => {
     axios
-     .get(`http://localhost:5000/TapiTableApi/personnel/`)
+     .get(`http://localhost:5000/TeneFormationApi/personnel/`)
      .then((response) => {
        console.log(response.data);
        if (response.data !== null) {
@@ -163,7 +163,7 @@ const genralInfo = () => {
      });
 
      axios
-     .get(`http://localhost:5000/TapiTableApi/sdacPower/`)
+     .get(`http://localhost:5000/TeneFormationApi/sdacPower/`)
      .then((response) => {
        console.log(response.data);
        if (response.data !== null) {
@@ -201,7 +201,7 @@ const genralInfo = () => {
      });
 
      axios
-     .get(`http://localhost:5000/TapiTableApi/kshirot/`)
+     .get(`http://localhost:5000/TeneFormationApi/kshirot/`)
      .then((response) => {
        console.log(response.data);
        if (response.data !== null) {
@@ -309,18 +309,18 @@ const genralInfo = () => {
       </MDBox>):null}
 
     <MDBox py={1.5}>
-      <MDBox bgColor="grey-700" borderRadius="lg" pb={1} mb={5}>
+      <MDBox bgColor="light" variant="gradient" borderRadius="lg" pb={1} mb={5}>
         <MDTypography
           variant="h4"
           sx={{ justifySelf: "center" }}
           fontWeight="medium"
-          color="light"
+          color="dark"
           m={2}
         >
            אנשים -כ"א פעיל: {totalSolider}
         </MDTypography>
-        <Grid container sx={{ justifyContent: "space-evenly" }} spacing={2}>
-          <Grid item xs={6} md={4} lg={1}>
+        <Grid container sx={{ justifyContent: "space-evenly" }} spacing={0}>
+          <Grid item xs={6} md={4} lg={1.3}>
             <MDBox mb={1.5}>
               <SimpleInfoCard
                 title="חובה"
@@ -328,7 +328,7 @@ const genralInfo = () => {
               />
             </MDBox>
           </Grid>
-          <Grid item xs={6} md={4} lg={1}>
+          <Grid item xs={6} md={4} lg={1.3}>
             <MDBox mb={1.5}>
               <SimpleInfoCard
                 title="קבע"
@@ -336,7 +336,7 @@ const genralInfo = () => {
               />
             </MDBox>
           </Grid>
-          <Grid item xs={6} md={4} lg={1}>
+          <Grid item xs={6} md={4} lg={1.3}>
             <MDBox mb={1.5}>
               <SimpleInfoCard
                 title="אע''צ"
@@ -344,7 +344,7 @@ const genralInfo = () => {
               />
             </MDBox>
           </Grid>
-          <Grid item xs={6} md={4} lg={1}>
+          <Grid item xs={6} md={4} lg={1.3}>
             <MDBox mb={1.5}>
               <SimpleInfoCard
                 title="לומדים"
@@ -352,7 +352,7 @@ const genralInfo = () => {
               />
             </MDBox>
           </Grid>
-          <Grid item xs={6} md={4} lg={1}>
+          <Grid item xs={6} md={4} lg={1.3}>
             <MDBox mb={1.5}>
               <SimpleInfoCard
                 title="מילוואים"
@@ -360,7 +360,7 @@ const genralInfo = () => {
               />
             </MDBox>
           </Grid>
-          <Grid item xs={6} md={4} lg={1}>
+          <Grid item xs={6} md={4} lg={1.3}>
             <MDBox mb={1.5}>
               <SimpleInfoCard
                 title="נפגעים"
@@ -368,7 +368,7 @@ const genralInfo = () => {
               />
             </MDBox>
           </Grid>
-          <Grid item xs={6} md={4} lg={1}>
+          <Grid item xs={6} md={4} lg={1.3}>
             <MDBox mb={1.5}>
               <SimpleInfoCard
                 title="חזרו ליחידה"
@@ -376,7 +376,7 @@ const genralInfo = () => {
               />
             </MDBox>
           </Grid>
-          <Grid item xs={6} md={4} lg={1}>
+          <Grid item xs={6} md={4} lg={1.3}>
             <MDBox mb={1.5}>
               <SimpleInfoCard
                 title="חללים"
@@ -409,14 +409,14 @@ const genralInfo = () => {
         <Grid item xs={12} md={4} lg={4}>
           <MDBox mb={3}>
             <VerticalBarChart
-              icon={{ color: "mekatnar", component: "leaderboard" }}
+              icon={{ color: "info", component: "leaderboard" }}
               title = "פיקוד דרום"
               chart={{
                 labels: ["רכב","צמ''ה","תומ''ת", "נגמ''ש", "חס''צ", "נמר ", "טנקים"],
                 datasets: [
                   {
                     label: "כמות",
-                    color: "mekatnar",
+                    color: "blue_5",
                     data: [ sdacPower.darom_car , sdacPower.darom_zma, sdacPower.darom_tomat, sdacPower.darom_ngmash, sdacPower.darom_hashaz, sdacPower.darom_namer, sdacPower.darom_tank],
                   },
                 ],
@@ -427,14 +427,14 @@ const genralInfo = () => {
         <Grid item xs={12} md={4} lg={4}>
           <MDBox mb={3}>
             <VerticalBarChart
-              icon={{ color: "mekatnar", component: "leaderboard" }}
+              icon={{ color: "info", component: "leaderboard" }}
               title = "פיקוד מרכז"
               chart={{
                 labels: ["רכב", "צמ''ה", "נגמ''ש", "טנקים"],
                 datasets: [
                   {
                     label: "כמות",
-                    color: "mekatnar",
+                    color: "blue_4",
                     data: [sdacPower.merkaz_car, sdacPower.merkaz_zma, sdacPower.merkaz_ngmash, sdacPower.merkaz_tank],
                   },
                 ],
@@ -445,7 +445,7 @@ const genralInfo = () => {
         <Grid item xs={12} md={4} lg={4}>
           <MDBox mb={3}>
             <VerticalBarChartStacked
-              icon={{ color: "mekatnar", component: "leaderboard" }}
+              icon={{ color: "info", component: "leaderboard" }}
               title = "פיקוד צפון"
               chart={{
                 labels: ["רכב","דחפורים","תומ''ת", "נגמ''ש", "חט''צ", "נמר", "טנקים"],
@@ -453,7 +453,7 @@ const genralInfo = () => {
                 datasets: [
                   {
                     label: "כמות",
-                    color: "mekatnar",
+                    color: "blue_light",
                     data: [ sdacPower.zafon_car , sdacPower.zafon_zma, sdacPower.zafon_tomat, sdacPower.zafon_ngmash, sdacPower.zafon_hashaz, sdacPower.zafon_namer, sdacPower.zafon_tank],
                   },
                 ],
@@ -482,7 +482,7 @@ const genralInfo = () => {
       </MDBox>):null}
       </MDBox>
       <Grid container sx={{ justifyContent: "space-evenly" }} spacing={2}>
-        <Grid item xs={12} md={6} lg={3}>
+        <Grid item xs={12} md={6} lg={6}>
             <MDBox mb={3}>
               <ReportsLineChart
                 color="dark"
@@ -501,7 +501,7 @@ const genralInfo = () => {
               />
             </MDBox>
           </Grid>
-          <Grid item xs={12} md={6} lg={3}>
+          <Grid item xs={12} md={6} lg={6}>
             <MDBox mb={3}>
               <ReportsLineChart
                 color="dark"
@@ -517,8 +517,10 @@ const genralInfo = () => {
                 }}
               />
             </MDBox>
-          </Grid>
-          <Grid item xs={12} md={6} lg={3}>
+            </Grid>
+      </Grid>
+      <Grid container sx={{ justifyContent: "space-evenly" }} spacing={2} marginTop={3}>
+          <Grid item xs={12} md={6} lg={6}>
             <MDBox mb={3}>
               <ReportsLineChart
                 color="dark"
@@ -535,7 +537,7 @@ const genralInfo = () => {
               />
             </MDBox>
           </Grid>
-          <Grid item xs={12} md={6} lg={3}>
+          <Grid item xs={12} md={6} lg={6}>
             <MDBox mb={3}>
               <ReportsLineChart
                 color="dark"
@@ -552,8 +554,7 @@ const genralInfo = () => {
               />
             </MDBox>
           </Grid>
-        
-      </Grid>
+          </Grid>
       {(personnelDate !== "1900-01-01T00:01" ||
           sdacPowerDate !== "1900-01-01T00:01" ) && (
           <MDTypography variant="h6" textGradient color="secondary">

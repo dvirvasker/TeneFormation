@@ -1,3 +1,4 @@
+/* eslint-disable import/no-unresolved */
 /* eslint-disable react/jsx-no-useless-fragment */
 /* eslint-disable react/self-closing-comp */
 /* eslint-disable react/no-unescaped-entities */
@@ -58,6 +59,7 @@ import ImgDoughnutChart from "examples/Charts/DoughnutCharts/ImgDoughnutChart";
 import { Navigate, Outlet } from "react-router-dom";
 import { CardBody, Col, Container, Form, FormGroup, FormText, Input, Label, Row } from "reactstrap";
 
+// eslint-disable-next-line import/no-unresolved
 import Img3 from "assets/images/unitsimg/pikudmerkaz.png";
 import Img2 from "assets/images/unitsimg/pikudtzafon.png";
 import MDButton from "components/MDButton";
@@ -67,7 +69,6 @@ import ComplexStatisticsCard from "examples/Cards/StatisticsCards/ComplexStatist
 import HorizontalBarChart from "examples/Charts/BarCharts/HorizontalBarChart";
 import VerticalBarChart from "examples/Charts/BarCharts/VerticalBarChart";
 import VerticalBarChartStacked from "examples/Charts/BarCharts/VerticalBarChartStacked";
-import CasualtiesFamilyForm from "layouts/Forms/CasualtiesFamilyForms/CasualtiesFamilyForm";
 // import DashboardHeader from "../components/DashboardHeader";
 import DamagedtoolsForm from "layouts/Forms/damagedtools/damagedtoolsForm";
 import DamagedtoolsFormDB from "layouts/Forms/damagedtools/damagedtoolsFormDB";
@@ -101,7 +102,7 @@ const damagedtoolsDashbord = () => {
 
   useEffect(() => {
     axios
-      .get(`http://localhost:5000/TapiTableApi/damagedtools/`)
+      .get(`http://localhost:5000/TeneFormationApi/damagedtools/`)
       .then((response) => {
         console.log(response.data.length);
         setNum(response.data.length);
@@ -114,7 +115,7 @@ const damagedtoolsDashbord = () => {
   useEffect(() => {
     if (num > 0) {
       axios
-        .get(`http://localhost:5000/TapiTableApi/damagedtools/`)
+        .get(`http://localhost:5000/TeneFormationApi/damagedtools/`)
         .then((response) => {
           console.log(response.data.length);
           setDamagedtool(response.data[0]);
@@ -238,13 +239,8 @@ const damagedtoolsDashbord = () => {
   );
   const dashbord = () => (
     <MDBox py={1.5}>
-      <MDBox mb={4}>
-        <MDTypography variant="h3" fontWeight="medium" textGradient color="mekatnar">
-          כלים פגועים
-        </MDTypography>
-      </MDBox>
       {/* <MDBox bgColor="mekatnar" opacity={0.95} borderRadius="lg" mb={5}> */}
-      <MDBox bgColor="grey-600" borderRadius="lg" pb={1} mb={5}>
+      <MDBox bgColor="light" borderRadius="lg" variant="gradient" pb={1} mb={5} mt={5}>
         <Grid container sx={{ justifyContent: "space-evenly" }} spacing={2}>
           <Grid item xs={6} md={4} lg={2}>
             <MDBox mb={1.5}>
@@ -298,10 +294,11 @@ const damagedtoolsDashbord = () => {
           </Grid>
         </Grid>
       </MDBox>
-      <Grid container sx={{ justifyContent: "space-evenly" }} spacing={1}>
-        <Grid item xs={12} md={4} lg={2}>
-          <MDBox mb={1.5} style={{ paddingTop: "100px" }}>
+      <Grid container sx={{ justifyContent: "space-evenly" }} spacing={2}>
+        <Grid item xs={12} md={4} lg={2} >
+          <MDBox mb={1.5} color="white"  style={{ paddingTop: "0px" }}>
             <SimpleInfoCard
+            py={14.5}
               // icon="account_balance"
               title="הוכשרו מכלים שנפגעו"
               // description="Belong Interactive"
@@ -343,7 +340,7 @@ const damagedtoolsDashbord = () => {
         <Grid item xs={12} md={8} lg={4}>
           <MDBox mb={3}>
             <VerticalBarChartStacked
-              icon={{ color: "success", component: "leaderboard" }}
+              icon={{ color: "mekatnar", component: "leaderboard" }}
               title="עד תמרון"
               chart={{
                 labels: ["טנקים", 'מלא"ר/גינס', "נמר", "דחפור", 'חס"צ'],
@@ -378,8 +375,9 @@ const damagedtoolsDashbord = () => {
           </MDBox>
         </Grid>
         <Grid item xs={12} md={4} lg={2}>
-          <MDBox mb={1.5} style={{ paddingTop: "100px" }}>
+          <MDBox mb={1.5} style={{ paddingTop: "0px" }}>
             <SimpleInfoCard
+            py={14.5}
               // icon="account_balance"
               title="הוכשרו מכלים שנפגעו"
               // description="Belong Interactive"
@@ -420,7 +418,7 @@ const damagedtoolsDashbord = () => {
         <Grid item xs={12} md={8} lg={4}>
           <MDBox mb={3}>
             <VerticalBarChartStacked
-              icon={{ color: "success", component: "leaderboard" }}
+              icon={{ color: "mekatnar", component: "leaderboard" }}
               title="מתחילת התמרון"
               chart={{
                 labels: ["טנקים", 'מלא"ר/גינס', "נמר", "דחפור", 'חס"צ'],
@@ -454,11 +452,11 @@ const damagedtoolsDashbord = () => {
             />
           </MDBox>
         </Grid>
-        <Grid container sx={{ justifyContent: "space-evenly" }} spacing={2}>
+        <Grid container sx={{ justifyContent: "space-evenly" }} spacing={2} mt={3}>
           <Grid item xs={12} md={6} lg={6}>
             <MDBox mb={3}>
               <VerticalBarChartStacked
-                icon={{ color: "success", component: "leaderboard" }}
+                icon={{ color: "mekatnar", component: "leaderboard" }}
                 title='לפי סוג רק"ם'
                 chart={{
                   labels: ["טנקים", 'מלא"ר/גינס', "נמר", "דחפור", 'חס"צ'],
@@ -466,7 +464,7 @@ const damagedtoolsDashbord = () => {
                   datasets: [
                     {
                       label: "תוקן",
-                      color: "success",
+                      color: "blue_dark",
                       data: [
                         damagedtool.tank_fix,
                         damagedtool.malar_fix,
@@ -488,7 +486,7 @@ const damagedtoolsDashbord = () => {
                     },
                     {
                       label: "עד חודש",
-                      color: "blue_dark",
+                      color: "blue_5",
                       data: [
                         damagedtool.tank_till_month,
                         damagedtool.malar_till_month,
@@ -499,7 +497,7 @@ const damagedtoolsDashbord = () => {
                     },
                     {
                       label: "מעל חודש",
-                      color: "mekatnar",
+                      color: "blue_4",
                       data: [
                         damagedtool.tank_up_month,
                         damagedtool.malar_up_month,
@@ -510,7 +508,7 @@ const damagedtoolsDashbord = () => {
                     },
                     {
                       label: "תיקון ארוך",
-                      color: "error",
+                      color: "blue_sky",
                       data: [
                         damagedtool.tank_long_fix,
                         damagedtool.malar_long_fix,
@@ -527,7 +525,7 @@ const damagedtoolsDashbord = () => {
           <Grid item xs={12} md={6} lg={6}>
             <MDBox mb={3}>
               <VerticalBarChartStacked
-                icon={{ color: "success", component: "leaderboard" }}
+                icon={{ color: "mekatnar", component: "leaderboard" }}
                 title='לפי מיקום הרק"ם'
                 chart={{
                   labels: ["במרחב הפיקוד", "אגד", 'מש"א', "קסרפילר"],
@@ -535,7 +533,7 @@ const damagedtoolsDashbord = () => {
                   datasets: [
                     {
                       label: "תוקן",
-                      color: "success",
+                      color: "blue_dark",
                       data: [
                         damagedtool.pikod_fix,
                         damagedtool.egad_fix,
@@ -555,7 +553,7 @@ const damagedtoolsDashbord = () => {
                     },
                     {
                       label: "עד חודש",
-                      color: "blue_dark",
+                      color: "blue_5",
                       data: [
                         damagedtool.pikod_till_month,
                         damagedtool.egad_till_month,
@@ -565,7 +563,7 @@ const damagedtoolsDashbord = () => {
                     },
                     {
                       label: "מעל חודש",
-                      color: "mekatnar",
+                      color: "blue_4",
                       data: [
                         damagedtool.pikod_up_month,
                         damagedtool.egad_up_month,
@@ -575,7 +573,7 @@ const damagedtoolsDashbord = () => {
                     },
                     {
                       label: "תיקון ארוך",
-                      color: "error",
+                      color: "blue_sky",
                       data: [
                         damagedtool.pikod_long_fix,
                         damagedtool.egad_long_fix,
@@ -601,18 +599,13 @@ const damagedtoolsDashbord = () => {
     <DashboardLayout>
       <DashboardNavbar />
       {(user.admin === "0" || user.admin === "4") && (
-        <MDButton
+          <MDButton
           variant="gradient"
           onClick={() => setToAddFile(true)}
-          // onClick={() => {
-          //   // setIsInfoPressed(true);
-          //   // setpressedID(hozla._id);
-          // }}
-          circular="true"
-          iconOnly="true"
-          size="medium"
+          color="mekatnar"
+          iconOnly
         >
-          <Icon>add</Icon>
+          <Icon>edit</Icon>    
         </MDButton>
       )}
       {/* <DashboardHeader /> */}

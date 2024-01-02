@@ -163,13 +163,13 @@ export default function HoliyaRequestForm() {
     console.log(requestData);
     console.log(archiveData);
     axios
-      .post(`http://localhost:5000/TapiTableApi/Holiyot/${checkData}`, requestData)
+      .post(`http://localhost:5000/TeneFormationApi/Holiyot/${checkData}`, requestData)
       .then((response) => {
         // toast.success(`הטופס נשלח בהצלחה`);
         console.log(response.data);
         if (checkData === "update") {
           axios
-            .post(`http://localhost:5000/TapiTableApi/HoliyotArchive/add`, archiveData)
+            .post(`http://localhost:5000/TeneFormationApi/HoliyotArchive/add`, archiveData)
             .then((res) => {
               // toast.success(`הטופס נשלח בהצלחה`);
               console.log(res.data);
@@ -234,7 +234,7 @@ export default function HoliyaRequestForm() {
 
   useEffect(() => {
     axios
-      .get(`http://localhost:5000/TapiTableApi/Holiyot/`)
+      .get(`http://localhost:5000/TeneFormationApi/Holiyot/`)
       .then(async (response) => {
         console.log(response.data);
         if (response.data !== null) {

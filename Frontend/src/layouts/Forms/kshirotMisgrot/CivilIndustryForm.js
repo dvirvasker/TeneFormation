@@ -240,13 +240,13 @@ export default function HoliyaRequestForm() {
     console.log(requestData);
     console.log(archiveData);
     axios
-      .post(`http://localhost:5000/TapiTableApi/Civilindustry/${checkData}`, requestData)
+      .post(`http://localhost:5000/TeneFormationApi/Civilindustry/${checkData}`, requestData)
       .then((response) => {
         // toast.success(`הטופס נשלח בהצלחה`);
         console.log(response.data);
         if (checkData === "update") {
           axios
-            .post(`http://localhost:5000/TapiTableApi/CivilindustryArchive/add`, archiveData)
+            .post(`http://localhost:5000/TeneFormationApi/CivilindustryArchive/add`, archiveData)
             .then((res) => {
               // toast.success(`הטופס נשלח בהצלחה`);
               console.log(res.data);
@@ -318,7 +318,7 @@ export default function HoliyaRequestForm() {
 
   useEffect(() => {
     axios
-      .get(`http://localhost:5000/TapiTableApi/Civilindustry/`)
+      .get(`http://localhost:5000/TeneFormationApi/Civilindustry/`)
       .then(async (response) => {
         console.log(response.data);
         if (response.data !== null) {
@@ -582,7 +582,7 @@ export default function HoliyaRequestForm() {
                     <MDTypography variant="h4" fontWeight="large" color="dark" mt={1}>
                       אחוז כשירות:{" "}
                       <MDBadge
-                        badgeContent={kshirot === 100 ? "100%" : `${kshirot.toFixed(2)}%`}
+                        badgeContent={kshirot === 100 ? "100%" : `${kshirot.toFixed(0)}%`}
                         color={ksirotColor(kshirot)[0]}
                         size="sm"
                         variant="contained"
@@ -595,7 +595,7 @@ export default function HoliyaRequestForm() {
                       אחוז אי כשירות:{" "}
                       <MDBadge
                         badgeContent={
-                          100 - kshirot === 100 ? "100%" : `${(100 - kshirot).toFixed(2)}%`
+                          100 - kshirot === 100 ? "100%" : `${(100 - kshirot).toFixed(0)}%`
                         }
                         color={ksirotColor(kshirot)[0]}
                         size="sm"

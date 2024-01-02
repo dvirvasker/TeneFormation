@@ -103,6 +103,19 @@ const colors = {
     focus: "#5FBDFF",
   },
 
+  blue_sky: {
+    main: "#CDF5FD",
+    focus: "#5FBDFF",
+  },
+
+  blue_5: {
+    main: "#4CACBC",
+    focus: "#5FBDFF",
+  },
+  blue_4: {
+    main: "#7FDBDA",
+    focus: "#5FBDFF",
+  },
   grey: {
     100: "#f8f9fa",
     200: "#f0f2f5",
@@ -268,6 +281,10 @@ const colors = {
     dark: {
       background: "#8097bf",
       text: "#1e2e4a",
+    },
+    blue_light: {
+      main: "#6DB9EF",
+      focus: "#5FBDFF",
     },
   },
 

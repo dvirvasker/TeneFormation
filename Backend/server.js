@@ -52,130 +52,82 @@ mongoose
 //user routes
 const authRoutes = require("./routes/authentication/auth");
 const userRoutes = require("./routes/authentication/users");
-app.use("/TapiTableApi", authRoutes);
-app.use("/TapiTableApi", userRoutes);
+app.use("/TeneFormationApi", authRoutes);
+app.use("/TeneFormationApi", userRoutes);
 
 //Template Example Requests routes for Client
 // const HolyaReports = require("./routes/reports/report");
-// app.use("/TapiTableApi/HolyaReports", HolyaReports);
-
-const CasualtiesFamily = require("./routes/casualtiesFamily/casualtiesFamily");
-app.use("/TapiTableApi/CasualtiesFamily", CasualtiesFamily);
-
-const SoldiersKeva = require("./routes/soldiersKeva/soldiersKeva");
-app.use("/TapiTableApi/SoldiersKeva", SoldiersKeva);
-
-const halals = require("./routes/halal/halal");
-app.use("/TapiTableApi/halals", halals);
-
-const ranks = require("./routes/rank/rank");
-app.use("/TapiTableApi/ranks", ranks);
-
-const familystatus = require("./routes/familystatus/familystatus");
-app.use("/TapiTableApi/familystatus", familystatus);
-
-const forces = require("./routes/force/force");
-app.use("/TapiTableApi/forces", forces);
-
-const servicetypes = require("./routes/servicetype/servicetype");
-app.use("/TapiTableApi/servicetypes", servicetypes);
-
-const professions = require("./routes/profession/profession");
-app.use("/TapiTableApi/professions", professions);
-
-const minoritys = require("./routes/minority/minority");
-app.use("/TapiTableApi/minoritys", minoritys);
-
-const mainfalls = require("./routes/mainfall/mainfall");
-app.use("/TapiTableApi/mainfalls", mainfalls);
-
-const cemeterys = require("./routes/cemetery/cemetery");
-app.use("/TapiTableApi/cemetery", cemeterys);
-
-const relationships = require("./routes/relationship/relationship");
-app.use("/TapiTableApi/relationship", relationships);
-
-const Pikod = require("./routes/units/pikod");
-app.use("/TapiTableApi/Pikod", Pikod);
-
-const Ogda = require("./routes/units/ogda");
-app.use("/TapiTableApi/Ogda", Ogda);
-
-const Hativa = require("./routes/units/hativa");
-app.use("/TapiTableApi/Hativa", Hativa);
-
-const Gdod = require("./routes/units/gdod");
-app.use("/TapiTableApi/Gdod", Gdod);
+// app.use("/TeneFormationApi/HolyaReports", HolyaReports);
 
 const MashkTeh = require("./routes/mashkTeh/mashkTeh");
-app.use("/TapiTableApi/mashkTeh", MashkTeh);
+app.use("/TeneFormationApi/mashkTeh", MashkTeh);
 
 const MashkTehArchive = require("./routes/mashkTeh/mashkTehArchive");
-app.use("/TapiTableApi/mashkTehArchive", MashkTehArchive);
+app.use("/TeneFormationApi/mashkTehArchive", MashkTehArchive);
 
 const Holiyot = require("./routes/holiyot/holiyot");
-app.use("/TapiTableApi/Holiyot", Holiyot);
+app.use("/TeneFormationApi/Holiyot", Holiyot);
 
 const HoliyotArchive = require("./routes/holiyot/holiyotArchive");
-app.use("/TapiTableApi/HoliyotArchive", HoliyotArchive);
+app.use("/TeneFormationApi/HoliyotArchive", HoliyotArchive);
 
 const Militaryindustry = require("./routes/militaryindustry/militaryindustry");
-app.use("/TapiTableApi/Militaryindustry", Militaryindustry);
+app.use("/TeneFormationApi/Militaryindustry", Militaryindustry);
 
 const MilitaryindustryArchive = require("./routes/militaryindustry/militaryindustryArchive");
-app.use("/TapiTableApi/MilitaryindustryArchive", MilitaryindustryArchive);
+app.use("/TeneFormationApi/MilitaryindustryArchive", MilitaryindustryArchive);
 
 const Civilindustry = require("./routes/civilindustry/civilindustry");
-app.use("/TapiTableApi/Civilindustry", Civilindustry);
+app.use("/TeneFormationApi/Civilindustry", Civilindustry);
 
 const CivilindustryArchive = require("./routes/civilindustry/civilindustryArchive");
-app.use("/TapiTableApi/CivilindustryArchive", CivilindustryArchive);
+app.use("/TeneFormationApi/CivilindustryArchive", CivilindustryArchive);
 
 const Halfim = require("./routes/halfim/halfim");
-app.use("/TapiTableApi/Halfim", Halfim);
+app.use("/TeneFormationApi/Halfim", Halfim);
 
 const HalfimArchive = require("./routes/halfim/halfimArchive");
-app.use("/TapiTableApi/HalfimArchive", HalfimArchive);
+app.use("/TeneFormationApi/HalfimArchive", HalfimArchive);
 
 //* file uploader Routes
 // upload files
 const fileuploaderRoutes = require("./routes/fileuploader/fileuploader");
-app.use("/TapiTableApi", fileuploaderRoutes);
+app.use("/TeneFormationApi", fileuploaderRoutes);
 
 const damagedtools = require("./routes/damagedtools/damagedtools");
-app.use("/TapiTableApi/damagedtools", damagedtools);
+app.use("/TeneFormationApi/damagedtools", damagedtools);
 
 const archiveddamagedtools = require("./routes/damagedtools/archiveddamagedtools");
-app.use("/TapiTableApi/archiveddamagedtools", archiveddamagedtools);
+app.use("/TeneFormationApi/archiveddamagedtools", archiveddamagedtools);
 
 const nesoashchika = require("./routes/nesoashchika/nesoashchika");
-app.use("/TapiTableApi/nesoashchika", nesoashchika);
+app.use("/TeneFormationApi/nesoashchika", nesoashchika);
 
 const archivenesoashchika = require("./routes/nesoashchika/archivenesoashchika");
-app.use("/TapiTableApi/archivenesoashchika", archivenesoashchika);
+app.use("/TeneFormationApi/archivenesoashchika", archivenesoashchika);
 
 const Personnel = require("./routes/personnel/personnel");
-app.use("/TapiTableApi/personnel", Personnel);
+app.use("/TeneFormationApi/personnel", Personnel);
 
 const PersonnelArchive = require("./routes/personnel/personnelArchive");
-app.use("/TapiTableApi/personnelArchive", PersonnelArchive);
+app.use("/TeneFormationApi/personnelArchive", PersonnelArchive);
 
 const SdacPower = require("./routes/sdacPower/sdacPower");
-app.use("/TapiTableApi/sdacPower", SdacPower);
+app.use("/TeneFormationApi/sdacPower", SdacPower);
 
 const SdacPowerArchive = require("./routes/sdacPower/sdacPowerArchive");
-app.use("/TapiTableApi/sdacPowerArchive", SdacPowerArchive);
+app.use("/TeneFormationApi/sdacPowerArchive", SdacPowerArchive);
 
 const Kshirot = require("./routes/kshirot/Kshirot");
-app.use("/TapiTableApi/kshirot", Kshirot);
+app.use("/TeneFormationApi/kshirot", Kshirot);
 
 const KshirotrArchive = require("./routes/kshirot/kshirotArchive");
-app.use("/TapiTableApi/kshirotArchive", KshirotrArchive);
+app.use("/TeneFormationApi/kshirotArchive", KshirotrArchive);
 
 
 //! ----------------- nodemailer --------------------
 // app.use(express.static(path.join(__dirname, "./public")));
-// app.post("/TapiTableApi/sendemail", (req, res) => {
+// app.post("/TeneFormationApi/sendemail", (req, res) => {
 //   console.log(req.body);
 //   const { mail } = req.body;
 //   const { type } = req.body;
@@ -190,7 +142,7 @@ app.use("/TapiTableApi/kshirotArchive", KshirotrArchive);
 //   });
 //   sendEmail(mailList, type, msd, reportID, zadik, amlah);
 // });
-// app.post("/TapiTableApi/sendemail/sourceHoli", (req, res) => {
+// app.post("/TeneFormationApi/sendemail/sourceHoli", (req, res) => {
 //   console.log("sendemail/sourceHoli");
 //   console.log(req.body);
 //   // const { sourceHoli } = req.body;

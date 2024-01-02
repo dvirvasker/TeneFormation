@@ -117,7 +117,7 @@ export default function DamagedtoolsFormDB() {
 
   useEffect(() => {
     axios
-      .get(`http://localhost:5000/TapiTableApi/damagedtools/`)
+      .get(`http://localhost:5000/TeneFormationApi/damagedtools/`)
       .then((response) => {
         setReportData(response.data[0]);
       })
@@ -294,14 +294,14 @@ export default function DamagedtoolsFormDB() {
 
     console.log(requestData);
     axios
-      .post(`http://localhost:5000/TapiTableApi/damagedtools/update/${reportData._id}`, requestData)
+      .post(`http://localhost:5000/TeneFormationApi/damagedtools/update/${reportData._id}`, requestData)
       .then((response) => {
         setData({
           ...data,
           loading: false,
           error: false,
           successmsg: true,
-          NavigateToReferrer: false,
+          NavigateToReferrer: true,
         });
         // toast.success(`הטופס נשלח בהצלחה`);
         // history.push(`/signin`);
@@ -477,7 +477,7 @@ export default function DamagedtoolsFormDB() {
 
     console.log(archiverequestData);
     axios
-      .post(`http://localhost:5000/TapiTableApi/archiveddamagedtools/add`, archiverequestData)
+      .post(`http://localhost:5000/TeneFormationApi/archiveddamagedtools/add`, archiverequestData)
       .then((response) => {
         setData({
           ...data,
@@ -608,8 +608,8 @@ export default function DamagedtoolsFormDB() {
 
   const NavigateUser = () => {
     if (data.NavigateToReferrer) {
-      // return <Navigate to="/damegedTools" />;
      window.location.href = window.location.href;
+       return <Navigate to="/damegedTools" />;
 
     }
   };

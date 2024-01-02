@@ -124,7 +124,7 @@ export default function SdacPowerFormDB() {
 
   useEffect(() => {
     axios
-      .get(`http://localhost:5000/TapiTableApi/sdacPower`)
+      .get(`http://localhost:5000/TeneFormationApi/sdacPower`)
       .then((response) => {
         setDataDB(response.data);
         setArchiveData(response.data)
@@ -159,6 +159,7 @@ export default function SdacPowerFormDB() {
     const NavigateUser = () => {
       if (dataDB.NavigateToReferrer) {
         window.location.href = window.location.href;
+        return <Navigate to="/genralInfo" />;
       }
     };
     const showSuccess = () => (
@@ -280,14 +281,14 @@ export default function SdacPowerFormDB() {
         zafon_car: dataDB.zafon_car,
       };
       axios
-      .post(`http://localhost:5000/TapiTableApi/sdacPower/update`, requestData)
+      .post(`http://localhost:5000/TeneFormationApi/sdacPower/update`, requestData)
       .then((response) => {
         setDataDB({
           ...dataDB,
           loading: false,
           error: false,
           successmsg: true,
-          NavigateToReferrer: false,
+          NavigateToReferrer: true,
         });
         console.log(response.data);
       })
@@ -330,7 +331,7 @@ export default function SdacPowerFormDB() {
         };
         
        await axios
-      .post(`http://localhost:5000/TapiTableApi/sdacPowerArchive/add`, archiverequestData )
+      .post(`http://localhost:5000/TeneFormationApi/sdacPowerArchive/add`, archiverequestData )
       .then((response) => {
         console.log("response.data");
         console.log(response.data);

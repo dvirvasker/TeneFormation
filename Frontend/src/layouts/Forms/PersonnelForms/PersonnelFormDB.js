@@ -124,7 +124,7 @@ export default function PersonnelFormDB() {
 
   useEffect(() => {
     axios
-      .get(`http://localhost:5000/TapiTableApi/personnel`)
+      .get(`http://localhost:5000/TeneFormationApi/personnel`)
       .then((response) => {
         setDataDB(response.data);
         setArchiveData(response.data)
@@ -158,6 +158,7 @@ export default function PersonnelFormDB() {
     const NavigateUser = () => {
       if (dataDB.NavigateToReferrer) {
         window.location.href = window.location.href;
+        return <Navigate to="/genralInfo" />;
       }
     };
     const showSuccess = () => (
@@ -272,14 +273,14 @@ export default function PersonnelFormDB() {
         miluim_halalim: dataDB.miluim_halalim,
       };
       axios
-      .post(`http://localhost:5000/TapiTableApi/personnel/update`, requestData)
+      .post(`http://localhost:5000/TeneFormationApi/personnel/update`, requestData)
       .then((response) => {
         setDataDB({
           ...dataDB,
           loading: false,
           error: false,
           successmsg: true,
-          NavigateToReferrer: false,
+          NavigateToReferrer: true,
         });
         console.log(response.data);
       })
@@ -314,7 +315,7 @@ export default function PersonnelFormDB() {
         };
         
        await axios
-      .post(`http://localhost:5000/TapiTableApi/personnelArchive/add`, archiverequestData )
+      .post(`http://localhost:5000/TeneFormationApi/personnelArchive/add`, archiverequestData )
       .then((response) => {
         console.log("response.data");
         console.log(response.data);

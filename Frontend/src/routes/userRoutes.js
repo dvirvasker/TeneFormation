@@ -46,9 +46,6 @@ import NesoaShchikaDashbord from "layouts/dashboard/nesoaShchika";
 import Dashboard from "layouts/dashboard/Tene/dashMain";
 import Halfim from "layouts/dashboard/halfim";
 import HomePage from "layouts/home";
-import CasualtiesFamilyTable from "layouts/tables/casualtiesFamilyTable";
-import SoldierKevaTable from "layouts/tables/soldierKevaTable";
-import SoldierHalalTable from "layouts/tables/soliderHalalTable";
 import AdminManagementTable from "layouts/tables/userManagementTable";
 // @mui icons
 import Icon from "@mui/material/Icon";

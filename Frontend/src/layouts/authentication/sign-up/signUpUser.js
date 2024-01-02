@@ -90,7 +90,7 @@ function SignUpUser() {
   const [pikods, setPikods] = useState([]);
   useEffect(() => {
     axios
-      .get(`http://localhost:5000/TapiTableApi/Pikod/`)
+      .get(`http://localhost:5000/TeneFormationApi/Pikod/`)
       .then((response) => {
         setPikods(response.data);
       })
@@ -307,7 +307,7 @@ function SignUpUser() {
       password: signUpData.password,
     };
     await axios
-      .post(`http://localhost:5000/TapiTableApi/signup`, newUser)
+      .post(`http://localhost:5000/TeneFormationApi/signup`, newUser)
       .then((res) => {
         console.log(`gotten new user from sign up`);
         console.log(`${res.data}`);

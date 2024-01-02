@@ -76,10 +76,6 @@ import SignUpUser from "layouts/authentication/sign-up/signUpUser";
 import { authenticate, isAuthenticated, signin, updateRefreshCount } from "auth/index";
 
 import sidenav from "assets/theme/components/sidenav";
-import CasualtiesFamilyFormDB from "layouts/Forms/CasualtiesFamilyForms/CasualtiesFamilyFormDB";
-import HoliyaRequestFormDB from "layouts/Forms/HoliyaRequestForms/HoliyaRequestFormDB";
-import SoldierKevaFormDB from "layouts/Forms/SoldierKevaForms/SoldierKevaFormDB";
-import SoldierHalalFormDB from "layouts/Forms/SoliderHalalForms/SoliderHalalFormDB";
 import EditUser from "layouts/authentication/editUser/editUser";
 import AboutPage from "views/aboutpage/AboutPage";
 

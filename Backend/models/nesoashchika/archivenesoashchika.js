@@ -63,6 +63,6 @@ const archivenesoaShchikaSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-const archiveNesoaShchika = mongoose.model("archiveNesoaShchika", archivenesoaShchikaSchema);
+const archiveNesoaShchika = mongoose.model("nesoaShchikaArchive", archivenesoaShchikaSchema);
 
 module.exports = archiveNesoaShchika;

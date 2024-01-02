@@ -58,7 +58,7 @@ function configs(labels, datasets, datalabels) {
             padding: 10,
             color: "#9ca2b7",
             font: {
-              size: 14,
+              size: 16,
               weight: 300,
               family: "Roboto",
               style: "normal",
@@ -79,7 +79,7 @@ function configs(labels, datasets, datalabels) {
             color: "#9ca2b7",
             padding: 10,
             font: {
-              size: 14,
+              size: 15,
               weight: 300,
               family: "Roboto",
               style: "normal",

@@ -214,7 +214,7 @@ function Dashboard() {
                 אחוז כשירות
               </MDTypography>
               <MDCircularProgress
-                value={militarykshirot}
+                value={militarykshirot.toFixed(0)}
                 color={ksirotColor(militarykshirot)[0]}
                 variant="gradient"
                 label
@@ -243,7 +243,7 @@ function Dashboard() {
                 אחוז כשירות
               </MDTypography>
               <MDCircularProgress
-                value={civilkshirot}
+                value={civilkshirot.toFixed(0)}
                 color={ksirotColor(civilkshirot)[0]}
                 variant="gradient"
                 label
@@ -280,7 +280,7 @@ function Dashboard() {
             </Grid>
             <Grid item xs={12} md={6} lg={6}>
               <VerticalBarChart
-                icon={{ color: "info", component: "leaderboard" }}
+                icon={{ color: "mekatnar", component: "leaderboard" }}
                 title="אחזקה אזרחית"
                 description="נתוני אחזקה אזרחית"
                 chart={{
@@ -319,7 +319,7 @@ function Dashboard() {
       <MDBox py={3}>
         <MDBox>
           <Grid container spacing={3}>
-            <Grid item xs={12} md={6} lg={2}>
+            <Grid item xs={12} md={6} lg={3}>
               <PieChart
                 icon={{ color: "mekatnar", component: "pie_chart" }}
                 title="מופעלים"
@@ -339,7 +339,7 @@ function Dashboard() {
                 }}
               />
             </Grid>
-            <Grid item xs={12} md={6} lg={4}>
+            <Grid item xs={12} md={6} lg={4.5}>
               <HorizontalBarChart
                 icon={{ color: "mekatnar", component: "leaderboard" }}
                 title="חוליות מטכ''ליות"
@@ -349,7 +349,7 @@ function Dashboard() {
                   datasets: [
                     {
                       label: "כמות",
-                      color: "dark",
+                      color: "blue_5",
                       data: [
                         holiyotData.hatal,
                         holiyotData.rapat,
@@ -361,9 +361,9 @@ function Dashboard() {
                 }}
               />
             </Grid>
-            <Grid item xs={12} md={6} lg={6}>
+            <Grid item xs={12} md={6} lg={4.5}>
               <HorizontalBarChart
-                icon={{ color: "info", component: "leaderboard" }}
+                icon={{ color: "mekatnar", component: "leaderboard" }}
                 title="מופעלים"
                 description="באחזקה אזרחית"
                 chart={{
@@ -371,7 +371,7 @@ function Dashboard() {
                   datasets: [
                     {
                       label: "כמות",
-                      color: "dark",
+                      color: "blue_4",
                       data: [
                         civilindustry.krtfilerVeZoko,
                         civilindustry.machpileKoach,
@@ -399,7 +399,7 @@ function Dashboard() {
 
   useEffect(async () => {
     await axios
-      .get(`http://localhost:5000/TapiTableApi/Holiyot/`)
+      .get(`http://localhost:5000/TeneFormationApi/Holiyot/`)
       .then(async (response) => {
         console.log(response.data);
         if (response.data !== null) {
@@ -417,7 +417,7 @@ function Dashboard() {
         console.error(error);
       });
     await axios
-      .get(`http://localhost:5000/TapiTableApi/Militaryindustry/`)
+      .get(`http://localhost:5000/TeneFormationApi/Militaryindustry/`)
       .then(async (response) => {
         console.log(response.data);
         if (response.data !== null) {
@@ -448,7 +448,7 @@ function Dashboard() {
         console.error(error);
       });
     await axios
-      .get(`http://localhost:5000/TapiTableApi/Civilindustry/`)
+      .get(`http://localhost:5000/TeneFormationApi/Civilindustry/`)
       .then(async (response) => {
         console.log(response.data);
         if (response.data !== null) {
