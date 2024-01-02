@@ -154,6 +154,24 @@ app.use("/TapiTableApi/nesoashchika", nesoashchika);
 const archivenesoashchika = require("./routes/nesoashchika/archivenesoashchika");
 app.use("/TapiTableApi/archivenesoashchika", archivenesoashchika);
 
+const Personnel = require("./routes/personnel/personnel");
+app.use("/TapiTableApi/personnel", Personnel);
+
+const PersonnelArchive = require("./routes/personnel/personnelArchive");
+app.use("/TapiTableApi/personnelArchive", PersonnelArchive);
+
+const SdacPower = require("./routes/sdacPower/sdacPower");
+app.use("/TapiTableApi/sdacPower", SdacPower);
+
+const SdacPowerArchive = require("./routes/sdacPower/sdacPowerArchive");
+app.use("/TapiTableApi/sdacPowerArchive", SdacPowerArchive);
+
+const Kshirot = require("./routes/kshirot/Kshirot");
+app.use("/TapiTableApi/kshirot", Kshirot);
+
+const KshirotrArchive = require("./routes/kshirot/kshirotArchive");
+app.use("/TapiTableApi/kshirotArchive", KshirotrArchive);
+
 
 //! ----------------- nodemailer --------------------
 // app.use(express.static(path.join(__dirname, "./public")));
