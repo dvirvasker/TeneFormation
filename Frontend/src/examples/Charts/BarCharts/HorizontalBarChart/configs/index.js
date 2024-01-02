@@ -35,7 +35,7 @@ function configs(labels, datasets, datalabels) {
           },
           textAlign: "center",
           textFont: "Rubik",
-          color: "rgb(246, 241, 238)",
+          color: "black",
           formatter: (value) => {
             if (value === 0) {
               return "";

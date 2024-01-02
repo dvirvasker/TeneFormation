@@ -78,6 +78,7 @@ import { authenticate, isAuthenticated, signin, updateRefreshCount } from "auth/
 import sidenav from "assets/theme/components/sidenav";
 import EditUser from "layouts/authentication/editUser/editUser";
 import AboutPage from "views/aboutpage/AboutPage";
+import "./font.css";
 
 export default function App() {
   const brandName = 'תפ"י';
