@@ -181,7 +181,7 @@ function Dashboard() {
           <Grid container spacing={3}>
             <Grid item xs={12} md={6} lg={6}>
               <VerticalBarChart
-                icon={{ color: "info", component: "leaderboard" }}
+                icon={{ color: "mekatnar", component: "leaderboard" }}
                 title="פלטפורמות"
                 description="עומד על ח''ח"
                 chart={{
@@ -218,7 +218,7 @@ function Dashboard() {
             </Grid>
             <Grid item xs={12} md={6} lg={6}>
               <HorizontalBarChart
-                icon={{ color: "info", component: "leaderboard" }}
+                icon={{ color: "mekatnar", component: "leaderboard" }}
                 title="כלים עומדים"
                 description="בפילוח אוגדות מתמרנות"
                 chart={{

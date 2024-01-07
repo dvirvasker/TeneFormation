@@ -338,7 +338,7 @@ const mashkTeh = () => {
           <Grid item xs={12} md={6} lg={6}>
           <MDBox mb={2}>
             <VerticalBarChart
-              icon={{ color: "info", component: "bar_chart_sharpIcon" }}
+              icon={{ color: "mekatnar", component: "bar_chart_sharpIcon" }}
               title="קליטות אמל'''ח - פלטפורמות"
               // description="Sales related to age average"
               chart={{
@@ -396,7 +396,7 @@ const mashkTeh = () => {
            <Grid item xs={12} md={4} lg={4}>
           <MDBox mb={3}>
             <HorizontalBarChart
-              icon={{ color: "info", component: "bar_chart_sharpIcon" }}
+              icon={{ color: "mekatnar", component: "bar_chart_sharpIcon" }}
               title="קליטות אמל''ח - אמצעים טכנולוגיים"
               // description="Sales related to age average"
               chart={{
@@ -415,7 +415,7 @@ const mashkTeh = () => {
         <Grid item xs={12} md={4} lg={4}>
           <MDBox mb={3}>
             <HorizontalBarChart
-              icon={{ color: "info", component: "bar_chart_sharpIcon" }}
+              icon={{ color: "mekatnar", component: "bar_chart_sharpIcon" }}
               title=" קליטות אמל''ח -רוק''ק"
               // description="Sales related to age average"
               chart={{

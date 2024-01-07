@@ -186,7 +186,7 @@ const NesoaShchikaDashbord = () => {
         <Grid item xs={12} md={6} lg={6}>
           <MDBox mb={3}>
             <VerticalBarChart
-              icon={{ color: "info", component: "local_shipping" }}
+              icon={{ color: "mekatnar", component: "local_shipping" }}
               title='ק"מ ממוצע לכלי (מתחילת התמרון עד דלתות שמים)'
               chart={{
                 labels: ["אכזרית", "פומה", "נמר", "סימן 3", "סימן 4"],
@@ -210,7 +210,7 @@ const NesoaShchikaDashbord = () => {
         <Grid item xs={12} md={6} lg={6}>
           <MDBox mb={3}>
             <VerticalBarChart
-              icon={{ color: "info", component: "local_shipping" }}
+              icon={{ color: "mekatnar", component: "local_shipping" }}
               title='שע"מ ממוצע לכלי (מתחילת התמרון עד דלתות שמים)'
               chart={{
                 labels: ["דחפורים", "פומה", "נמר", "סימן 3", "סימן 4"],
@@ -234,7 +234,7 @@ const NesoaShchikaDashbord = () => {
         <Grid item xs={12} md={8} lg={8}>
           <MDBox mb={3}>
             <VerticalBarChartStacked
-              icon={{ color: "info", component: "leaderboard" }}
+              icon={{ color: "mekatnar", component: "leaderboard" }}
               title="שחיקה מבצעית"
               chart={{
                 labels: ["דחפורים", "נמר", "סימן 3", "סימן 4"],
@@ -268,7 +268,7 @@ const NesoaShchikaDashbord = () => {
         <Grid item xs={12} md={4} lg={4}>
           <MDBox mb={3}>
             <HorizontalBarChart
-              icon={{ color: "info", component: "local_shipping" }}
+              icon={{ color: "mekatnar", component: "local_shipping" }}
               title="אחוז שחיקה לפי פלטפורמה"
               chart={{
                 labels: ["דחפורים", "נמר", "סימן 3 ", "סימן 4"],

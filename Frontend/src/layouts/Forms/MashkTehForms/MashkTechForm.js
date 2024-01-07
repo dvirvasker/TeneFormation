@@ -109,6 +109,7 @@ import {HDate, months} from '@hebcal/core';
 
 
 export default function MashkTechForm() {
+  const navigate = useNavigate();
 
   const [dataDB, setDataDB] = useState({
     hatcim: 0,
@@ -263,7 +264,7 @@ export default function MashkTechForm() {
           // mb={2}
           textAlign="center"
         >
-          <MDTypography variant="h1" fontWeight="medium" color="white" mt={1}>
+          <MDTypography variant="h3" fontWeight="medium" color="white" mt={1}>
             הטופס נוסף בהצלחה
           </MDTypography>
           <DialogContent>
@@ -289,7 +290,7 @@ export default function MashkTechForm() {
           // mb={2}
           textAlign="center"
         >
-          <MDTypography variant="h1" fontWeight="medium" color="white" mt={1}>
+          <MDTypography variant="h3" fontWeight="medium" color="white" mt={1}>
             שגיאה בהוספת הטופס
           </MDTypography>
   
@@ -320,7 +321,7 @@ export default function MashkTechForm() {
           // mb={2}
           textAlign="center"
         >
-          <MDTypography variant="h1" fontWeight="medium" color="white" mt={1}>
+          <MDTypography variant="h3" fontWeight="medium" color="white" mt={1}>
             בטעינה
           </MDTypography>
   
@@ -996,18 +997,37 @@ export default function MashkTechForm() {
                       </Col>
                     </Row>
                   </FormGroup>
-                  <div className="text-center">
-                    <MDButton
-                      color="mekatnar"
-                      size="large"
-                      onClick={onSubmit}
-                      className="btn-new-blue"
-                      type="submit"
-                    >
-                       עדכן
-                      <Icon fontSize="small">upload</Icon>&nbsp;
-                    </MDButton>
-                  </div>
+                  <FormGroup>
+                <Row>
+                  <Col>
+                    <div style={{paddingTop: "20px", paddingRight: "70%" }}>
+                      <MDButton
+                        color="success"
+                        size="large"
+                        onClick={onSubmit}
+                        className="btn-new-blue"
+                        type="submit"
+                        startIcon={<Icon fontSize="small">done</Icon>}
+                      >
+                        שמור שינויים
+                      </MDButton>
+                    </div>
+                  </Col>
+                  <Col>
+                    <div style={{paddingTop: "20px", paddingLeft: "50%" }}>
+                      <MDButton
+                        color="error"
+                        size="large"
+                        className="btn-new-blue"
+                        startIcon={<Icon fontSize="small">clear</Icon>}
+                        onClick={() => navigate(0)}
+                      >
+                          צא ללא שינויים
+                      </MDButton>
+                    </div>
+                  </Col>
+                </Row>
+                </FormGroup>
                 </Form>
               </CardBody>
             </Card>

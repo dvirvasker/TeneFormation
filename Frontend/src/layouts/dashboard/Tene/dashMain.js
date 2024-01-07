@@ -1,3 +1,4 @@
+/* eslint-disable import/no-unresolved */
 /* eslint-disable react/no-array-index-key */
 /* eslint-disable react/function-component-definition */
 /* eslint-disable no-nested-ternary */
@@ -47,8 +48,13 @@ import ImgDoughnutChart from "examples/Charts/DoughnutCharts/ImgDoughnutChart";
 import { Navigate, Outlet } from "react-router-dom";
 import { CardBody, Col, Container, Form, FormGroup, FormText, Input, Label, Row } from "reactstrap";
 
-import Img3 from "assets/images/unitsimg/pikudmerkaz.png";
-import Img2 from "assets/images/unitsimg/pikudtzafon.png";
+
+import dashboard from "assets/images/dashboard.png";
+import hierarchy from "assets/images/hierarchy.png";
+import recruitment from "assets/images/recruitment.png";
+import engineering from "assets/images/engineering.png";
+import speedometer from "assets/images/speedometer.png";
+import currency from "assets/images/currency.png";
 import DashboardHeader from "../components/DashboardHeader";
 
 const number = 15;
@@ -59,37 +65,37 @@ const MainDashbord = () => {
       name: "תמונת מצב",
       link: "/genralInfo",
       linkType: "internal",
-      image: Img3,
+      image: dashboard,
     },
     {
       name: "כשירות מסגרות",
       link: "/kshirotMisgrot",
       linkType: "internal",
-      image: Img3,
+      image: hierarchy,
     },
     {
       name: "משקים והמאמץ הטכנולוגי",
       link: "/mashkTech",
       linkType: "internal",
-      image: Img3,
+      image: recruitment,
     },
     {
       name: "כלים פגועים",
       link: "/damegedTools",
       linkType: "internal",
-      image: Img3,
+      image: engineering,
     },
     {
       name: "נסועה ושחיקה",
       link: "/nesoaShchika",
       linkType: "internal",
-      image: Img3,
+      image: speedometer,
     },
     {
       name: "חלפים",
       link: "/halfim",
       linkType: "internal",
-      image: Img3,
+      image: currency,
     },
     // {
     //   name: "תובנות מרכזיות",

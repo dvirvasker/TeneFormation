@@ -29,7 +29,7 @@ import MDBadge from "components/MDBadge";
 
 import axios from "axios";
 import React, { useEffect, useState } from "react";
-import { Link, Navigate, Outlet } from "react-router-dom";
+import { Link, Navigate, Outlet, useNavigate} from "react-router-dom";
 // import { Upload } from "antd-upload";
 // import { multipleFilesUpload } from "../../data/api";
 
@@ -71,6 +71,8 @@ import { authenticate, isAuthenticated, signin } from "auth/index";
 const { user } = isAuthenticated();
 
 export default function HoliyaRequestForm() {
+  const navigate = useNavigate();
+
   const [archiveData, setArchiveData] = useState([]);
   const [civilindustryDate, setcivilindustryDate] = useState("1900-01-01T00:01");
   const [checkData, setCheckData] = useState("update");
@@ -367,7 +369,7 @@ export default function HoliyaRequestForm() {
         // mb={2}
         textAlign="center"
       >
-        <MDTypography variant="h1" fontWeight="medium" color="white" mt={1}>
+        <MDTypography variant="h3" fontWeight="medium" color="white" mt={1}>
           טופס אחזקה צבאית עודכן{" "}
         </MDTypography>
 
@@ -397,7 +399,7 @@ export default function HoliyaRequestForm() {
         // mb={2}
         textAlign="center"
       >
-        <MDTypography variant="h1" fontWeight="medium" color="white" mt={1}>
+        <MDTypography variant="h3" fontWeight="medium" color="white" mt={1}>
           שגיאה בשליחת הטופס
         </MDTypography>
 
@@ -428,7 +430,7 @@ export default function HoliyaRequestForm() {
         // mb={2}
         textAlign="center"
       >
-        <MDTypography variant="h1" fontWeight="medium" color="white" mt={1}>
+        <MDTypography variant="h3" fontWeight="medium" color="white" mt={1}>
           בטעינה
         </MDTypography>
 
@@ -666,19 +668,37 @@ export default function HoliyaRequestForm() {
                     </FormGroup>
                   </Col>
                 </Row>
-
-                <div className="text-center">
-                  <MDButton
-                    color="mekatnar"
-                    size="large"
-                    onClick={onSubmit}
-                    className="btn-new-blue"
-                    type="submit"
-                  >
-                    עדכן טופס אחזקה אזרחית
-                    <Icon fontSize="small">upload</Icon>&nbsp;
-                  </MDButton>
-                </div>
+              <FormGroup>
+                <Row>
+                  <Col>
+                    <div style={{paddingTop: "20px", paddingRight: "50%" }}>
+                      <MDButton
+                        color="success"
+                        size="large"
+                        onClick={onSubmit}
+                        className="btn-new-blue"
+                        type="submit"
+                        startIcon={<Icon fontSize="small">done</Icon>}
+                      >
+                        שמור שינויים
+                      </MDButton>
+                    </div>
+                  </Col>
+                  <Col>
+                    <div style={{paddingTop: "20px", paddingLeft: "50%" }}>
+                      <MDButton
+                        color="error"
+                        size="large"
+                        className="btn-new-blue"
+                        startIcon={<Icon fontSize="small">clear</Icon>}
+                        onClick={() => navigate(0)}
+                      >
+                          צא ללא שינויים
+                      </MDButton>
+                    </div>
+                  </Col>
+                </Row>
+                </FormGroup>
               </Form>
               {civilindustryDate !== "1900-01-01T00:01" && (
                 <MDTypography variant="h6" textGradient color="secondary">

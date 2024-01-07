@@ -50,7 +50,7 @@ import DashboardNavbar from "examples/Navbars/DashboardNavbar";
 import axios from "axios";
 import React, { useEffect, useState } from "react";
 import { DragDropContext, Draggable, Droppable } from "react-beautiful-dnd";
-import { Link, Navigate, Outlet } from "react-router-dom";
+import { Link, Navigate, Outlet, useNavigate} from "react-router-dom";
 // import { Upload } from "antd-upload";
 // import { multipleFilesUpload } from "../../data/api";
 
@@ -105,6 +105,7 @@ const { user } = isAuthenticated();
 // console.log(user);
 
 export default function NesoaShchikaForm() {
+  const navigate = useNavigate();
 
   const [data, setData] = useState({
     c4_km_day: 0,
@@ -386,7 +387,7 @@ export default function NesoaShchikaForm() {
         // mb={2}
         textAlign="center"
       >
-        <MDTypography variant="h1" fontWeight="medium" color="white" mt={1}>
+        <MDTypography variant="h3" fontWeight="medium" color="white" mt={1}>
             טופס מסועה ושחיקה עודכן{" "}
         </MDTypography>
 
@@ -411,7 +412,7 @@ export default function NesoaShchikaForm() {
         // mb={2}
         textAlign="center"
       >
-        <MDTypography variant="h1" fontWeight="medium" color="white" mt={1}>
+        <MDTypography variant="h3" fontWeight="medium" color="white" mt={1}>
           שגיאה בשליחת הבקשה
         </MDTypography>
 
@@ -442,7 +443,7 @@ export default function NesoaShchikaForm() {
         // mb={2}
         textAlign="center"
       >
-        <MDTypography variant="h1" fontWeight="medium" color="white" mt={1}>
+        <MDTypography variant="h3" fontWeight="medium" color="white" mt={1}>
           בטעינה
         </MDTypography>
 
@@ -1652,19 +1653,37 @@ export default function NesoaShchikaForm() {
                     </Col>
                   </Row>
                 </FormGroup>
-
-                <div className="text-center" style={{paddingTop:"20px"}}>
-                  <MDButton
-                    color="mekatnar"
-                    size="large"
-                    onClick={onSubmit}
-                    className="btn-new-blue"
-                    type="submit"
-                  >
-                     עדכן
-                    <Icon fontSize="small">upload</Icon>&nbsp;
-                  </MDButton>
-                </div>
+                <FormGroup>
+                <Row>
+                  <Col>
+                    <div style={{paddingTop: "20px", paddingRight: "70%" }}>
+                      <MDButton
+                        color="success"
+                        size="large"
+                        onClick={onSubmit}
+                        className="btn-new-blue"
+                        type="submit"
+                        startIcon={<Icon fontSize="small">done</Icon>}
+                      >
+                        שמור שינויים
+                      </MDButton>
+                    </div>
+                  </Col>
+                  <Col>
+                    <div style={{paddingTop: "20px", paddingLeft: "50%" }}>
+                      <MDButton
+                        color="error"
+                        size="large"
+                        className="btn-new-blue"
+                        startIcon={<Icon fontSize="small">clear</Icon>}
+                        onClick={() => navigate(0)}
+                      >
+                          צא ללא שינויים
+                      </MDButton>
+                    </div>
+                  </Col>
+                </Row>
+                </FormGroup>
               </Form>
             </CardBody>
           </Card>

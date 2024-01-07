@@ -109,6 +109,7 @@ import {HDate, months} from '@hebcal/core';
 
 
 export default function KshirotFormDB() {
+  const navigate = useNavigate();
 
   const [archiveData, setArchiveData] = useState({});
   const [timeUpdate, setTimeUpdate] = useState("1900-01-01T00:01");;
@@ -245,7 +246,7 @@ export default function KshirotFormDB() {
           // mb={2}
           textAlign="center"
         >
-          <MDTypography variant="h1" fontWeight="medium" color="white" mt={1}>
+          <MDTypography variant="h3" fontWeight="medium" color="white" mt={1}>
             שגיאה בעדכון הטופס
           </MDTypography>
   
@@ -276,7 +277,7 @@ export default function KshirotFormDB() {
           // mb={2}
           textAlign="center"
         >
-          <MDTypography variant="h1" fontWeight="medium" color="white" mt={1}>
+          <MDTypography variant="h3" fontWeight="medium" color="white" mt={1}>
             בטעינה
           </MDTypography>
   
@@ -515,19 +516,37 @@ export default function KshirotFormDB() {
                  </MDButton>
                   </div>
                   </FormGroup>
-                
-                  <div className="text-center" mt={3}>
-                    <MDButton
-                      color="mekatnar"
-                      size="large"
-                      onClick={onSubmit}
-                      className="btn-new-blue"
-                      type="submit"
-                    >
-                       עדכן
-                      <Icon fontSize="small">upload</Icon>&nbsp;
-                    </MDButton>
-                  </div>
+                  <FormGroup>
+                <Row>
+                  <Col>
+                    <div style={{paddingTop: "20px", paddingRight: "55%" }}>
+                      <MDButton
+                        color="success"
+                        size="large"
+                        onClick={onSubmit}
+                        className="btn-new-blue"
+                        type="submit"
+                        startIcon={<Icon fontSize="small">done</Icon>}
+                      >
+                        שמור שינויים
+                      </MDButton>
+                    </div>
+                  </Col>
+                  <Col>
+                    <div style={{paddingTop: "20px", paddingLeft: "60%" }}>
+                      <MDButton
+                        color="error"
+                        size="large"
+                        className="btn-new-blue"
+                        startIcon={<Icon fontSize="small">clear</Icon>}
+                        onClick={() => navigate(0)}
+                      >
+                          צא ללא שינויים
+                      </MDButton>
+                    </div>
+                  </Col>
+                </Row>
+                </FormGroup>
                   {timeUpdate !== "1900-01-01T00:01" &&
                <MDTypography variant="h6" textGradient color="dark">
                  עדכון אחרון:{timeUpdate.slice(0,10)} {timeUpdate.slice(11,16)}

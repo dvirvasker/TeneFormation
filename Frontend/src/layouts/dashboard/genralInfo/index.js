@@ -409,7 +409,7 @@ const genralInfo = () => {
         <Grid item xs={12} md={4} lg={4}>
           <MDBox mb={3}>
             <VerticalBarChart
-              icon={{ color: "info", component: "leaderboard" }}
+              icon={{ color: "mekatnar", component: "leaderboard" }}
               title = "פיקוד דרום"
               chart={{
                 labels: ["רכב","צמ''ה","תומ''ת", "נגמ''ש", "חס''צ", "נמר ", "טנקים"],
@@ -427,7 +427,7 @@ const genralInfo = () => {
         <Grid item xs={12} md={4} lg={4}>
           <MDBox mb={3}>
             <VerticalBarChart
-              icon={{ color: "info", component: "leaderboard" }}
+              icon={{ color: "mekatnar", component: "leaderboard" }}
               title = "פיקוד מרכז"
               chart={{
                 labels: ["רכב", "צמ''ה", "נגמ''ש", "טנקים"],
@@ -445,7 +445,7 @@ const genralInfo = () => {
         <Grid item xs={12} md={4} lg={4}>
           <MDBox mb={3}>
             <VerticalBarChartStacked
-              icon={{ color: "info", component: "leaderboard" }}
+              icon={{ color: "mekatnar", component: "leaderboard" }}
               title = "פיקוד צפון"
               chart={{
                 labels: ["רכב","דחפורים","תומ''ת", "נגמ''ש", "חט''צ", "נמר", "טנקים"],

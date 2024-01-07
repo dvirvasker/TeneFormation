@@ -109,6 +109,7 @@ import {HDate, months} from '@hebcal/core';
 
 
 export default function PersonnelFormDB() {
+  const navigate = useNavigate();
 
   const [timeUpdate, setTimeUpdate] = useState();
    const [archiveData, setArchiveData] = useState({});
@@ -179,7 +180,7 @@ export default function PersonnelFormDB() {
           // mb={2}
           textAlign="center"
         >
-          <MDTypography variant="h1" fontWeight="medium" color="white" mt={1}>
+          <MDTypography variant="h3" fontWeight="medium" color="white" mt={1}>
             הטופס עודכן בהצלחה
           </MDTypography>
         </MDBox>
@@ -203,7 +204,7 @@ export default function PersonnelFormDB() {
           // mb={2}
           textAlign="center"
         >
-          <MDTypography variant="h1" fontWeight="medium" color="white" mt={1}>
+          <MDTypography variant="h3" fontWeight="medium" color="white" mt={1}>
             שגיאה בעדכון הטופס
           </MDTypography>
   
@@ -234,7 +235,7 @@ export default function PersonnelFormDB() {
           // mb={2}
           textAlign="center"
         >
-          <MDTypography variant="h1" fontWeight="medium" color="white" mt={1}>
+          <MDTypography variant="h3" fontWeight="medium" color="white" mt={1}>
             בטעינה
           </MDTypography>
   
@@ -357,7 +358,7 @@ export default function PersonnelFormDB() {
                   textAlign="center"
                 >
                   <MDTypography variant="h4" fontWeight="medium" color="white" mt={1}>
-                     עדכון טופס מאמצים טכנולוגיים  
+                     עדכון טופס כוח אדם  
                   </MDTypography>
                 </MDBox>
                 <Form
@@ -536,18 +537,37 @@ export default function PersonnelFormDB() {
                       </Col>
                   </Row>
                   </FormGroup>
-                  <div className="text-center">
-                    <MDButton
-                      color="mekatnar"
-                      size="large"
-                      onClick={onSubmit}
-                      className="btn-new-blue"
-                      type="submit"
-                    >
-                       עדכן
-                      <Icon fontSize="small">upload</Icon>&nbsp;
-                    </MDButton>
-                  </div>
+                   <FormGroup>
+                <Row>
+                  <Col>
+                    <div style={{paddingTop: "20px", paddingRight: "40%" }}>
+                      <MDButton
+                        color="success"
+                        size="large"
+                        onClick={onSubmit}
+                        className="btn-new-blue"
+                        type="submit"
+                        startIcon={<Icon fontSize="small">done</Icon>}
+                      >
+                        שמור שינויים
+                      </MDButton>
+                    </div>
+                  </Col>
+                  <Col>
+                    <div style={{paddingTop: "20px", paddingLeft: "40%" }}>
+                      <MDButton
+                        color="error"
+                        size="large"
+                        className="btn-new-blue"
+                        startIcon={<Icon fontSize="small">clear</Icon>}
+                        onClick={() => navigate(0)}
+                      >
+                          צא ללא שינויים
+                      </MDButton>
+                    </div>
+                  </Col>
+                </Row>
+                </FormGroup>
                   {timeUpdate &&
                <MDTypography variant="h6" textGradient color="dark">
                  עדכון אחרון:{timeUpdate.slice(0,10)} {timeUpdate.slice(11,16)}
