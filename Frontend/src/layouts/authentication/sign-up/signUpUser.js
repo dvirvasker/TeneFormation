@@ -150,7 +150,7 @@ function SignUpUser() {
         // mb={2}
         textAlign="center"
       >
-        <MDTypography variant="h1" fontWeight="medium" color="white" mt={1}>
+        <MDTypography variant="h3" fontWeight="medium" color="white" mt={1}>
           נרשמת בהצלחה למערכת
         </MDTypography>
         <MDButton onClick={handleCloseSuccsecModal} variant="gradient" color="light">
@@ -177,7 +177,7 @@ function SignUpUser() {
         // mb={2}
         textAlign="center"
       >
-        <MDTypography variant="h1" fontWeight="medium" color="white" mt={1}>
+        <MDTypography variant="h3" fontWeight="medium" color="white" mt={1}>
           שגיאה בהרשמה
         </MDTypography>
 
@@ -211,7 +211,7 @@ function SignUpUser() {
         // mb={2}
         textAlign="center"
       >
-        <MDTypography variant="h1" fontWeight="medium" color="white" mt={1}>
+        <MDTypography variant="h3" fontWeight="medium" color="white" mt={1}>
           בטעינה
         </MDTypography>
 
@@ -243,7 +243,7 @@ function SignUpUser() {
       ErrorReason.push("אנא הכנס סיסמא");
       // toast.error(ErrorReason);
     }
-    if (signUpData.personalnumber.length >= 8) {
+    if (signUpData.personalnumber.length >= 9) {
       flag = false;
       ErrorReason.push("אנא וודא כי המספר האישי תקין");
       // toast.error(ErrorReason);

@@ -15,7 +15,6 @@ Coded by www.creative-tim.com
 */
 
 // Material Dashboard 2 React base styles
-import typography from "assets/theme/base/typography";
 
 function configs(labels, datasets, datalabels) {
   return {
@@ -36,7 +35,7 @@ function configs(labels, datasets, datalabels) {
             weight: "bold",
           },
           textAlign: "center",
-          textFont: "Rubik",
+          textFont: "Calibri",
           color: "rgb(79, 74, 69)",
           formatter: (value) => {
             if (value === 0) {
@@ -61,8 +60,8 @@ function configs(labels, datasets, datalabels) {
             padding: 10,
             color: "#9ca2b7",
             font: {
-              size: 13,
-              family: typography.fontFamily,
+              size: 15,
+              family: "Calibri",
               style: "normal",
               lineHeight: 2,
             },
@@ -82,8 +81,8 @@ function configs(labels, datasets, datalabels) {
             color: "#9ca2b7",
             padding: 10,
             font: {
-              size: 15,
-              family: typography.fontFamily,
+              size: 17,
+              family: "Calibri",
               style: "normal",
               lineHeight: 2,
             },

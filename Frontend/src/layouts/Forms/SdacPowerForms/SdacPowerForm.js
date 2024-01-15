@@ -319,9 +319,8 @@ export default function SdacPowerForm() {
                   mb={2}
                   textAlign="center"
                 >
-                  <MDTypography variant="h4" fontWeight="medium" color="white" mt={1}>
-                     הוספת טופס סד"כ עוצמה  
-                  </MDTypography>
+           <h3 style={{ fontWeight: "bold", color: "#FFFFFF", marginTop: "5px" }}>   הוספת טופס סד"כ עוצמה    </h3>
+
                 </MDBox>
                 <Form
                   style={{ textAlign: "right", paddingBottom: "1rem", paddingTop: "1rem" }}

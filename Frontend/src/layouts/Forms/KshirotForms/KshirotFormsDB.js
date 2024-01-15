@@ -377,9 +377,7 @@ export default function KshirotFormDB() {
                   mb={2}
                   textAlign="center"
                 >
-                  <MDTypography variant="h4" fontWeight="medium" color="white" mt={1}>
-                      עדכון טופס כשירות  
-                  </MDTypography>
+              <h3 style={{ fontWeight: "bold", color: "#FFFFFF", marginTop: "5px" }}>  עדכון טופס כשירות   </h3>
                 </MDBox>
                 <Form
                   style={{ textAlign: "right", paddingBottom: "1rem", paddingTop: "1rem" }}

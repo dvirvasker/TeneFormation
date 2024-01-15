@@ -21,11 +21,13 @@ const mashkTehSchema = new mongoose.Schema(
     pikodDarom_totalNum_kshirot: { type: Number, default: 0},
 
     //platformot
-    raklar: { type: Number, default: 0},
     lhat: { type: Number, default: 0},
     nativ_hasra: { type: Number, default: 0},
     robotics: { type: Number, default: 0},
     barack: { type: Number, default: 0},
+    rachfanim: { type: Number, default: 0},
+    green_garzen: { type: Number, default: 0},
+    perimeter_protection_systems: { type: Number, default: 0},
 
     //technological means
     life_support: { type: Number, default: 0},

@@ -34,7 +34,7 @@ function configs(labels, datasets, datalabels) {
             weight: "bold",
           },
           textAlign: "center",
-          textFont: "Rubik",
+          textFont: "Calibri",
           color: "black",
           formatter: (value) => {
             if (value === 0) {
@@ -58,9 +58,9 @@ function configs(labels, datasets, datalabels) {
             padding: 10,
             color: "#9ca2b7",
             font: {
-              size: 16,
-              weight: 300,
-              family: "Roboto",
+              size: 17,
+              weight: 500,
+              family: "Calibri",
               style: "normal",
               lineHeight: 2,
             },
@@ -81,7 +81,7 @@ function configs(labels, datasets, datalabels) {
             font: {
               size: 15,
               weight: 300,
-              family: "Roboto",
+              family: "Calibri",
               style: "normal",
               lineHeight: 2,
             },

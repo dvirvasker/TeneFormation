@@ -145,7 +145,7 @@ const NesoaShchikaDashbord = () => {
     <MDBox py={1.5}>
       {/* <MDBox bgColor="mekatnar" opacity={0.95} borderRadius="lg" mb={5}> */}
       <MDBox bgColor="light" variant="gradient" borderRadius="lg" pb={1} mb={5} mt={5}>
-        <MDTypography
+        {/* <MDTypography
           variant="h4"
           sx={{ justifySelf: "center" }}
           fontWeight="medium"
@@ -153,31 +153,37 @@ const NesoaShchikaDashbord = () => {
           m={1}
         >
           ממוצע ק"מ לכלי ליום
-        </MDTypography>
+        </MDTypography> */}
+        <h4 style={{ fontWeight: "bold" ,color: "dark" }}>  ממוצע ק"מ לכלי ליום</h4>
         <Grid container sx={{ justifyContent: "space-evenly" }} spacing={2}>
-          <Grid item xs={6} md={4} lg={2}>
+          <Grid item xs={6} md={4} lg={1.5}>
             <MDBox mb={1.5}>
               <SimpleInfoCard title="סימן 4" value={nesoaShchika.c4_km_day} />
             </MDBox>
           </Grid>
-          <Grid item xs={6} md={4} lg={2}>
+          <Grid item xs={6} md={4} lg={1.5}>
             <MDBox mb={1.5}>
               <SimpleInfoCard title="סימן 3" value={nesoaShchika.c3_km_day} />
             </MDBox>
           </Grid>
-          <Grid item xs={6} md={4} lg={2}>
+          <Grid item xs={6} md={4} lg={1.5}>
             <MDBox mb={1.5}>
               <SimpleInfoCard title="נמר" value={nesoaShchika.namer_km_day} />
             </MDBox>
           </Grid>
-          <Grid item xs={6} md={4} lg={2}>
+          <Grid item xs={6} md={4} lg={1.5}>
             <MDBox mb={1.5}>
               <SimpleInfoCard title="פומה" value={nesoaShchika.puma_km_day} />
             </MDBox>
           </Grid>
-          <Grid item xs={6} md={4} lg={2}>
+          <Grid item xs={6} md={4} lg={1.5}>
             <MDBox mb={1.5}>
               <SimpleInfoCard title="אכזרית" value={nesoaShchika.ahzarit_km_day} />
+            </MDBox>
+          </Grid>
+          <Grid item xs={6} md={4} lg={1.5}>
+            <MDBox mb={1.5}>
+              <SimpleInfoCard title="דחפורים" value={nesoaShchika.dahforim_km_day} />
             </MDBox>
           </Grid>
         </Grid>

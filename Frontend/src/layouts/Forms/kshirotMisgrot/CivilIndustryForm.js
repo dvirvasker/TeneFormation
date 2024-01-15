@@ -454,15 +454,13 @@ export default function HoliyaRequestForm() {
                 bgColor="mekatnar"
                 borderRadius="lg"
                 coloredShadow="mekatnar"
-                mx={35}
+                mx={30}
                 mt={-3}
                 p={3}
                 mb={4}
                 textAlign="center"
               >
-                <MDTypography variant="h4" fontWeight="medium" color="white" mt={1}>
-                  אחזקה אזרחית{" "}
-                </MDTypography>
+              <h3 style={{ fontWeight: "bold", color: "#FFFFFF", marginTop: "5px" }}>   טופס אחזקה אזרחית {"   "} </h3>
               </MDBox>
               <Form style={{ textAlign: "right", paddingBottom: "5%" }} role="form">
                 <Row>
@@ -607,9 +605,7 @@ export default function HoliyaRequestForm() {
                     </MDTypography>
                   </Row>
                 </Row>
-                <MDTypography variant="h4" fontWeight="large" color="mekatnar" mt={1}>
-                  מופעלים:
-                </MDTypography>
+                <h4 style={{ fontWeight: "bold", color: "#7D8F69", marginTop: "5px" }}> מופעלים: </h4>
                 <Row style={{ padding: "1%", paddingBottom: "3%" }}>
                   <Col>
                     <FormGroup>

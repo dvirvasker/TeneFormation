@@ -149,9 +149,12 @@ function DashboardHeader(props, { children }) {
           </Grid>
           <Grid item>
             <MDBox height="100%" mt={0.5} lineHeight={1}>
-              <MDTypography color="mekatnar" variant="h4" fontWeight="medium">
+              {/* <MDTypography color="mekatnar" variant="h4" fontWeight="medium">
                 {loggedInUserString}
-              </MDTypography>
+              </MDTypography> */}
+              <h3 style={{ fontWeight: "bold", margin: "1rem", color: "#7D8F69" }}>
+                {loggedInUserString}
+              </h3>
               {/* <MDTypography variant="button" color="text" fontWeight="regular">
                 CEO / Co-Founder
               </MDTypography> */}

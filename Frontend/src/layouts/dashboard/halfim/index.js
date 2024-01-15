@@ -294,9 +294,10 @@ function Dashboard() {
               />
             </Grid>
             <Grid item xs={12} md={6} lg={3.5}>
-              <MDTypography variant="h4" color="mekatnar">
+              {/* <MDTypography variant="h4" color="mekatnar">
                 דרישות וניפוקים
-              </MDTypography>
+              </MDTypography> */}
+             <h3 style={{ fontWeight: "bold", color: "#7D8F69", marginTop: "0.5rem" }}>דרישות וניפוקים</h3>
               <MDBox py={2}> </MDBox>
 
               <MDBox mb={3}>
@@ -321,7 +322,7 @@ function Dashboard() {
               </MDBox>
             </Grid>
             <Grid item xs={12} md={6} lg={3.5}>
-              <MDBox py={4}> </MDBox>
+              <MDBox py={5}> </MDBox>
               <MDBox mb={3}>
                 <ImgDoughnutChart
                   imag

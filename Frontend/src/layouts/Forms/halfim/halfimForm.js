@@ -460,14 +460,13 @@ export default function HoliyaRequestForm() {
                 mb={4}
                 textAlign="center"
               >
-                <MDTypography variant="h4" fontWeight="medium" color="white" mt={1}>
+                {/* <MDTypography variant="h4" fontWeight="medium" color="white" mt={1}>
                   טופס חלפים{" "}
-                </MDTypography>
+                </MDTypography> */}
+                 <h3 style={{ fontWeight: "bold", color: "#FFFFFF", marginTop: "5px" }}>טופס חלפים{" "}</h3>
               </MDBox>
               <Form style={{ textAlign: "right", paddingBottom: "5%" }} role="form">
-                <MDTypography variant="h4" fontWeight="medium" color="mekatnar" mt={1}>
-                  כלים עומדים{" "}
-                </MDTypography>
+                <h4 style={{ fontWeight: "bold", color: "#7D8F69", marginTop: "5px" }}>כלים עומדים{" "}</h4>
                 <Row style={{ paddingLeft: "1%", paddingRight: "1%" }}>
                   <Col>
                     <FormGroup>
@@ -582,28 +581,20 @@ export default function HoliyaRequestForm() {
                 </Row>
                 <Row style={{ paddingRight: "35%", paddingLeft: "35%", paddingTop:"0%" , paddingBottom:"2%"}}>
                 <Col>
-                    <MDTypography variant="h5" fontWeight="large" color="mekatnar" mt={1}>
-                      סך כלים עומדים:
-                    </MDTypography>
+                    <h5 style={{ fontWeight: "bold", color: "#7D8F69", marginTop: "5px" }}> סך כלים עומדים:</h5>
                   </Col>
                   <Col>
-                    <MDTypography variant="h5" fontWeight="large" color="dark" mt={1}>
-                      {sumItems}
-                    </MDTypography>
+                    <h5 style={{ fontWeight: "bold" , marginTop: "5px"}}>  {sumItems} </h5>
                   </Col>
-
+ 
                 </Row>
                 <Row style={{ paddingRight: "1%", paddingLeft: "1%" }}>
                   <Row>
                   <Col>
-                  <MDTypography variant="h5" fontWeight="large" color="mekatnar" mt={1}>
-                      הנצלת חלפים:
-                    </MDTypography>
+                    <h5 style={{ fontWeight: "bold", color: "#7D8F69", marginTop: "5px" }}>הנצלת חלפים:</h5>
                   </Col>
                    <Col>
-                   <MDTypography variant="h5" fontWeight="large" color="dark" mt={1}>
-                      {hanztlatHalfim}
-                    </MDTypography>
+                    <h5 style={{ fontWeight: "bold"}}>  {hanztlatHalfim} </h5>
                    </Col>
                   </Row>
                   <Row>
@@ -636,9 +627,7 @@ export default function HoliyaRequestForm() {
 
                  
                   <Col>
-                    <MDTypography variant="h5" fontWeight="large" color="mekatnar" mt={1}>
-                      החזרה לכשירות:
-                    </MDTypography>
+                    <h5 style={{ fontWeight: "bold", color: "#7D8F69", marginTop: "5px" }}> החזרה לכשירות:</h5>
                     <FormGroup>
                       <h6 style={{}}>ס'3 רמ"ח</h6>
                       <Input
@@ -651,9 +640,7 @@ export default function HoliyaRequestForm() {
                     </FormGroup>
                   </Col>
                   <Col>
-                    <MDTypography variant="h5" fontWeight="large" color="dark" mt={1}>
-                      {hahzaraLekshirot}
-                    </MDTypography>
+                    <h5 style={{ fontWeight: "bold"}}>  {hahzaraLekshirot} </h5>
                     <FormGroup>
                       <h6 style={{}}>משאיות</h6>
                       <Input
@@ -682,9 +669,7 @@ export default function HoliyaRequestForm() {
                 </Row>
 
                 <Row style={{ padding: "1%", paddingTop: "3%" }}>
-                  <MDTypography variant="h4" fontWeight="large" color="mekatnar" mt={1}>
-                    אוגדות:
-                  </MDTypography>
+                <h4 style={{ fontWeight: "bold", color: "#7D8F69", marginTop: "5px" }}> אוגדות: </h4>
                   <Col>
                     <FormGroup>
                       <h6 style={{}}>אוגדה 162</h6>
@@ -748,9 +733,7 @@ export default function HoliyaRequestForm() {
                 </Row>
 
                 <Row style={{ padding: "1%" }}>
-                  <MDTypography variant="h4" fontWeight="large" color="mekatnar" mt={1}>
-                    פיקוד דרום:
-                  </MDTypography>
+                <h4 style={{ fontWeight: "bold", color: "#7D8F69", marginTop: "5px" }}> פיקוד דרום: </h4>
                   <Col>
                     <FormGroup>
                       <h6 style={{}}>דרישות</h6>
@@ -789,9 +772,7 @@ export default function HoliyaRequestForm() {
                   </Col>
                 </Row>
                 <Row style={{ padding: "1%" }}>
-                  <MDTypography variant="h4" fontWeight="large" color="mekatnar" mt={1}>
-                    פיקוד צפון:
-                  </MDTypography>
+                <h4 style={{ fontWeight: "bold", color: "#7D8F69", marginTop: "5px" }}> פיקוד צפון: </h4>
                   <Col>
                     <FormGroup>
                       <h6 style={{}}>דרישות</h6>
@@ -829,9 +810,7 @@ export default function HoliyaRequestForm() {
                     </FormGroup>
                   </Col>
                 </Row>
-                <MDTypography variant="h4" fontWeight="large" color="mekatnar" mt={1}>
-                  פלטפורמות:
-                </MDTypography>
+                <h4 style={{ fontWeight: "bold", color: "#7D8F69", marginTop: "5px" }}> פלטפורמות: </h4>
                 <Row style={{ padding: "1%" }}>
                   <Col>
                     <FormGroup>

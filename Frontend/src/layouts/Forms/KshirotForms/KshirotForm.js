@@ -321,9 +321,8 @@ export default function KshirotForm() {
                   mb={2}
                   textAlign="center"
                 >
-                  <MDTypography variant="h4" fontWeight="medium" color="white" mt={1}>
-                     הוספת טופס כשירות  
-                  </MDTypography>
+                  
+                  <h3 style={{ fontWeight: "bold", color: "#FFFFFF", marginTop: "5px" }}>  הוספת טופס כשירות   </h3>
                 </MDBox>
                 <Form
                   style={{ textAlign: "right", paddingBottom: "1rem", paddingTop: "1rem" }}
@@ -463,7 +462,7 @@ export default function KshirotForm() {
                   <FormGroup>
                 <Row>
                   <Col>
-                    <div style={{paddingTop: "20px", paddingRight: "70%" }}>
+                    <div style={{paddingTop: "20px", paddingRight: "55%" }}>
                       <MDButton
                         color="success"
                         size="large"
@@ -477,7 +476,7 @@ export default function KshirotForm() {
                     </div>
                   </Col>
                   <Col>
-                    <div style={{paddingTop: "20px", paddingLeft: "50%" }}>
+                    <div style={{paddingTop: "20px", paddingLeft: "60%" }}>
                       <MDButton
                         color="error"
                         size="large"

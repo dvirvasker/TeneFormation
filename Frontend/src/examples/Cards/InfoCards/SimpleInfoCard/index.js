@@ -49,14 +49,16 @@ function SimpleInfoCard({ color, icon, title, description, value, py }) {
       </MDBox>
       <MDBox pb={1} py={py} px={1} textAlign="center" lineHeight={1}>
         {value && (
-          <MDTypography variant="h5" fontWeight="medium">
-            {value}
-          </MDTypography>
+          // <MDTypography variant="h5" fontWeight="medium">
+          //   {value}
+          // </MDTypography>
+          <h5 style={{ fontWeight: "bold" }}> {value}</h5>
         )}
         {description && !value ? null : <Divider />}
-        <MDTypography variant="h6" fontWeight="large" textTransform="capitalize">
+        {/* <MDTypography variant="h6" fontWeight="large" textTransform="capitalize">
           {title}
-        </MDTypography>
+        </MDTypography> */}
+        <h6 style={{ fontWeight: "bold", color: "dark" }}>{title}</h6>
         {description && (
           <MDTypography variant="caption" color="text" fontWeight="regular">
             {description}

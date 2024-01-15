@@ -63,7 +63,7 @@ function configs(labels, datasets, datalabels) {
             weight: "bold",
           },
           textAlign: "center",
-          textFont: "Rubik",
+          textFont: "Calibri",
           color: "rgb(246, 241, 238)",
           formatter: (value) => {
             if (value === 0) {

@@ -87,18 +87,7 @@ function EditUser() {
     NavigateToReferrer: false,
   });
 
-  const [pikods, setPikods] = useState([]);
   useEffect(() => {
-    axios
-      .get(`http://localhost:5000/TeneFormationApi/Pikod/`)
-      .then((response) => {
-        setPikods(response.data);
-      })
-      .catch((error) => {
-        console.log(error);
-        console.log(error.code);
-      });
-
     axios
       .post(`http://localhost:5000/TeneFormationApi/getuserbyid`, { userid: params.id })
       .then((response) => {
@@ -165,7 +154,7 @@ function EditUser() {
         // mb={2}
         textAlign="center"
       >
-        <MDTypography variant="h1" fontWeight="medium" color="white" mt={1}>
+        <MDTypography variant="h3" fontWeight="medium" color="white" mt={1}>
           פרטי המשתמש עודכנו בהצלחה
         </MDTypography>
         <MDButton onClick={handleCloseSuccsecModal} variant="gradient" color="light">
@@ -192,7 +181,7 @@ function EditUser() {
         // mb={2}
         textAlign="center"
       >
-        <MDTypography variant="h1" fontWeight="medium" color="white" mt={1}>
+        <MDTypography variant="h3" fontWeight="medium" color="white" mt={1}>
           שגיאה בעדכון
         </MDTypography>
 
@@ -226,7 +215,7 @@ function EditUser() {
         // mb={2}
         textAlign="center"
       >
-        <MDTypography variant="h1" fontWeight="medium" color="white" mt={1}>
+        <MDTypography variant="h3" fontWeight="medium" color="white" mt={1}>
           בטעינה
         </MDTypography>
 

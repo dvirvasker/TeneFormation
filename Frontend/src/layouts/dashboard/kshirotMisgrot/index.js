@@ -181,9 +181,10 @@ function Dashboard() {
         <MDBox bgColor="light" borderRadius="lg" variant="gradient" opacity={3} p={3}>
           <Grid container spacing={3}>
             <Grid item xs={12} md={6} lg={3}>
-              <MDTypography variant="h4" color="mekatnar">
+              {/* <MDTypography variant="h4" color="mekatnar">
                 אחזקה צבאית
-              </MDTypography>
+              </MDTypography> */}
+              <h4 style={{ fontWeight: "bold", color: "#7D8F69" }}> אחזקה צבאית</h4>
               {showButton && (user.admin === "0" || user.admin === "4") ? (
                 <>
                   <Grid container py={2}>
@@ -192,8 +193,9 @@ function Dashboard() {
                       onClick={() => setMaintenanceMilitary(true)}
                       size="medium"
                       color="mekatnar"
+                      startIcon={<Icon fontSize="small">edit</Icon>}
                     >
-                      <Icon>edit</Icon> טופס אחזקה צבאית
+                   טופס אחזקה צבאית
                     </MDButton>
                   </Grid>
                   <Grid container>
@@ -201,18 +203,20 @@ function Dashboard() {
                       variant="gradient"
                       onClick={() => setHoliyot(true)}
                       size="medium"
-                      color="primary"
+                      color="mekatnar"
+                      startIcon={<Icon fontSize="small">edit</Icon>}
                     >
-                      <Icon>edit</Icon> טופס חוליות
+                   טופס חוליות
                     </MDButton>
                   </Grid>
                 </>
               ) : null}
             </Grid>
             <Grid item xs={12} md={6} lg={3}>
-              <MDTypography variant="h6" color="dark">
+              {/* <MDTypography variant="h6" color="dark">
                 אחוז כשירות
-              </MDTypography>
+              </MDTypography> */}
+                 <h6 style={{ fontWeight: "bold", color: "dark" }}>אחוז כשירות</h6>
               <MDCircularProgress
                 value={militarykshirot.toFixed(0)}
                 color={ksirotColor(militarykshirot)[0]}
@@ -221,9 +225,10 @@ function Dashboard() {
               />
             </Grid>
             <Grid item xs={12} md={6} lg={3}>
-              <MDTypography variant="h4" color="info">
+              {/* <MDTypography variant="h4" color="info">
                 אחזקה אזרחית
-              </MDTypography>
+              </MDTypography> */}
+               <h4 style={{ fontWeight: "bold", color: "#1A73E8" }}>אחזקה אזרחית</h4>
 
               {showButton && (user.admin === "0" || user.admin === "5") ? (
                 <Grid container py={5}>
@@ -232,16 +237,18 @@ function Dashboard() {
                     onClick={() => setMaintenanceCivil(true)}
                     size="medium"
                     color="info"
+                    startIcon={<Icon fontSize="small">edit</Icon>}
                   >
-                    <Icon>edit</Icon> טופס אחזקה אזרחית
+                   טופס אחזקה אזרחית
                   </MDButton>
                 </Grid>
               ) : null}
             </Grid>
             <Grid item xs={12} md={6} lg={3}>
-              <MDTypography variant="h6" color="dark">
+              {/* <MDTypography variant="h6" color="dark">
                 אחוז כשירות
-              </MDTypography>
+              </MDTypography> */}
+               <h6 style={{ fontWeight: "bold", color: "dark" }}>אחוז כשירות</h6>
               <MDCircularProgress
                 value={civilkshirot.toFixed(0)}
                 color={ksirotColor(civilkshirot)[0]}
@@ -328,7 +335,7 @@ function Dashboard() {
                   labels: ["מרכזי הזמנות", "יחס''ם", "פקל''ד ומסייעת", "יחידות מטכ''ליות"],
                   datasets: {
                     label: "מופעלים",
-                    backgroundColors: ["success", "primary", "dark", "secondary"],
+                    backgroundColors: ["mekatnar", "dark", "primary", "secondary"],
                     data: [
                       militaryindustry.reservationCenters,
                       militaryindustry.yachsam,

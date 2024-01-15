@@ -154,6 +154,7 @@ export default function NesoaShchikaFormDB() {
       namer_km_day: reportData.namer_km_day,
       puma_km_day: reportData.puma_km_day,
       ahzarit_km_day: reportData.ahzarit_km_day,
+      dahforim_km_day: reportData.dahforim_km_day,
 
       c4_km_avg: reportData.c4_km_avg,
       c3_km_avg: reportData.c3_km_avg,
@@ -249,6 +250,7 @@ export default function NesoaShchikaFormDB() {
       namer_km_day: reportData.namer_km_day,
       puma_km_day: reportData.puma_km_day,
       ahzarit_km_day: reportData.ahzarit_km_day,
+      dahforim_km_day: reportData.dahforim_km_day,
 
       c4_km_avg: reportData.c4_km_avg,
       c3_km_avg: reportData.c3_km_avg,
@@ -453,9 +455,8 @@ export default function NesoaShchikaFormDB() {
                 mb={1}
                 textAlign="center"
               >
-                <MDTypography variant="h4" fontWeight="medium" color="white" mt={1}>
-                  טופס נסועה ושחיקה{" "}
-                </MDTypography>
+           <h3 style={{ fontWeight: "bold", color: "#FFFFFF", marginTop: "5px" }}>   טופס נסועה שחיקה   </h3>
+
               </MDBox>
               <Form style={{ textAlign: "right" }} role="form">
                 <div
@@ -724,6 +725,52 @@ export default function NesoaShchikaFormDB() {
                     </Col>
                   </Row>
                 </FormGroup>
+                <FormGroup>
+                  <Row xs={12} md={6} lg={6}>
+                  <Col
+                      style={{
+                        justifyContent: "right",
+                        alignContent: "right",
+                        textAlign: "center",
+                      }}
+                    >
+                      <h6 style={{fontWeight: "bold",paddingTop:"7px"}}>דחפורים</h6>
+                    </Col>
+                    <Col
+                      style={{
+                        justifyContent: "right",
+                        alignContent: "right",
+                        textAlign: "right",
+                      }}
+                    >
+                      <Input
+                        placeholder='ק"מ ממוצע ליום'
+                        type="number"
+                        min={0}
+                        name="dahforim_km_day"
+                        value={reportData.dahforim_km_day}
+                        onChange={handleChange}
+                      />
+                    </Col>
+                    {/* <Col
+                      style={{
+                        justifyContent: "right",
+                        alignContent: "right",
+                        textAlign: "right",
+                      }}
+                    >
+                      <Input
+                        placeholder='ממוצע ק"מ לכלי'
+                        type="number"
+                        min={0}
+                        name="dahforim_km_day"
+                        value={data.dahforim_km_day}
+                        onChange={handleChange}
+                      />
+                    </Col> */}
+                  </Row>
+                </FormGroup>
+
 
                 <div
                   tag="h4"

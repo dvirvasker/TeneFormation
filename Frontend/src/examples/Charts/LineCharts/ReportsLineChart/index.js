@@ -63,12 +63,14 @@ function ReportsLineChart({ color, title, description, date, chart }) {
           [chart, color]
         )}
         <MDBox pt={3} pb={1} px={1}>
-          <MDTypography variant="h6" textTransform="capitalize">
+          {/* <MDTypography variant="h6" textTransform="capitalize">
             {title}
-          </MDTypography>
-          <MDTypography component="div" variant="button" color="text" fontWeight="light">
+          </MDTypography> */}
+          <h5 style={{ fontWeight: "bold", color: "dark" }}>{title}</h5>
+          {/* <MDTypography component="div" variant="button" color="text" fontWeight="light">
             {description}
-          </MDTypography>
+          </MDTypography> */}
+          <h6 style={{ color: "dark" }}>{description}</h6>
           <Divider />
           <MDBox display="flex" alignItems="center">
             <MDTypography variant="button" color="text" lineHeight={1} sx={{ mt: 0.15, mr: 0.5 }}>

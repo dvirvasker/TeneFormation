@@ -61,7 +61,7 @@ function AppThumnailCard({ image, title, action }) {
           />
         </MDBox>
         <MDBox p={3}>
-          <MDTypography
+          {/* <MDTypography
             variant="h3"
             textTransform="capitalize"
             fontWeight="bold"
@@ -70,7 +70,8 @@ function AppThumnailCard({ image, title, action }) {
             textGradient="true"
           >
             {title}
-          </MDTypography>
+          </MDTypography> */}
+          <h4>{title}</h4>
         </MDBox>
       </Card>
     </MuiLink>
@@ -101,7 +102,7 @@ function AppThumnailCard({ image, title, action }) {
           />
         </MDBox>
         <MDBox p={3}>
-          <MDTypography
+          {/* <MDTypography
             variant="h3"
             textTransform="capitalize"
             fontWeight="bold"
@@ -110,7 +111,8 @@ function AppThumnailCard({ image, title, action }) {
             textGradient="true"
           >
             {title}
-          </MDTypography>
+          </MDTypography> */}
+          <h3 style={{ fontWeight: "bold", color: "#7D8F69" }}>{title}</h3>
         </MDBox>
       </Card>
     </Link>

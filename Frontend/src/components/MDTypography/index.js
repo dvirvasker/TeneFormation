@@ -1,3 +1,4 @@
+/* eslint-disable prettier/prettier */
 /**
 =========================================================
 * Material Dashboard 2 React - v2.1.0
@@ -45,6 +46,13 @@ const MDTypography = forwardRef(
           textGradient,
           darkMode,
         }}
+        // font= {
+        //  {size: 10,
+        //   weight: 500,
+        //   family: "Calibri",
+        //   style: "normal",
+        //   lineHeight: 2,}
+        // }
       >
         {children}
       </MDTypographyRoot>

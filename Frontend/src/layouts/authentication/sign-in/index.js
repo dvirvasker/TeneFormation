@@ -131,7 +131,7 @@ function signIn() {
         // mb={2}
         textAlign="center"
       >
-        <MDTypography variant="h1" fontWeight="medium" color="white" mt={1}>
+        <MDTypography variant="h3" fontWeight="medium" color="white" mt={1}>
           התחברת בהצלחה למערכת
         </MDTypography>
         <MDButton onClick={handleCloseSuccsecModal} variant="gradient" color="light">
@@ -158,7 +158,7 @@ function signIn() {
         // mb={2}
         textAlign="center"
       >
-        <MDTypography variant="h1" fontWeight="medium" color="white" mt={1}>
+        <MDTypography variant="h3" fontWeight="medium" color="white" mt={1}>
           שגיאה בהתחברות
         </MDTypography>
 

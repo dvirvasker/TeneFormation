@@ -8,6 +8,7 @@ const nesoaShchikaSchema = new mongoose.Schema(
     namer_km_day: { type: Number, default: 0 },
     puma_km_day: { type: Number, default: 0 },
     ahzarit_km_day: { type: Number, default: 0 },
+    dahforim_km_day:{ type: Number, default: 0 },
 
     c4_km_avg: { type: Number, default: 0 },
     c3_km_avg: { type: Number, default: 0 },

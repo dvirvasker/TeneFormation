@@ -28,6 +28,7 @@ exports.create = (req, res) => {
     const namer_km_day = Number(req.body.namer_km_day);
     const puma_km_day = Number(req.body.puma_km_day);
     const ahzarit_km_day = Number(req.body.ahzarit_km_day);
+    const dahforim_km_day = Number(req.body.dahforim_km_day);
   
     const c4_km_avg = Number(req.body.c4_km_avg);
     const c3_km_avg = Number(req.body.c3_km_avg);
@@ -86,6 +87,7 @@ exports.create = (req, res) => {
     namer_km_day,
     puma_km_day,
     ahzarit_km_day,
+    dahforim_km_day,
 
     c4_km_avg,
     c3_km_avg,
@@ -158,6 +160,7 @@ exports.update = (req, res) => {
     request.namer_km_day = Number(req.body.namer_km_day);
     request.puma_km_day = Number(req.body.puma_km_day);
     request.ahzarit_km_day = Number(req.body.ahzarit_km_day);
+    request.dahforim_km_day = Number(req.body.dahforim_km_day);
 
     request.c4_km_avg = Number(req.body.c4_km_avg);
     request.c3_km_avg = Number(req.body.c3_km_avg);

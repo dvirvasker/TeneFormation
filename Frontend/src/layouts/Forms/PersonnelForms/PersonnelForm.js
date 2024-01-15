@@ -298,9 +298,8 @@ export default function PersonnelForm() {
                   mb={2}
                   textAlign="center"
                 >
-                  <MDTypography variant="h4" fontWeight="medium" color="white" mt={1}>
-                     הוספת טופס כוח אדם  
-                  </MDTypography>
+              <h3 style={{ fontWeight: "bold", color: "#FFFFFF", marginTop: "5px" }}>     הוספת טופס כוח אדם   </h3>
+
                 </MDBox>
                 <Form
                   style={{ textAlign: "right", paddingBottom: "1rem", paddingTop: "1rem" }}

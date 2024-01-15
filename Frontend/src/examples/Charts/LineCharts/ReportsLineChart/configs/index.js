@@ -60,9 +60,9 @@ function configs(labels, datasets) {
             color: "#f8f9fa",
             padding: 10,
             font: {
-              size: 14,
+              size: 15,
               weight: 300,
-              family: "Roboto",
+              family: "Calibri",
               style: "normal",
               lineHeight: 2,
             },
@@ -81,9 +81,9 @@ function configs(labels, datasets) {
             color: "#f8f9fa",
             padding: 10,
             font: {
-              size: 14,
+              size: 15,
               weight: 300,
-              family: "Roboto",
+              family: "Calibri",
               style: "normal",
               lineHeight: 2,
             },

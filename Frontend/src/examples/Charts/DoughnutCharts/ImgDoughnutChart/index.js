@@ -30,7 +30,7 @@ import Icon from "@mui/material/Icon";
 
 // Material Dashboard 2 React components
 import MDBox from "components/MDBox";
-import MDTypography from "components/MDTypography";
+// import MDTypography from "components/MDTypography";
 
 // DefaultDoughnutChart configurations
 // import Img from "assets/images/logobazak.png";
@@ -69,11 +69,11 @@ function ImgDoughnutChart({ icon, title, description, height, chart, donatImg })
             </MDBox>
           )}
           <MDBox mt={icon.component ? -2 : 0}>
-            {title && <MDTypography variant="h6">{title}</MDTypography>}
+            {title && (
+              <h5 style={{ fontWeight: "bold", color: "dark", marginTop: "0.5rem" }}>{title}</h5>
+            )}
             <MDBox mb={2}>
-              <MDTypography component="div" variant="button" color="text">
-                {description}
-              </MDTypography>
+              <h6 style={{ color: "dark" }}>{description}</h6>
             </MDBox>
           </MDBox>
         </MDBox>

@@ -1,3 +1,4 @@
+/* eslint-disable react/no-unescaped-entities */
 /* eslint-disable react/jsx-no-useless-fragment */
 /* eslint-disable react/self-closing-comp */
 /* eslint-disable prettier/prettier */
@@ -63,7 +64,6 @@ const mashkTeh = () => {
     const [hatcimCalPercent, setHatcimCalPercent] = useState(0);
     const [bkhasCalPercent, setBkhasCalPercent] = useState(0);
     const [malarCalPercent, setMalarCalPercent] = useState(0);
-    const [hatcimP, setHatcimP] = useState(0);
     const [pikodZafonCal, setPikodZafonCal] = useState(0);
     const [pikodDaromCal, setPikodDaromCal] = useState(0);
 
@@ -85,11 +85,13 @@ const mashkTeh = () => {
     pikodDarom_totalNum: 0,
     pikodDarom_totalNum_kshirot: 0,
 
-    raklar:  0,
     lhat:  0,
     nativ_hasra:  0,
     robotics:  0,
     barack:  0,
+    rachfanim: 0,
+    green_garzen: 0,
+    perimeter_protection_systems: 0,
 
     life_support:  0,
     bow:  0,
@@ -128,11 +130,13 @@ const mashkTeh = () => {
              pikodDarom_totalNum: response.data.pikodDarom_totalNum,
              pikodDarom_totalNum_kshirot: response.data.pikodDarom_totalNum_kshirot,
          
-             raklar: response.data.raklar,
              lhat: response.data.lhat,
              nativ_hasra: response.data.nativ_hasra,
              robotics: response.data.robotics,
              barack: response.data.barack,
+             rachfanim: response.data.rachfanim,
+             green_garzen: response.data.green_garzen,
+             perimeter_protection_systems: response.data.perimeter_protection_systems,
          
              life_support: response.data.life_support,
              bow: response.data.bow,
@@ -146,15 +150,23 @@ const mashkTeh = () => {
            });
            
           // console.log(hatcimCalPercent);
-           if(response.data.hatcim !== 0 && response.data.bkhas !== 0 && response.data.malar !== 0 && response.data.pikodZafon_totalNum !== 0 && response.data.pikodDarom_totalNum !== 0){
-           setHatcimCalPercent((response.data.hatcim_kshirot*100)/response.data.hatcim);
-           setBkhasCalPercent((response.data.bkhas_kshirot * 100) / response.data.bkhas);
-           setMalarCalPercent((response.data.malar_kshirot * 100) / response.data.malar);
+         
+            if(response.data.hatcim !== 0){
+              setHatcimCalPercent((response.data.hatcim_kshirot*100)/response.data.hatcim);
+            } 
 
-           setPikodZafonCal(((response.data.pikodZafon_totalNum_kshirot * 100) / response.data.pikodZafon_totalNum));
-           setPikodDaromCal((response.data.pikodDarom_totalNum_kshirot * 100) / response.data.pikodDarom_totalNum);
-           }
-          
+            if(response.data.bkhas !== 0){
+              setBkhasCalPercent((response.data.bkhas_kshirot * 100) / response.data.bkhas);
+            } 
+            if(response.data.malar !== 0){
+              setMalarCalPercent((response.data.malar_kshirot * 100) / response.data.malar);
+            } 
+            if(response.data.pikodZafon_totalNum !== 0){
+              setPikodZafonCal(((response.data.pikodZafon_totalNum_kshirot * 100) / response.data.pikodZafon_totalNum));
+            } 
+            if(response.data.pikodDarom_totalNum !== 0){
+              setPikodDaromCal((response.data.pikodDarom_totalNum_kshirot * 100) / response.data.pikodDarom_totalNum);
+            } 
            
            setTimeUpdate(response.data.updatedAt);
            
@@ -258,7 +270,7 @@ const mashkTeh = () => {
                         <SimpleInfoCard
                               title="ניידות מלא''ר"
                               value={
-                                 <h5>
+                                 <h5 style={{fontWeight: "bold"}}>
                                    {mashkTehDB.malarCars_kshirot}/
                                     {mashkTehDB.malarCars}
                                   </h5>
@@ -294,42 +306,43 @@ const mashkTeh = () => {
           <Grid container spacing={3}>
            <Grid item xs={12} md={6} lg={6}>
            <MDBox bgColor="#fff" borderRadius="lg" variant="gradient" opacity={3} p={4.5}>
-           <MDTypography variant="h5" color="mekatnar" >
-                 כשירות משקים מטכליים
-              </MDTypography>
+           {/* <MDTypography variant="h5" color="mekatnar" >
+                 כשירות משקים מטכ''ליים
+              </MDTypography> */}
+              <h5 style={{ fontWeight: "bold", color: "#7D8F69" }}>כשירות משקים מטכ''ליים</h5>
               <Row>
               
                 <Grid item xs={12} md={6} lg={4}>
-             <h5 style={{textAlign:"center" , fontWeight:"bold" , marginTop:"2rem"}}> חטכים</h5>
+             <h5 style={{textAlign:"center" , fontWeight:"bold" , marginTop:"2rem"}}>חט''כ</h5>
               <MDCircularProgress
                 value={hatcimCalPercent.toFixed(0)}
                 color={ksirotColor(hatcimCalPercent)[0]}
                 variant="gradient"
                 label
               />
-              <h6 style={{textAlign:"center" , fontWeight:"bold" , marginTop:"2rem"}}>{mashkTehDB.hatcim} / {mashkTehDB.hatcim_kshirot} </h6>
+              <h5 style={{textAlign:"center" , fontWeight:"bold" , marginTop:"2rem"}}>{mashkTehDB.hatcim} / {mashkTehDB.hatcim_kshirot} </h5>
               </Grid>
 
               <Grid item xs={12} md={6} lg={4}>
-              <h5 style={{textAlign:"center" , fontWeight:"bold" , marginTop:"2rem"}}> בקש</h5>
+              <h5 style={{textAlign:"center" , fontWeight:"bold" , marginTop:"2rem"}}> בק''ש</h5>
               <MDCircularProgress
                 value={bkhasCalPercent.toFixed(0)}
                 color={ksirotColor(bkhasCalPercent)[0]}
                 variant="gradient"
                 label
               />
-              <h6 style={{textAlign:"center" , fontWeight:"bold" , marginTop:"2rem"}}>{mashkTehDB.bkhas} / {mashkTehDB.bkhas_kshirot} </h6>
+              <h5 style={{textAlign:"center" , fontWeight:"bold" , marginTop:"2rem"}}>{mashkTehDB.bkhas} / {mashkTehDB.bkhas_kshirot} </h5>
               </Grid>
 
               <Grid item xs={12} md={6} lg={4}>
-              <h5 style={{textAlign:"center" , fontWeight:"bold" , marginTop:"2rem"}}> מלאר  </h5>
+              <h5 style={{textAlign:"center" , fontWeight:"bold" , marginTop:"2rem"}}> מלא''ר  </h5>
               <MDCircularProgress
                 value={malarCalPercent.toFixed(0)}
                 color={ksirotColor(malarCalPercent)[0]}
                 variant="gradient"
                 label
               />
-              <h6 style={{textAlign:"center" , fontWeight:"bold" , marginTop:"2rem"}}>{mashkTehDB.malar} / {mashkTehDB.malar_kshirot} </h6>
+              <h5 style={{textAlign:"center" , fontWeight:"bold" , marginTop:"2rem"}}>{mashkTehDB.malar} / {mashkTehDB.malar_kshirot} </h5>
               </Grid>
               </Row>
               </MDBox>
@@ -339,15 +352,15 @@ const mashkTeh = () => {
           <MDBox mb={2}>
             <VerticalBarChart
               icon={{ color: "mekatnar", component: "bar_chart_sharpIcon" }}
-              title="קליטות אמל'''ח - פלטפורמות"
+              title="קליטות אמל''ח - פלטפורמות"
               // description="Sales related to age average"
               chart={{
-                labels: ["ברק", "רובוטיקה", "נתיב העשרה", "לה''ט", "ציין ראקלר"],
+                labels: ["מע' הגנה היקפיות","גרזן ירוק","רחפנים","טנק ברק", "נגמ''ש רובוטי", "מצלמות 'נתיב העשרה'", "משגר טיל 'להט'"],
                 datasets: [
                   {
                     label: "כמות",
                     color: "blue_5",
-                    data: [mashkTehDB.barack, mashkTehDB.robotics, mashkTehDB.nativ_hasra, mashkTehDB.lhat, mashkTehDB.raklar],
+                    data: [ mashkTehDB.perimeter_protection_systems, mashkTehDB.green_garzen, mashkTehDB.rachfanim, mashkTehDB.barack, mashkTehDB.robotics, mashkTehDB.nativ_hasra, mashkTehDB.lhat],
                   },
                 ],
               }}
@@ -362,9 +375,10 @@ const mashkTeh = () => {
          <Grid container spacing={3}>
            <Grid item xs={12} md={8} lg={4}>
            <MDBox bgColor="#fff" borderRadius="lg" variant="gradient" opacity={3} p={4.5}>
-           <MDTypography variant="h5" color="mekatnar">
+           {/* <MDTypography variant="h5" color="mekatnar">
                 כשירות מערך האיסוף
-              </MDTypography>
+              </MDTypography> */}
+              <h5 style={{ fontWeight: "bold", color: "#7D8F69" }}>כשירות מערך האיסוף</h5>
               <Row>
              
              <Grid item xs={12} md={6} lg={6}>
@@ -375,7 +389,7 @@ const mashkTeh = () => {
                 variant="gradient"
                 label
               />
-              <h6 style={{textAlign:"center" , fontWeight:"bold" , marginTop:"2rem"}}>{mashkTehDB.pikodZafon_totalNum} / {mashkTehDB.pikodZafon_totalNum_kshirot} </h6>
+              <h5 style={{textAlign:"center" , fontWeight:"bold" , marginTop:"2rem"}}>{mashkTehDB.pikodZafon_totalNum} / {mashkTehDB.pikodZafon_totalNum_kshirot} </h5>
               </Grid>
             
             
@@ -387,7 +401,7 @@ const mashkTeh = () => {
                 variant="gradient"
                 label
               />
-              <h6 style={{textAlign:"center" , fontWeight:"bold" , marginTop:"2rem"}}>{mashkTehDB.pikodDarom_totalNum} / {mashkTehDB.pikodDarom_totalNum_kshirot} </h6>
+              <h5 style={{textAlign:"center" , fontWeight:"bold" , marginTop:"2rem"}}>{mashkTehDB.pikodDarom_totalNum} / {mashkTehDB.pikodDarom_totalNum_kshirot} </h5>
               </Grid>
              
               </Row>

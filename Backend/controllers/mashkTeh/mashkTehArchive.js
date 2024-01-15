@@ -39,11 +39,14 @@ exports.create = (req, res) => {
   const pikodDarom_totalNum = req.body.pikodDarom_totalNum;
   const pikodDarom_totalNum_kshirot = req.body.pikodDarom_totalNum_kshirot;
 
-  const raklar = req.body.raklar;
   const lhat = req.body.lhat;
   const nativ_hasra = req.body.nativ_hasra;
   const robotics = req.body.robotics;
   const barack = req.body.barack;
+  const rachfanim = req.body.rachfanim;
+  const green_garzen = req.body.green_garzen;
+  const perimeter_protection_systems = req.body.perimeter_protection_systems;
+
   
   const life_support = req.body.life_support;
   const bow = req.body.bow;
@@ -75,11 +78,13 @@ exports.create = (req, res) => {
     pikodDarom_totalNum,
     pikodDarom_totalNum_kshirot,
 
-    raklar,
     lhat,
     nativ_hasra,
     robotics,
     barack,
+    rachfanim,
+    green_garzen,
+    perimeter_protection_systems,
 
     life_support,
     bow,
@@ -120,11 +125,14 @@ exports.update = (req, res) => {
     request.pikodDarom_totalNum = req.body.pikodDarom_totalNum;
     request.pikodDarom_totalNum_kshirot = req.body.pikodDarom_totalNum_kshirot;
 
-    request.raklar = req.body.raklar;
     request.lhat = req.body.lhat;
     request.nativ_hasra = req.body.nativ_hasra;
     request.robotics = req.body.robotics;
     request.barack = req.body.barack;
+    request.rachfanim = req.body.rachfanim;
+    request.green_garzen = req.body.green_garzen;
+    request.perimeter_protection_systems = req.body.perimeter_protection_systems;
+
 
     request.life_support = req.body.life_support;
     request.bow = req.body.bow;

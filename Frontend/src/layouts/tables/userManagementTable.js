@@ -1,3 +1,4 @@
+/* eslint-disable import/no-unresolved */
 /* eslint-disable no-nested-ternary */
 /* eslint-disable no-return-assign */
 /* eslint-disable prefer-const */
@@ -190,9 +191,10 @@ const userManagementTable = () => {
               borderRadius="lg"
               coloredShadow="mekatnar"
             >
-              <MDTypography variant="h3" color="white">
+              {/* <MDTypography variant="h3" color="white">
                 {tableTittle}
-              </MDTypography>
+              </MDTypography> */}
+                <h2 style={{ fontWeight: "bold", color: "#FFFFFF", marginTop: "5px" }}> {tableTittle}</h2>
             </MDBox>
             <MDBox pt={3}>
               {pRows.length !== 0 ? (

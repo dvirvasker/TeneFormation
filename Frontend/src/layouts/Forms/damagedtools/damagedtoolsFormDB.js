@@ -104,7 +104,7 @@ const { user } = isAuthenticated();
 // console.log("Hozla Print Request Form");
 // console.log(user);
 
-export default function DamagedtoolsFormDB() {
+export default function DamagedtoolsFormDB(props) {
   const navigate = useNavigate();
 
   const [data, setData] = useState({
@@ -526,6 +526,7 @@ export default function DamagedtoolsFormDB() {
             טופס כלים פגועים עודכן{" "}
         </MDTypography>
 
+  
       </MDBox>
     </Dialog>
   );
@@ -609,7 +610,7 @@ export default function DamagedtoolsFormDB() {
 
   const NavigateUser = () => {
     if (data.NavigateToReferrer) {
-     window.location.href = window.location.href;
+      window.location.href = window.location.href;
        return <Navigate to="/damegedTools" />;
 
     }
@@ -626,15 +627,13 @@ export default function DamagedtoolsFormDB() {
                 bgColor="mekatnar"
                 borderRadius="lg"
                 coloredShadow="mekatnar"
-                mx={2}
+                mx={15}
                 mt={-3}
                 p={3}
                 mb={1}
                 textAlign="center"
               >
-                <MDTypography variant="h4" fontWeight="medium" color="white" mt={1}>
-                  טופס כלים פגועים{" "}
-                </MDTypography>
+                  <h3 style={{ fontWeight: "bold", color: "#FFFFFF", marginTop: "5px" }}>טופס כלים פגועים{" "}</h3>
               </MDBox>
               <Form style={{ textAlign: "right" }} role="form">
                 <div

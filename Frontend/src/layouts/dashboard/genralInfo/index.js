@@ -301,16 +301,16 @@ const genralInfo = () => {
                   onClick={() => setToAddFilePersonnel(true)}
                   size="large"
                   color="mekatnar"
+                  startIcon={<Icon fontSize="small">edit</Icon>}
                 >
                      עדכון טופס כוח אדם
-                  <Icon>edit</Icon>    
                 </MDButton>
             </MDBox>
       </MDBox>):null}
 
     <MDBox py={1.5}>
       <MDBox bgColor="light" variant="gradient" borderRadius="lg" pb={1} mb={5}>
-        <MDTypography
+        {/* <MDTypography
           variant="h4"
           sx={{ justifySelf: "center" }}
           fontWeight="medium"
@@ -318,7 +318,8 @@ const genralInfo = () => {
           m={2}
         >
            אנשים -כ"א פעיל: {totalSolider}
-        </MDTypography>
+        </MDTypography> */}
+        <h4 style={{ fontWeight: "bold" ,color: "dark" }}>  אנשים -כ"א פעיל: {totalSolider}</h4>
         <Grid container sx={{ justifyContent: "space-evenly" }} spacing={0}>
           <Grid item xs={6} md={4} lg={1.3}>
             <MDBox mb={1.5}>
@@ -355,11 +356,12 @@ const genralInfo = () => {
           <Grid item xs={6} md={4} lg={1.3}>
             <MDBox mb={1.5}>
               <SimpleInfoCard
-                title="מילוואים"
+                title="מילואים"
                 value={personnel.miluim}
               />
             </MDBox>
           </Grid>
+          <div style={{borderLeft:"2px solid gray" , height:"120px"}}> </div>
           <Grid item xs={6} md={4} lg={1.3}>
             <MDBox mb={1.5}>
               <SimpleInfoCard
@@ -387,9 +389,11 @@ const genralInfo = () => {
         </Grid>
       </MDBox>
       <MDBox mb={4}>
-        <MDTypography variant="h3" fontWeight="medium" textGradient color="dark"  >
+        {/* <MDTypography variant="h3" fontWeight="medium" textGradient color="dark"  >
           סד"כ עוצמה
-        </MDTypography>
+        </MDTypography> */}
+        <h3 style={{ fontWeight: "bold" ,color: "dark" }}> סד"כ עוצמה</h3>
+
         {showBtnEdit && (user.admin === "0" || user.admin === "3")  ? (  
       <MDBox py={1.5}>
             <MDBox>
@@ -398,9 +402,9 @@ const genralInfo = () => {
                   onClick={() => setToAddFileSdacPower(true)}
                   size="large"
                   color="mekatnar"
+                  startIcon={<Icon fontSize="small">edit</Icon>}
                 >
-                     עדכון טופס סד"כ עוצמה
-                  <Icon>edit</Icon>    
+                     עדכון טופס סד"כ עוצמה 
                 </MDButton>
             </MDBox>
       </MDBox>):null}
@@ -444,7 +448,7 @@ const genralInfo = () => {
         </Grid>
         <Grid item xs={12} md={4} lg={4}>
           <MDBox mb={3}>
-            <VerticalBarChartStacked
+            <VerticalBarChart
               icon={{ color: "mekatnar", component: "leaderboard" }}
               title = "פיקוד צפון"
               chart={{
@@ -463,9 +467,11 @@ const genralInfo = () => {
         </Grid>
       </Grid>
         <MDBox mb={4}>
-        <MDTypography variant="h3" fontWeight="medium" textGradient color="dark"  >
+        {/* <MDTypography variant="h3" fontWeight="medium" textGradient color="dark"  >
          ממוצע כשירות
-        </MDTypography>
+        </MDTypography> */}
+        <h3 style={{ fontWeight: "bold" ,color: "dark" }}> ממוצע כשירות</h3>
+
         {showBtnEdit && (user.admin === "0" || user.admin === "3") ? (  
       <MDBox py={1.5}>
             <MDBox>
@@ -474,9 +480,9 @@ const genralInfo = () => {
                   onClick={() => setToAddFileKshirot(true)}
                   size="large"
                   color="mekatnar"
+                  startIcon={<Icon fontSize="small">edit</Icon>}
                 >
-                     עדכון טופס כשירות
-                  <Icon>edit</Icon>    
+                     עדכון טופס כשירות  
                 </MDButton>
             </MDBox>
       </MDBox>):null}
@@ -487,7 +493,7 @@ const genralInfo = () => {
               <ReportsLineChart
                 color="dark"
                 title="מרכבה סימן 3"
-                description="ממוצע מרחק מחלקתי"
+                description="תיאור"
                 date="just updated"
                 chart={{
                   labels: weeksName.map((el ,index)=>weeksName[index]),
@@ -506,7 +512,7 @@ const genralInfo = () => {
               <ReportsLineChart
                 color="dark"
                 title="מרכבה סימן 4"
-                description="ממוצע מרחק מחלקתי"
+                description="תיאור"
                 date="just updated"
                 chart={{
                   labels: weeksName.map((el ,index)=>weeksName[index]),
@@ -525,7 +531,7 @@ const genralInfo = () => {
               <ReportsLineChart
                 color="dark"
                 title="צמ''ה"
-                description="ממוצע מרחק מחלקתי"
+                description="תיאור"
                 date="just updated"
                 chart={{
                   labels: weeksName.map((el ,index)=>weeksName[index]),
@@ -542,7 +548,7 @@ const genralInfo = () => {
               <ReportsLineChart
                 color="dark"
                 title="נמר"
-                description="ממוצע מרחק מחלקתי"
+                description="תיאור"
                 date="just updated"
                 chart={{
                   labels: weeksName.map((el ,index)=>weeksName[index]),

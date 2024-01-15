@@ -169,9 +169,10 @@ function DashboardNavbar({ absolute, light, isMini }) {
         <MDBox color="inherit" mb={{ xs: 1, md: 0 }} sx={(theme) => navbarRow(theme, { isMini })}>
           <MDAvatar src={soldierAvatar} alt="Avatar" size="sm" />
 
-          <MDTypography textGradient color="mekatnar" variant="h4" pl={0.5}>
+          {/* <MDTypography textGradient color="mekatnar" variant="h4" pl={0.5}>
             {loggedInUserString}
-          </MDTypography>
+          </MDTypography> */}
+          <h4 style={{ fontWeight: "bold", margin: "1rem" }}>{loggedInUserString}</h4>
         </MDBox>
         {/* <MDBox color="inherit" mb={{ xs: 1, md: 0 }} sx={(theme) => navbarRow(theme, { isMini })}>
           <Breadcrumbs icon="home" title={route[route.length - 1]} route={route} light={light} />

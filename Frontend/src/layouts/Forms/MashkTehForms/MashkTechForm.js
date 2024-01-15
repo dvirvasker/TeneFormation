@@ -129,11 +129,13 @@ export default function MashkTechForm() {
     pikodDarom_totalNum: 0,
     pikodDarom_totalNum_kshirot: 0,
 
-    raklar:  0,
     lhat:  0,
     nativ_hasra:  0,
     robotics:  0,
     barack:  0,
+    rachfanim: 0,
+    green_garzen: 0,
+    perimeter_protection_systems: 0,
 
     life_support:  0,
     bow:  0,
@@ -185,11 +187,13 @@ export default function MashkTechForm() {
       pikodDarom_totalNum: dataDB.pikodDarom_totalNum,
       pikodDarom_totalNum_kshirot: dataDB.pikodDarom_totalNum_kshirot,
   
-      raklar: dataDB.raklar,
       lhat: dataDB.lhat,
       nativ_hasra: dataDB.nativ_hasra,
       robotics: dataDB.robotics,
       barack: dataDB.barack,
+      rachfanim: dataDB.rachfanim,
+      green_garzen: dataDB.green_garzen,
+      perimeter_protection_systems: dataDB.perimeter_protection_systems,
   
       life_support: dataDB.life_support,
       bow: dataDB.bow,
@@ -350,9 +354,7 @@ export default function MashkTechForm() {
                   mb={2}
                   textAlign="center"
                 >
-                  <MDTypography variant="h4" fontWeight="medium" color="white" mt={1}>
-                     הוספת טופס מאמצים טכנולוגיים  
-                  </MDTypography>
+                  <h3 style={{ fontWeight: "bold", color: "#FFFFFF", marginTop: "5px" }}>  הוספת טופס מאמצים טכנולוגיים   </h3>
                 </MDBox>
                 <Form
                   style={{ textAlign: "right", paddingBottom: "1rem", paddingTop: "1rem" }}
@@ -767,23 +769,6 @@ export default function MashkTechForm() {
                           textAlign: "right",
                         }}
                       >
-                        <h6 style={{}}>ציין ראקלר</h6>
-                        <Input
-                          placeholder="ציין ראקלר"
-                          type="number"
-                          min={0}
-                          name="raklar"
-                          value={dataDB.raklar}
-                          onChange={handleChange}
-                        />
-                      </Col>
-                      <Col
-                        style={{
-                          justifyContent: "right",
-                          alignContent: "right",
-                          textAlign: "right",
-                        }}
-                      >
                         <h6 style={{}}>משגר טיל לה"ט</h6>
                         <Input
                           placeholder="לה''ט"
@@ -842,6 +827,57 @@ export default function MashkTechForm() {
                           min={0}
                           name="barack"
                           value={dataDB.barack}
+                          onChange={handleChange}
+                        />
+                      </Col>
+                      <Col
+                        style={{
+                          justifyContent: "right",
+                          alignContent: "right",
+                          textAlign: "right",
+                        }}
+                      >
+                        <h6 style={{}}> רחפנים</h6>
+                        <Input
+                          placeholder="רחפנים"
+                          type="number"
+                          min={0}
+                          name="rachfanim"
+                          value={dataDB.rachfanim}
+                          onChange={handleChange}
+                        />
+                      </Col>
+                      <Col
+                        style={{
+                          justifyContent: "right",
+                          alignContent: "right",
+                          textAlign: "right",
+                        }}
+                      >
+                        <h6 style={{}}>גרזן ירוק</h6>
+                        <Input
+                          placeholder="גרזו ירוק"
+                          type="number"
+                          min={0}
+                          name="green_garzen"
+                          value={dataDB.green_garzen}
+                          onChange={handleChange}
+                        />
+                      </Col>
+                      <Col
+                        style={{
+                          justifyContent: "right",
+                          alignContent: "right",
+                          textAlign: "right",
+                        }}
+                      >
+                        <h6 style={{}}> מע' הגנה היקפיות</h6>
+                        <Input
+                          placeholder="מע' הגנה היקפיות"
+                          type="number"
+                          min={0}
+                          name="perimeter_protection_systems"
+                          value={dataDB.perimeter_protection_systems}
                           onChange={handleChange}
                         />
                       </Col>

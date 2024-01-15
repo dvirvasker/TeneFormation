@@ -366,10 +366,7 @@ export default function HoliyaRequestForm() {
                 p={3}
                 mb={2}
                 textAlign="center"
-              >
-                <MDTypography variant="h4" fontWeight="medium" color="white" mt={1}>
-                  חוליות{" "}
-                </MDTypography>
+              ><h3 style={{ fontWeight: "bold", color: "#FFFFFF", marginTop: "5px" }}>  טופס חוליות {" "} </h3>
               </MDBox>
               <Form style={{ textAlign: "right", paddingBottom: "5%" }} role="form">
                 <Row style={{ padding: "5%" }}>

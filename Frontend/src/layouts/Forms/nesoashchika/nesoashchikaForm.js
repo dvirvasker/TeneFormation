@@ -113,6 +113,7 @@ export default function NesoaShchikaForm() {
     namer_km_day: 0,
     puma_km_day: 0,
     ahzarit_km_day: 0,
+    dahforim_km_day: 0,
 
     c4_km_avg: 0,
     c3_km_avg: 0,
@@ -195,6 +196,7 @@ export default function NesoaShchikaForm() {
       namer_km_day: data.namer_km_day,
       puma_km_day: data.puma_km_day,
       ahzarit_km_day: data.ahzarit_km_day,
+      dahforim_km_day: data.dahforim_km_day,
 
       c4_km_avg: data.c4_km_avg,
       c3_km_avg: data.c3_km_avg,
@@ -290,6 +292,7 @@ export default function NesoaShchikaForm() {
       namer_km_day: data.namer_km_day,
       puma_km_day: data.puma_km_day,
       ahzarit_km_day: data.ahzarit_km_day,
+      dahforim_km_day: data.dahforim_km_day,
 
       c4_km_avg: data.c4_km_avg,
       c3_km_avg: data.c3_km_avg,
@@ -388,7 +391,7 @@ export default function NesoaShchikaForm() {
         textAlign="center"
       >
         <MDTypography variant="h3" fontWeight="medium" color="white" mt={1}>
-            טופס מסועה ושחיקה עודכן{" "}
+            טופס נסועה ושחיקה עודכן{" "}
         </MDTypography>
 
       </MDBox>
@@ -496,9 +499,7 @@ export default function NesoaShchikaForm() {
                 mb={1}
                 textAlign="center"
               >
-                <MDTypography variant="h4" fontWeight="medium" color="white" mt={1}>
-                  טופס מסועה ושחיקה{" "}
-                </MDTypography>
+                <h3 style={{ fontWeight: "bold", color: "#FFFFFF", marginTop: "5px" }}>   טופס נסועה שחיקה   </h3>
               </MDBox>
               <Form style={{ textAlign: "right" }} role="form">
                 <div
@@ -767,6 +768,52 @@ export default function NesoaShchikaForm() {
                     </Col>
                   </Row>
                 </FormGroup>
+                <FormGroup>
+                  <Row xs={12} md={6} lg={6}>
+                  <Col
+                      style={{
+                        justifyContent: "right",
+                        alignContent: "right",
+                        textAlign: "center",
+                      }}
+                    >
+                      <h6 style={{fontWeight: "bold",paddingTop:"7px"}}>דחפורים</h6>
+                    </Col>
+                    <Col
+                      style={{
+                        justifyContent: "right",
+                        alignContent: "right",
+                        textAlign: "right",
+                      }}
+                    >
+                      <Input
+                        placeholder='ק"מ ממוצע ליום'
+                        type="number"
+                        min={0}
+                        name="dahforim_km_day"
+                        value={data.dahforim_km_day}
+                        onChange={handleChange}
+                      />
+                    </Col>
+                    {/* <Col
+                      style={{
+                        justifyContent: "right",
+                        alignContent: "right",
+                        textAlign: "right",
+                      }}
+                    >
+                      <Input
+                        placeholder='ממוצע ק"מ לכלי'
+                        type="number"
+                        min={0}
+                        name="ahzarit_km_avg"
+                        value={data.ahzarit_km_avg}
+                        onChange={handleChange}
+                      />
+                    </Col> */}
+                  </Row>
+                </FormGroup>
+
 
                 <div
                   tag="h4"
