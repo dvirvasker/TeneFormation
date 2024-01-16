@@ -71,7 +71,6 @@ import SdacPowerFormDB from "layouts/Forms/SdacPowerForms/SdacPowerFormDB";
 import KshirotForm from "layouts/Forms/KshirotForms/KshirotForm";
 import KshirotFormDB from "layouts/Forms/KshirotForms/KshirotFormsDB";
 
-
 const genralInfo = () => {
   const { user } = isAuthenticated();
   const [showBtnEdit, setShowBtnEdit] = useState(false);
@@ -81,17 +80,16 @@ const genralInfo = () => {
   const [toAddFilePersonnel, setToAddFilePersonnel] = useState(false);
   const [checkDataPersonnel, setCheckDataPersonnel] = useState("update");
   const [personnel, setPersonnel] = useState({
-    hova_soldiers: 0 ,
-    keva: 0 ,
-    civilian_employee: 0 ,
-    student: 0 ,
-    miluim: 0 ,
- 
-    casualty: 0 ,
-    back_to_unit: 0 ,
-    sadir_halalim: 0 ,
-    miluim_halalim: 0 ,
+    hova_soldiers: 0,
+    keva: 0,
+    civilian_employee: 0,
+    student: 0,
+    miluim: 0,
 
+    casualty: 0,
+    back_to_unit: 0,
+    sadir_halalim: 0,
+    miluim_halalim: 0,
   });
 
   const [sdacPowerDate, setSdacPowerDate] = useState("1900-01-01T00:01");
@@ -105,7 +103,7 @@ const genralInfo = () => {
     darom_tomat: 0,
     darom_zma: 0,
     darom_car: 0,
- 
+
     merkaz_tank: 0,
     merkaz_ngmash: 0,
     merkaz_zma: 0,
@@ -120,111 +118,112 @@ const genralInfo = () => {
     zafon_car: 0,
   });
 
-  const [weeksName , setWeekName] = useState([]);
-  const [c3 , setC3] = useState([]);
+  const [weeksName, setWeekName] = useState([]);
+  const [c3, setC3] = useState([]);
 
   const [kshirotDate, setKshirotDate] = useState("1900-01-01T00:01");
   const [toAddFilekshirot, setToAddFileKshirot] = useState(false);
   const [checkDatakshirot, setCheckDatakshirot] = useState("update");
   const [kshirot, setkshirot] = useState({
-    weeksArray : [{}],
+    weeksArray: [{}],
   });
-
 
   useEffect(() => {
     axios
-     .get(`http://localhost:5000/TeneFormationApi/personnel/`)
-     .then((response) => {
-       console.log(response.data);
-       if (response.data !== null) {
-         setPersonnel({
-           ...personnel,
-           hova_soldiers: response.data.hova_soldiers,
-           keva: response.data.keva,
-           civilian_employee: response.data.civilian_employee,
-           student: response.data.student,
-           miluim: response.data.miluim,
+      .get(`http://localhost:5000/TeneFormationApi/personnel/`)
+      .then((response) => {
+        console.log(response.data);
+        if (response.data !== null) {
+          setPersonnel({
+            ...personnel,
+            hova_soldiers: response.data.hova_soldiers,
+            keva: response.data.keva,
+            civilian_employee: response.data.civilian_employee,
+            student: response.data.student,
+            miluim: response.data.miluim,
 
-           casualty: response.data.casualty,
-           back_to_unit: response.data.back_to_unit,
-           sadir_halalim: response.data.sadir_halalim,
-           miluim_halalim: response.data.miluim_halalim,
-         });
+            casualty: response.data.casualty,
+            back_to_unit: response.data.back_to_unit,
+            sadir_halalim: response.data.sadir_halalim,
+            miluim_halalim: response.data.miluim_halalim,
+          });
 
-         setTotalSolider(response.data.hova_soldiers + response.data.keva + response.data.civilian_employee + response.data.student + response.data.miluim)
-       }
-       else{
-        setCheckDataPersonnel("add");
-       }
-       setPersonnelDate(response.data.updatedAt);
-     })
-     .catch((error) => {
-      console.error(error);
-     });
+          setTotalSolider(
+            response.data.hova_soldiers +
+              response.data.keva +
+              response.data.civilian_employee +
+              response.data.student +
+              response.data.miluim
+          );
+        } else {
+          setCheckDataPersonnel("add");
+        }
+        setPersonnelDate(response.data.updatedAt);
+      })
+      .catch((error) => {
+        console.error(error);
+      });
 
-     axios
-     .get(`http://localhost:5000/TeneFormationApi/sdacPower/`)
-     .then((response) => {
-       console.log(response.data);
-       if (response.data !== null) {
-        setSdacPower({
-           ...sdacPower,
-           darom_tank: response.data.darom_tank,
-           darom_namer: response.data.darom_namer,
-           darom_hashaz: response.data.darom_hashaz,
-           darom_ngmash: response.data.darom_ngmash,
-           darom_tomat: response.data.darom_tomat,
-           darom_zma: response.data.darom_zma,
-           darom_car: response.data.darom_car,
-         
-           merkaz_tank: response.data.merkaz_tank,
-           merkaz_ngmash: response.data.merkaz_ngmash,
-           merkaz_zma: response.data.merkaz_zma,
-           merkaz_car: response.data.merkaz_car,
-         
-           zafon_tank: response.data.zafon_tank,
-           zafon_namer: response.data.zafon_namer,
-           zafon_hashaz: response.data.zafon_hashaz,
-           zafon_ngmash: response.data.zafon_ngmash,
-           zafon_tomat: response.data.zafon_tomat,
-           zafon_zma: response.data.zafon_zma,
-           zafon_car: response.data.zafon_car,
-         });
-       }
-       else{
-        setCheckDataSdacPower("add");
-       }
-       setSdacPowerDate(response.data.updatedAt);
-     })
-     .catch((error) => {
-      console.error(error);
-     });
+    axios
+      .get(`http://localhost:5000/TeneFormationApi/sdacPower/`)
+      .then((response) => {
+        console.log(response.data);
+        if (response.data !== null) {
+          setSdacPower({
+            ...sdacPower,
+            darom_tank: response.data.darom_tank,
+            darom_namer: response.data.darom_namer,
+            darom_hashaz: response.data.darom_hashaz,
+            darom_ngmash: response.data.darom_ngmash,
+            darom_tomat: response.data.darom_tomat,
+            darom_zma: response.data.darom_zma,
+            darom_car: response.data.darom_car,
 
-     axios
-     .get(`http://localhost:5000/TeneFormationApi/kshirot/`)
-     .then((response) => {
-       console.log(response.data);
-       if (response.data !== null) {
-        setkshirot({
-           ...kshirot,
-          weeksArray : response.data.weeksArray,
-         });
-        setWeekName(response.data.weeksArray.map((elment)=>elment.week_name));
-        setC3(response.data.weeksArray.map((elment)=>elment.c3));
-       }
-       else{
-        setCheckDatakshirot("add");
-       }
-       setKshirotDate(response.data.updatedAt);
-     })
-     .catch((error) => {
-      console.error(error);
-     });
-    console.log(weeksName)
-   }, []);
+            merkaz_tank: response.data.merkaz_tank,
+            merkaz_ngmash: response.data.merkaz_ngmash,
+            merkaz_zma: response.data.merkaz_zma,
+            merkaz_car: response.data.merkaz_car,
 
+            zafon_tank: response.data.zafon_tank,
+            zafon_namer: response.data.zafon_namer,
+            zafon_hashaz: response.data.zafon_hashaz,
+            zafon_ngmash: response.data.zafon_ngmash,
+            zafon_tomat: response.data.zafon_tomat,
+            zafon_zma: response.data.zafon_zma,
+            zafon_car: response.data.zafon_car,
+          });
+        } else {
+          setCheckDataSdacPower("add");
+        }
+        setSdacPowerDate(response.data.updatedAt);
+      })
+      .catch((error) => {
+        console.error(error);
+      });
 
-   const addFilePersonnel = () => (
+    axios
+      .get(`http://localhost:5000/TeneFormationApi/kshirot/`)
+      .then((response) => {
+        console.log(response.data);
+        if (response.data !== null) {
+          setkshirot({
+            ...kshirot,
+            weeksArray: response.data.weeksArray,
+          });
+          setWeekName(response.data.weeksArray.map((elment) => elment.week_name));
+          setC3(response.data.weeksArray.map((elment) => elment.c3));
+        } else {
+          setCheckDatakshirot("add");
+        }
+        setKshirotDate(response.data.updatedAt);
+      })
+      .catch((error) => {
+        console.error(error);
+      });
+    console.log(weeksName);
+  }, []);
+
+  const addFilePersonnel = () => (
     <Dialog
       px={5}
       open={toAddFilePersonnel}
@@ -235,7 +234,10 @@ const genralInfo = () => {
       maxWidth="xl"
     >
       <MDBox variant="gradient" bgColor="mekatnar" coloredShadow="mekatnar" borderRadius="l">
-        <DialogContent> {checkDataPersonnel === "add" ? <PersonnelForm /> : <PersonnelFormDB/>} </DialogContent>
+        <DialogContent>
+          {" "}
+          {checkDataPersonnel === "add" ? <PersonnelForm /> : <PersonnelFormDB />}{" "}
+        </DialogContent>
       </MDBox>
     </Dialog>
   );
@@ -251,7 +253,10 @@ const genralInfo = () => {
       maxWidth="xl"
     >
       <MDBox variant="gradient" bgColor="mekatnar" coloredShadow="mekatnar" borderRadius="l">
-        <DialogContent> {checkDataSdacPower === "add" ? <SdacPowerForm /> : <SdacPowerFormDB/>} </DialogContent>
+        <DialogContent>
+          {" "}
+          {checkDataSdacPower === "add" ? <SdacPowerForm /> : <SdacPowerFormDB />}{" "}
+        </DialogContent>
       </MDBox>
     </Dialog>
   );
@@ -267,12 +272,15 @@ const genralInfo = () => {
       maxWidth="xl"
     >
       <MDBox variant="gradient" bgColor="mekatnar" coloredShadow="mekatnar" borderRadius="l">
-        <DialogContent> {checkDatakshirot === "add" ? <KshirotForm /> : <KshirotFormDB/>} </DialogContent>
+        <DialogContent>
+          {" "}
+          {checkDatakshirot === "add" ? <KshirotForm /> : <KshirotFormDB />}{" "}
+        </DialogContent>
       </MDBox>
     </Dialog>
   );
 
-  const lastDateUpdate = (date1, date2 , date3) => {
+  const lastDateUpdate = (date1, date2, date3) => {
     console.log(c3);
     let newestDate = date1;
     if (date2 > newestDate) {
@@ -284,33 +292,33 @@ const genralInfo = () => {
     return `${newestDate.slice(0, 10)} ${newestDate.slice(11, 16)}`;
   };
 
-  
   const dashbord = () => (
     <>
-    {user.admin === "0" || user.admin === "2" || user.admin === "3" ? (
+      {user.admin === "0" || user.admin === "2" || user.admin === "3" ? (
         <MDButton onClick={() => setShowBtnEdit(!showBtnEdit)} color="mekatnar" iconOnly>
           <Icon>edit</Icon>
         </MDButton>
       ) : null}
 
-     { showBtnEdit && (user.admin === "0" || user.admin === "2")  ? (  
-      <MDBox py={1.5}>
-            <MDBox>
-              <MDButton
-                  variant="gradient"
-                  onClick={() => setToAddFilePersonnel(true)}
-                  size="large"
-                  color="mekatnar"
-                  startIcon={<Icon fontSize="small">edit</Icon>}
-                >
-                     עדכון טופס כוח אדם
-                </MDButton>
-            </MDBox>
-      </MDBox>):null}
+      {showBtnEdit && (user.admin === "0" || user.admin === "2") ? (
+        <MDBox py={1.5}>
+          <MDBox>
+            <MDButton
+              variant="gradient"
+              onClick={() => setToAddFilePersonnel(true)}
+              size="large"
+              color="mekatnar"
+              startIcon={<Icon fontSize="small">edit</Icon>}
+            >
+              עדכון טופס כוח אדם
+            </MDButton>
+          </MDBox>
+        </MDBox>
+      ) : null}
 
-    <MDBox py={1.5}>
-      <MDBox bgColor="light" variant="gradient" borderRadius="lg" pb={1} mb={5}>
-        {/* <MDTypography
+      <MDBox py={1.5}>
+        <MDBox bgColor="light" variant="gradient" borderRadius="lg" pb={1} mb={5}>
+          {/* <MDTypography
           variant="h4"
           sx={{ justifySelf: "center" }}
           fontWeight="medium"
@@ -319,176 +327,178 @@ const genralInfo = () => {
         >
            אנשים -כ"א פעיל: {totalSolider}
         </MDTypography> */}
-        <h4 style={{ fontWeight: "bold" ,color: "dark" }}>  אנשים -כ"א פעיל: {totalSolider}</h4>
-        <Grid container sx={{ justifyContent: "space-evenly" }} spacing={0}>
-          <Grid item xs={6} md={4} lg={1.3}>
-            <MDBox mb={1.5}>
-              <SimpleInfoCard
-                title="חובה"
-                value={personnel.hova_soldiers}
-              />
-            </MDBox>
+          <h4 style={{ fontWeight: "bold", color: "dark" }}> אנשים -כ"א פעיל: {totalSolider}</h4>
+          <Grid container sx={{ justifyContent: "space-evenly" }} spacing={0}>
+            <Grid item xs={6} md={4} lg={1.3}>
+              <MDBox mb={1.5}>
+                <SimpleInfoCard title="חובה" value={personnel.hova_soldiers} />
+              </MDBox>
+            </Grid>
+            <Grid item xs={6} md={4} lg={1.3}>
+              <MDBox mb={1.5}>
+                <SimpleInfoCard title="קבע" value={personnel.keva} />
+              </MDBox>
+            </Grid>
+            <Grid item xs={6} md={4} lg={1.3}>
+              <MDBox mb={1.5}>
+                <SimpleInfoCard title="אע''צ" value={personnel.civilian_employee} />
+              </MDBox>
+            </Grid>
+            <Grid item xs={6} md={4} lg={1.3}>
+              <MDBox mb={1.5}>
+                <SimpleInfoCard title="לומדים" value={personnel.student} />
+              </MDBox>
+            </Grid>
+            <Grid item xs={6} md={4} lg={1.3}>
+              <MDBox mb={1.5}>
+                <SimpleInfoCard title="מילואים" value={personnel.miluim} />
+              </MDBox>
+            </Grid>
+            <div style={{ borderLeft: "3px solid gray", height: "120px" }}> </div>
+            <Grid item xs={6} md={4} lg={1.3}>
+              <MDBox mb={1.5}>
+                <SimpleInfoCard title="נפגעים" value={personnel.casualty} />
+              </MDBox>
+            </Grid>
+            <Grid item xs={6} md={4} lg={1.3}>
+              <MDBox mb={1.5}>
+                <SimpleInfoCard title="חזרו ליחידה" value={personnel.back_to_unit} />
+              </MDBox>
+            </Grid>
+            <Grid item xs={6} md={4} lg={1.3}>
+              <MDBox mb={1.5}>
+                <SimpleInfoCard
+                  title="חללים"
+                  value={personnel.sadir_halalim + personnel.miluim_halalim}
+                />
+              </MDBox>
+            </Grid>
           </Grid>
-          <Grid item xs={6} md={4} lg={1.3}>
-            <MDBox mb={1.5}>
-              <SimpleInfoCard
-                title="קבע"
-                value={personnel.keva}
-              />
-            </MDBox>
-          </Grid>
-          <Grid item xs={6} md={4} lg={1.3}>
-            <MDBox mb={1.5}>
-              <SimpleInfoCard
-                title="אע''צ"
-                value={personnel.civilian_employee}
-              />
-            </MDBox>
-          </Grid>
-          <Grid item xs={6} md={4} lg={1.3}>
-            <MDBox mb={1.5}>
-              <SimpleInfoCard
-                title="לומדים"
-                value={personnel.student}
-              />
-            </MDBox>
-          </Grid>
-          <Grid item xs={6} md={4} lg={1.3}>
-            <MDBox mb={1.5}>
-              <SimpleInfoCard
-                title="מילואים"
-                value={personnel.miluim}
-              />
-            </MDBox>
-          </Grid>
-          <div style={{borderLeft:"2px solid gray" , height:"120px"}}> </div>
-          <Grid item xs={6} md={4} lg={1.3}>
-            <MDBox mb={1.5}>
-              <SimpleInfoCard
-                title="נפגעים"
-                value={personnel.casualty}
-              />
-            </MDBox>
-          </Grid>
-          <Grid item xs={6} md={4} lg={1.3}>
-            <MDBox mb={1.5}>
-              <SimpleInfoCard
-                title="חזרו ליחידה"
-                value={personnel.back_to_unit}
-              />
-            </MDBox>
-          </Grid>
-          <Grid item xs={6} md={4} lg={1.3}>
-            <MDBox mb={1.5}>
-              <SimpleInfoCard
-                title="חללים"
-                value={personnel.sadir_halalim + personnel.miluim_halalim}
-              />
-            </MDBox>
-          </Grid>
-        </Grid>
-      </MDBox>
-      <MDBox mb={4}>
-        {/* <MDTypography variant="h3" fontWeight="medium" textGradient color="dark"  >
+        </MDBox>
+        <MDBox mb={4}>
+          {/* <MDTypography variant="h3" fontWeight="medium" textGradient color="dark"  >
           סד"כ עוצמה
         </MDTypography> */}
-        <h3 style={{ fontWeight: "bold" ,color: "dark" }}> סד"כ עוצמה</h3>
+          <h3 style={{ fontWeight: "bold", color: "dark" }}> סד"כ עוצמה</h3>
 
-        {showBtnEdit && (user.admin === "0" || user.admin === "3")  ? (  
-      <MDBox py={1.5}>
-            <MDBox>
-              <MDButton
+          {showBtnEdit && (user.admin === "0" || user.admin === "3") ? (
+            <MDBox py={1.5}>
+              <MDBox>
+                <MDButton
                   variant="gradient"
                   onClick={() => setToAddFileSdacPower(true)}
                   size="large"
                   color="mekatnar"
                   startIcon={<Icon fontSize="small">edit</Icon>}
                 >
-                     עדכון טופס סד"כ עוצמה 
+                  עדכון טופס סד"כ עוצמה
                 </MDButton>
+              </MDBox>
             </MDBox>
-      </MDBox>):null}
-      </MDBox>
-      <Grid container sx={{ justifyContent: "space-evenly" }} spacing={2}>
-        <Grid item xs={12} md={4} lg={4}>
-          <MDBox mb={3}>
-            <VerticalBarChart
-              icon={{ color: "mekatnar", component: "leaderboard" }}
-              title = "פיקוד דרום"
-              chart={{
-                labels: ["רכב","צמ''ה","תומ''ת", "נגמ''ש", "חס''צ", "נמר ", "טנקים"],
-                datasets: [
-                  {
-                    label: "כמות",
-                    color: "blue_5",
-                    data: [ sdacPower.darom_car , sdacPower.darom_zma, sdacPower.darom_tomat, sdacPower.darom_ngmash, sdacPower.darom_hashaz, sdacPower.darom_namer, sdacPower.darom_tank],
-                  },
-                ],
-              }}
-            />
-          </MDBox>
-        </Grid>
-        <Grid item xs={12} md={4} lg={4}>
-          <MDBox mb={3}>
-            <VerticalBarChart
-              icon={{ color: "mekatnar", component: "leaderboard" }}
-              title = "פיקוד מרכז"
-              chart={{
-                labels: ["רכב", "צמ''ה", "נגמ''ש", "טנקים"],
-                datasets: [
-                  {
-                    label: "כמות",
-                    color: "blue_4",
-                    data: [sdacPower.merkaz_car, sdacPower.merkaz_zma, sdacPower.merkaz_ngmash, sdacPower.merkaz_tank],
-                  },
-                ],
-              }}
-            />
-          </MDBox>
-        </Grid>
-        <Grid item xs={12} md={4} lg={4}>
-          <MDBox mb={3}>
-            <VerticalBarChart
-              icon={{ color: "mekatnar", component: "leaderboard" }}
-              title = "פיקוד צפון"
-              chart={{
-                labels: ["רכב","דחפורים","תומ''ת", "נגמ''ש", "חט''צ", "נמר", "טנקים"],
+          ) : null}
+        </MDBox>
+        <Grid container sx={{ justifyContent: "space-evenly" }} spacing={2}>
+          <Grid item xs={12} md={4} lg={4}>
+            <MDBox mb={3}>
+              <VerticalBarChart
+                icon={{ color: "mekatnar", component: "leaderboard" }}
+                title="פיקוד דרום"
+                chart={{
+                  labels: ["רכב", "צמ''ה", "תומ''ת", "נגמ''ש", "חס''צ", "נמר ", "טנקים"],
+                  datasets: [
+                    {
+                      label: "כמות",
+                      color: "blue_5",
+                      data: [
+                        sdacPower.darom_car,
+                        sdacPower.darom_zma,
+                        sdacPower.darom_tomat,
+                        sdacPower.darom_ngmash,
+                        sdacPower.darom_hashaz,
+                        sdacPower.darom_namer,
+                        sdacPower.darom_tank,
+                      ],
+                    },
+                  ],
+                }}
+              />
+            </MDBox>
+          </Grid>
+          <Grid item xs={12} md={4} lg={4}>
+            <MDBox mb={3}>
+              <VerticalBarChart
+                icon={{ color: "mekatnar", component: "leaderboard" }}
+                title="פיקוד מרכז"
+                chart={{
+                  labels: ["רכב", "צמ''ה", "נגמ''ש", "טנקים"],
+                  datasets: [
+                    {
+                      label: "כמות",
+                      color: "blue_4",
+                      data: [
+                        sdacPower.merkaz_car,
+                        sdacPower.merkaz_zma,
+                        sdacPower.merkaz_ngmash,
+                        sdacPower.merkaz_tank,
+                      ],
+                    },
+                  ],
+                }}
+              />
+            </MDBox>
+          </Grid>
+          <Grid item xs={12} md={4} lg={4}>
+            <MDBox mb={3}>
+              <VerticalBarChart
+                icon={{ color: "mekatnar", component: "leaderboard" }}
+                title="פיקוד צפון"
+                chart={{
+                  labels: ["רכב", "דחפורים", "תומ''ת", "נגמ''ש", "חט''צ", "נמר", "טנקים"],
 
-                datasets: [
-                  {
-                    label: "כמות",
-                    color: "blue_light",
-                    data: [ sdacPower.zafon_car , sdacPower.zafon_zma, sdacPower.zafon_tomat, sdacPower.zafon_ngmash, sdacPower.zafon_hashaz, sdacPower.zafon_namer, sdacPower.zafon_tank],
-                  },
-                ],
-              }}
-            />
-          </MDBox>
+                  datasets: [
+                    {
+                      label: "כמות",
+                      color: "blue_light",
+                      data: [
+                        sdacPower.zafon_car,
+                        sdacPower.zafon_zma,
+                        sdacPower.zafon_tomat,
+                        sdacPower.zafon_ngmash,
+                        sdacPower.zafon_hashaz,
+                        sdacPower.zafon_namer,
+                        sdacPower.zafon_tank,
+                      ],
+                    },
+                  ],
+                }}
+              />
+            </MDBox>
+          </Grid>
         </Grid>
-      </Grid>
         <MDBox mb={4}>
-        {/* <MDTypography variant="h3" fontWeight="medium" textGradient color="dark"  >
+          {/* <MDTypography variant="h3" fontWeight="medium" textGradient color="dark"  >
          ממוצע כשירות
         </MDTypography> */}
-        <h3 style={{ fontWeight: "bold" ,color: "dark" }}> ממוצע כשירות</h3>
+          <h3 style={{ fontWeight: "bold", color: "dark" }}> ממוצע כשירות</h3>
 
-        {showBtnEdit && (user.admin === "0" || user.admin === "3") ? (  
-      <MDBox py={1.5}>
-            <MDBox>
-              <MDButton
+          {showBtnEdit && (user.admin === "0" || user.admin === "3") ? (
+            <MDBox py={1.5}>
+              <MDBox>
+                <MDButton
                   variant="gradient"
                   onClick={() => setToAddFileKshirot(true)}
                   size="large"
                   color="mekatnar"
                   startIcon={<Icon fontSize="small">edit</Icon>}
                 >
-                     עדכון טופס כשירות  
+                  עדכון טופס כשירות
                 </MDButton>
+              </MDBox>
             </MDBox>
-      </MDBox>):null}
-      </MDBox>
-      <Grid container sx={{ justifyContent: "space-evenly" }} spacing={2}>
-        <Grid item xs={12} md={6} lg={6}>
+          ) : null}
+        </MDBox>
+        <Grid container sx={{ justifyContent: "space-evenly" }} spacing={2}>
+          <Grid item xs={12} md={6} lg={6}>
             <MDBox mb={3}>
               <ReportsLineChart
                 color="dark"
@@ -496,14 +506,13 @@ const genralInfo = () => {
                 description="תיאור"
                 date="just updated"
                 chart={{
-                  labels: weeksName.map((el ,index)=>weeksName[index]),
+                  labels: weeksName.map((el, index) => weeksName[index]),
                   datasets: {
                     label: "אחוז ס'3",
                     // data: c3.map((el ,index)=>c3[index]),
-                    data: kshirot.weeksArray.map((el ,index)=>kshirot.weeksArray[index].c3)
+                    data: kshirot.weeksArray.map((el, index) => kshirot.weeksArray[index].c3),
                   },
                 }}
-                
               />
             </MDBox>
           </Grid>
@@ -515,17 +524,17 @@ const genralInfo = () => {
                 description="תיאור"
                 date="just updated"
                 chart={{
-                  labels: weeksName.map((el ,index)=>weeksName[index]),
+                  labels: weeksName.map((el, index) => weeksName[index]),
                   datasets: {
                     label: "אחוז ס'4",
-                    data: kshirot.weeksArray.map((el ,index)=>kshirot.weeksArray[index].c4)
+                    data: kshirot.weeksArray.map((el, index) => kshirot.weeksArray[index].c4),
                   },
                 }}
               />
             </MDBox>
-            </Grid>
-      </Grid>
-      <Grid container sx={{ justifyContent: "space-evenly" }} spacing={2} marginTop={3}>
+          </Grid>
+        </Grid>
+        <Grid container sx={{ justifyContent: "space-evenly" }} spacing={2} marginTop={3}>
           <Grid item xs={12} md={6} lg={6}>
             <MDBox mb={3}>
               <ReportsLineChart
@@ -534,10 +543,10 @@ const genralInfo = () => {
                 description="תיאור"
                 date="just updated"
                 chart={{
-                  labels: weeksName.map((el ,index)=>weeksName[index]),
+                  labels: weeksName.map((el, index) => weeksName[index]),
                   datasets: {
                     label: "אחוז צמ''ה",
-                    data: kshirot.weeksArray.map((el ,index)=>kshirot.weeksArray[index].zma)
+                    data: kshirot.weeksArray.map((el, index) => kshirot.weeksArray[index].zma),
                   },
                 }}
               />
@@ -551,24 +560,23 @@ const genralInfo = () => {
                 description="תיאור"
                 date="just updated"
                 chart={{
-                  labels: weeksName.map((el ,index)=>weeksName[index]),
+                  labels: weeksName.map((el, index) => weeksName[index]),
                   datasets: {
                     label: "אחוז נמר",
-                    data: kshirot.weeksArray.map((el ,index)=>kshirot.weeksArray[index].namer)
+                    data: kshirot.weeksArray.map((el, index) => kshirot.weeksArray[index].namer),
                   },
                 }}
               />
             </MDBox>
           </Grid>
-          </Grid>
-      {(personnelDate !== "1900-01-01T00:01" ||
-          sdacPowerDate !== "1900-01-01T00:01" ) && (
+        </Grid>
+        {(personnelDate !== "1900-01-01T00:01" || sdacPowerDate !== "1900-01-01T00:01") && (
           <MDTypography variant="h6" textGradient color="secondary">
             עדכון אחרון:
-            {lastDateUpdate(personnelDate, sdacPowerDate , kshirotDate)}
+            {lastDateUpdate(personnelDate, sdacPowerDate, kshirotDate)}
           </MDTypography>
         )}
-    </MDBox>
+      </MDBox>
     </>
   );
   return (

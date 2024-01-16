@@ -144,7 +144,7 @@ const NesoaShchikaDashbord = () => {
   const dashbord = () => (
     <MDBox py={1.5}>
       {/* <MDBox bgColor="mekatnar" opacity={0.95} borderRadius="lg" mb={5}> */}
-      <MDBox bgColor="light" variant="gradient" borderRadius="lg" pb={1} mb={5} mt={5}>
+      <MDBox bgColor="light" variant="gradient" borderRadius="lg" pb={1} mb={5} mt={3}>
         {/* <MDTypography
           variant="h4"
           sx={{ justifySelf: "center" }}
@@ -154,35 +154,40 @@ const NesoaShchikaDashbord = () => {
         >
           ממוצע ק"מ לכלי ליום
         </MDTypography> */}
-        <h4 style={{ fontWeight: "bold" ,color: "dark" }}>  ממוצע ק"מ לכלי ליום</h4>
+        <h5 style={{ fontWeight: "bold", color: "dark", paddingTop: "8px", paddingRight: "15px" }}>
+          {" "}
+          ממוצע ק"מ לכלי ליום
+        </h5>
         <Grid container sx={{ justifyContent: "space-evenly" }} spacing={2}>
           <Grid item xs={6} md={4} lg={1.5}>
-            <MDBox mb={1.5}>
+            <MDBox mb={1.5} mt={3}>
               <SimpleInfoCard title="סימן 4" value={nesoaShchika.c4_km_day} />
             </MDBox>
           </Grid>
           <Grid item xs={6} md={4} lg={1.5}>
-            <MDBox mb={1.5}>
+            <MDBox mb={1.5} mt={3}>
               <SimpleInfoCard title="סימן 3" value={nesoaShchika.c3_km_day} />
             </MDBox>
           </Grid>
           <Grid item xs={6} md={4} lg={1.5}>
-            <MDBox mb={1.5}>
+            <MDBox mb={1.5} mt={3}>
               <SimpleInfoCard title="נמר" value={nesoaShchika.namer_km_day} />
             </MDBox>
           </Grid>
           <Grid item xs={6} md={4} lg={1.5}>
-            <MDBox mb={1.5}>
+            <MDBox mb={1.5} mt={3}>
               <SimpleInfoCard title="פומה" value={nesoaShchika.puma_km_day} />
             </MDBox>
           </Grid>
           <Grid item xs={6} md={4} lg={1.5}>
-            <MDBox mb={1.5}>
+            <MDBox mb={1.5} mt={3}>
               <SimpleInfoCard title="אכזרית" value={nesoaShchika.ahzarit_km_day} />
             </MDBox>
           </Grid>
+          <div style={{ borderLeft: "3px solid gray", height: "125px", marginTop: "2rem" }}> </div>
           <Grid item xs={6} md={4} lg={1.5}>
             <MDBox mb={1.5}>
+              <h6 style={{ fontWeight: "bold", color: "dark" }}> ממוצע שע"מ לכלי ליום</h6>
               <SimpleInfoCard title="דחפורים" value={nesoaShchika.dahforim_km_day} />
             </MDBox>
           </Grid>
@@ -301,14 +306,9 @@ const NesoaShchikaDashbord = () => {
     <DashboardLayout>
       <DashboardNavbar />
       {(user.admin === "0" || user.admin === "3") && (
-         <MDButton
-         variant="gradient"
-         onClick={() => setToAddFile(true)}
-         color="mekatnar"
-         iconOnly
-       >
-         <Icon>edit</Icon>    
-       </MDButton>
+        <MDButton variant="gradient" onClick={() => setToAddFile(true)} color="mekatnar" iconOnly>
+          <Icon>edit</Icon>
+        </MDButton>
       )}
 
       {dashbord()}

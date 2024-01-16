@@ -45,9 +45,9 @@ exports.create = (req, res) => {
   const barack = req.body.barack;
   const rachfanim = req.body.rachfanim;
   const green_garzen = req.body.green_garzen;
+  const cars = req.body.cars;
   const perimeter_protection_systems = req.body.perimeter_protection_systems;
 
-  
   const life_support = req.body.life_support;
   const bow = req.body.bow;
   const windbreaker = req.body.windbreaker;
@@ -57,7 +57,6 @@ exports.create = (req, res) => {
   const rear_line_platforms = req.body.rear_line_platforms;
   const rock_pos = req.body.rock_pos;
   const outpost_defenses = req.body.outpost_defenses;
-
 
   const mashkTehArchive = new MashkTehArchive({
     personalnumber,
@@ -84,6 +83,7 @@ exports.create = (req, res) => {
     barack,
     rachfanim,
     green_garzen,
+    cars,
     perimeter_protection_systems,
 
     life_support,
@@ -119,7 +119,7 @@ exports.update = (req, res) => {
     request.departments_caza = req.body.departments_caza;
     request.migunim = req.body.migunim;
     request.Pergolas = req.body.Pergolas;
-  
+
     request.pikodZafon_totalNum = req.body.pikodZafon_totalNum;
     request.pikodZafon_totalNum_kshirot = req.body.pikodZafon_totalNum_kshirot;
     request.pikodDarom_totalNum = req.body.pikodDarom_totalNum;
@@ -131,8 +131,9 @@ exports.update = (req, res) => {
     request.barack = req.body.barack;
     request.rachfanim = req.body.rachfanim;
     request.green_garzen = req.body.green_garzen;
-    request.perimeter_protection_systems = req.body.perimeter_protection_systems;
-
+    request.cars = req.body.cars;
+    request.perimeter_protection_systems =
+      req.body.perimeter_protection_systems;
 
     request.life_support = req.body.life_support;
     request.bow = req.body.bow;
@@ -160,4 +161,3 @@ exports.remove = (req, res) => {
     .then((mashkTeh) => res.json(mashkTeh))
     .catch((err) => res.status(400).json("Error: " + err));
 };
-

@@ -50,7 +50,7 @@ import DashboardNavbar from "examples/Navbars/DashboardNavbar";
 import axios from "axios";
 import React, { useEffect, useState } from "react";
 import { DragDropContext, Draggable, Droppable } from "react-beautiful-dnd";
-import { Link, Navigate, Outlet, useNavigate} from "react-router-dom";
+import { Link, Navigate, Outlet, useNavigate } from "react-router-dom";
 // import { Upload } from "antd-upload";
 // import { multipleFilesUpload } from "../../data/api";
 
@@ -371,7 +371,6 @@ export default function NesoaShchikaForm() {
       });
   };
 
-
   const showSuccess = () => (
     <Dialog
       open={data.successmsg}
@@ -391,9 +390,8 @@ export default function NesoaShchikaForm() {
         textAlign="center"
       >
         <MDTypography variant="h3" fontWeight="medium" color="white" mt={1}>
-            טופס נסועה ושחיקה עודכן{" "}
+          טופס נסועה ושחיקה עודכן{" "}
         </MDTypography>
-
       </MDBox>
     </Dialog>
   );
@@ -477,8 +475,8 @@ export default function NesoaShchikaForm() {
 
   const NavigateUser = () => {
     if (data.NavigateToReferrer) {
-     window.location.href = window.location.href;
-     return <Navigate to="/nesoaShchika" />
+      window.location.href = window.location.href;
+      return <Navigate to="/nesoaShchika" />;
     }
   };
 
@@ -499,7 +497,10 @@ export default function NesoaShchikaForm() {
                 mb={1}
                 textAlign="center"
               >
-                <h3 style={{ fontWeight: "bold", color: "#FFFFFF", marginTop: "5px" }}>   טופס נסועה שחיקה   </h3>
+                <h3 style={{ fontWeight: "bold", color: "#FFFFFF", marginTop: "5px" }}>
+                  {" "}
+                  טופס נסועה שחיקה{" "}
+                </h3>
               </MDBox>
               <Form style={{ textAlign: "right" }} role="form">
                 <div
@@ -508,15 +509,15 @@ export default function NesoaShchikaForm() {
                     direction: "rtl",
                     textAlign: "center",
                     fontWeight: "bold",
-                    paddingTop:"20px",
-                    paddingBottom:"10px",
+                    paddingTop: "20px",
+                    paddingBottom: "10px",
                   }}
                 >
-                 <p style={{fontSize:18}}>ק"מ</p> 
+                  <p style={{ fontSize: 18 }}>ק"מ</p>
                 </div>
                 <FormGroup>
                   <Row xs={12} md={6} lg={6}>
-                  <Col
+                    <Col
                       style={{
                         justifyContent: "right",
                         alignContent: "right",
@@ -530,7 +531,7 @@ export default function NesoaShchikaForm() {
                         textAlign: "right",
                       }}
                     >
-                      <h6 style={{fontWeight: "bold",}}>ק"מ ממוצע ליום</h6>
+                      <h6 style={{ fontWeight: "bold" }}>ק"מ ממוצע ליום</h6>
                     </Col>
                     <Col
                       style={{
@@ -539,20 +540,20 @@ export default function NesoaShchikaForm() {
                         textAlign: "right",
                       }}
                     >
-                      <h6 style={{fontWeight: "bold",}}>ממוצע ק"מ לכלי מתמרן</h6>
+                      <h6 style={{ fontWeight: "bold" }}>ממוצע ק"מ לכלי מתמרן</h6>
                     </Col>
                   </Row>
                 </FormGroup>
                 <FormGroup>
                   <Row xs={12} md={6} lg={6}>
-                  <Col
+                    <Col
                       style={{
                         justifyContent: "right",
                         alignContent: "right",
                         textAlign: "center",
                       }}
                     >
-                      <h6 style={{fontWeight: "bold",paddingTop:"7px"}}>סימן 4</h6>
+                      <h6 style={{ fontWeight: "bold", paddingTop: "7px" }}>סימן 4</h6>
                     </Col>
                     <Col
                       style={{
@@ -590,14 +591,14 @@ export default function NesoaShchikaForm() {
                 </FormGroup>
                 <FormGroup>
                   <Row xs={12} md={6} lg={6}>
-                  <Col
+                    <Col
                       style={{
                         justifyContent: "right",
                         alignContent: "right",
                         textAlign: "center",
                       }}
                     >
-                      <h6 style={{fontWeight: "bold",paddingTop:"7px"}}>סימן 3</h6>
+                      <h6 style={{ fontWeight: "bold", paddingTop: "7px" }}>סימן 3</h6>
                     </Col>
                     <Col
                       style={{
@@ -635,14 +636,14 @@ export default function NesoaShchikaForm() {
                 </FormGroup>
                 <FormGroup>
                   <Row xs={12} md={6} lg={6}>
-                  <Col
+                    <Col
                       style={{
                         justifyContent: "right",
                         alignContent: "right",
                         textAlign: "center",
                       }}
                     >
-                      <h6 style={{fontWeight: "bold",paddingTop:"7px"}}>נמר</h6>
+                      <h6 style={{ fontWeight: "bold", paddingTop: "7px" }}>נמר</h6>
                     </Col>
                     <Col
                       style={{
@@ -680,14 +681,14 @@ export default function NesoaShchikaForm() {
                 </FormGroup>
                 <FormGroup>
                   <Row xs={12} md={6} lg={6}>
-                  <Col
+                    <Col
                       style={{
                         justifyContent: "right",
                         alignContent: "right",
                         textAlign: "center",
                       }}
                     >
-                      <h6 style={{fontWeight: "bold",paddingTop:"7px"}}>פומה</h6>
+                      <h6 style={{ fontWeight: "bold", paddingTop: "7px" }}>פומה</h6>
                     </Col>
                     <Col
                       style={{
@@ -725,14 +726,14 @@ export default function NesoaShchikaForm() {
                 </FormGroup>
                 <FormGroup>
                   <Row xs={12} md={6} lg={6}>
-                  <Col
+                    <Col
                       style={{
                         justifyContent: "right",
                         alignContent: "right",
                         textAlign: "center",
                       }}
                     >
-                      <h6 style={{fontWeight: "bold",paddingTop:"7px"}}>אכזרית</h6>
+                      <h6 style={{ fontWeight: "bold", paddingTop: "7px" }}>אכזרית</h6>
                     </Col>
                     <Col
                       style={{
@@ -768,52 +769,6 @@ export default function NesoaShchikaForm() {
                     </Col>
                   </Row>
                 </FormGroup>
-                <FormGroup>
-                  <Row xs={12} md={6} lg={6}>
-                  <Col
-                      style={{
-                        justifyContent: "right",
-                        alignContent: "right",
-                        textAlign: "center",
-                      }}
-                    >
-                      <h6 style={{fontWeight: "bold",paddingTop:"7px"}}>דחפורים</h6>
-                    </Col>
-                    <Col
-                      style={{
-                        justifyContent: "right",
-                        alignContent: "right",
-                        textAlign: "right",
-                      }}
-                    >
-                      <Input
-                        placeholder='ק"מ ממוצע ליום'
-                        type="number"
-                        min={0}
-                        name="dahforim_km_day"
-                        value={data.dahforim_km_day}
-                        onChange={handleChange}
-                      />
-                    </Col>
-                    {/* <Col
-                      style={{
-                        justifyContent: "right",
-                        alignContent: "right",
-                        textAlign: "right",
-                      }}
-                    >
-                      <Input
-                        placeholder='ממוצע ק"מ לכלי'
-                        type="number"
-                        min={0}
-                        name="ahzarit_km_avg"
-                        value={data.ahzarit_km_avg}
-                        onChange={handleChange}
-                      />
-                    </Col> */}
-                  </Row>
-                </FormGroup>
-
 
                 <div
                   tag="h4"
@@ -821,15 +776,15 @@ export default function NesoaShchikaForm() {
                     direction: "rtl",
                     textAlign: "center",
                     fontWeight: "bold",
-                    paddingTop:"20px",
-                    paddingBottom:"10px",
+                    paddingTop: "20px",
+                    paddingBottom: "10px",
                   }}
                 >
-                 <p style={{fontSize:18}}>שע"מ</p> 
+                  <p style={{ fontSize: 18 }}>שע"מ</p>
                 </div>
                 <FormGroup>
                   <Row xs={12} md={6} lg={6}>
-                  <Col
+                    <Col
                       style={{
                         justifyContent: "right",
                         alignContent: "right",
@@ -843,20 +798,29 @@ export default function NesoaShchikaForm() {
                         textAlign: "right",
                       }}
                     >
-                      <h6 style={{fontWeight: "bold",}}>שע"מ ממוצע מתמרן</h6>
+                      <h6 style={{ fontWeight: "bold" }}>שע"מ ממוצע מתמרן</h6>
+                    </Col>
+                    <Col
+                      style={{
+                        justifyContent: "right",
+                        alignContent: "right",
+                        textAlign: "right",
+                      }}
+                    >
+                      <h6 style={{ fontWeight: "bold" }}>ממוצע שע"מ לכלי ליום</h6>
                     </Col>
                   </Row>
                 </FormGroup>
                 <FormGroup>
                   <Row xs={12} md={6} lg={6}>
-                  <Col
+                    <Col
                       style={{
                         justifyContent: "right",
                         alignContent: "right",
                         textAlign: "center",
                       }}
                     >
-                      <h6 style={{fontWeight: "bold",paddingTop:"7px"}}>סימן 4</h6>
+                      <h6 style={{ fontWeight: "bold", paddingTop: "7px" }}>סימן 4</h6>
                     </Col>
                     <Col
                       style={{
@@ -878,14 +842,14 @@ export default function NesoaShchikaForm() {
                 </FormGroup>
                 <FormGroup>
                   <Row xs={12} md={6} lg={6}>
-                  <Col
+                    <Col
                       style={{
                         justifyContent: "right",
                         alignContent: "right",
                         textAlign: "center",
                       }}
                     >
-                      <h6 style={{fontWeight: "bold",paddingTop:"7px"}}>סימן 3</h6>
+                      <h6 style={{ fontWeight: "bold", paddingTop: "7px" }}>סימן 3</h6>
                     </Col>
                     <Col
                       style={{
@@ -907,14 +871,14 @@ export default function NesoaShchikaForm() {
                 </FormGroup>
                 <FormGroup>
                   <Row xs={12} md={6} lg={6}>
-                  <Col
+                    <Col
                       style={{
                         justifyContent: "right",
                         alignContent: "right",
                         textAlign: "center",
                       }}
                     >
-                      <h6 style={{fontWeight: "bold",paddingTop:"7px"}}>נמר</h6>
+                      <h6 style={{ fontWeight: "bold", paddingTop: "7px" }}>נמר</h6>
                     </Col>
                     <Col
                       style={{
@@ -936,14 +900,14 @@ export default function NesoaShchikaForm() {
                 </FormGroup>
                 <FormGroup>
                   <Row xs={12} md={6} lg={6}>
-                  <Col
+                    <Col
                       style={{
                         justifyContent: "right",
                         alignContent: "right",
                         textAlign: "center",
                       }}
                     >
-                      <h6 style={{fontWeight: "bold",paddingTop:"7px"}}>פומה</h6>
+                      <h6 style={{ fontWeight: "bold", paddingTop: "7px" }}>פומה</h6>
                     </Col>
                     <Col
                       style={{
@@ -965,14 +929,14 @@ export default function NesoaShchikaForm() {
                 </FormGroup>
                 <FormGroup>
                   <Row xs={12} md={6} lg={6}>
-                  <Col
+                    <Col
                       style={{
                         justifyContent: "right",
                         alignContent: "right",
                         textAlign: "center",
                       }}
                     >
-                      <h6 style={{fontWeight: "bold",paddingTop:"7px"}}>דחפורים</h6>
+                      <h6 style={{ fontWeight: "bold", paddingTop: "7px" }}>דחפורים</h6>
                     </Col>
                     <Col
                       style={{
@@ -990,6 +954,22 @@ export default function NesoaShchikaForm() {
                         onChange={handleChange}
                       />
                     </Col>
+                    <Col
+                      style={{
+                        justifyContent: "right",
+                        alignContent: "right",
+                        textAlign: "right",
+                      }}
+                    >
+                      <Input
+                        placeholder='ק"מ ממוצע ליום'
+                        type="number"
+                        min={0}
+                        name="dahforim_km_day"
+                        value={data.dahforim_km_day}
+                        onChange={handleChange}
+                      />
+                    </Col>
                   </Row>
                 </FormGroup>
 
@@ -999,15 +979,15 @@ export default function NesoaShchikaForm() {
                     direction: "rtl",
                     textAlign: "center",
                     fontWeight: "bold",
-                    paddingTop:"20px",
-                    paddingBottom:"10px",
+                    paddingTop: "20px",
+                    paddingBottom: "10px",
                   }}
                 >
-                 <p style={{fontSize:18}}>שחיקה מבצעית</p> 
+                  <p style={{ fontSize: 18 }}>שחיקה מבצעית</p>
                 </div>
                 <FormGroup>
                   <Row xs={12} md={6} lg={6}>
-                  <Col
+                    <Col
                       style={{
                         justifyContent: "right",
                         alignContent: "right",
@@ -1021,7 +1001,7 @@ export default function NesoaShchikaForm() {
                         textAlign: "right",
                       }}
                     >
-                      <h6 style={{fontWeight: "bold",}}>כמות כלים</h6>
+                      <h6 style={{ fontWeight: "bold" }}>כמות כלים</h6>
                     </Col>
                     <Col
                       style={{
@@ -1030,20 +1010,20 @@ export default function NesoaShchikaForm() {
                         textAlign: "right",
                       }}
                     >
-                      <h6 style={{fontWeight: "bold",}}>כלים פגועים</h6>
+                      <h6 style={{ fontWeight: "bold" }}>כלים פגועים</h6>
                     </Col>
                   </Row>
                 </FormGroup>
                 <FormGroup>
                   <Row xs={12} md={6} lg={6}>
-                  <Col
+                    <Col
                       style={{
                         justifyContent: "right",
                         alignContent: "right",
                         textAlign: "center",
                       }}
                     >
-                      <h6 style={{fontWeight: "bold",paddingTop:"7px"}}>סימן 4</h6>
+                      <h6 style={{ fontWeight: "bold", paddingTop: "7px" }}>סימן 4</h6>
                     </Col>
                     <Col
                       style={{
@@ -1053,7 +1033,7 @@ export default function NesoaShchikaForm() {
                       }}
                     >
                       <Input
-                        placeholder='כמות כלים'
+                        placeholder="כמות כלים"
                         type="number"
                         min={0}
                         name="c4_tools"
@@ -1069,7 +1049,7 @@ export default function NesoaShchikaForm() {
                       }}
                     >
                       <Input
-                        placeholder='כלים פגועים'
+                        placeholder="כלים פגועים"
                         type="number"
                         min={0}
                         name="c4_tools_damaged"
@@ -1081,14 +1061,14 @@ export default function NesoaShchikaForm() {
                 </FormGroup>
                 <FormGroup>
                   <Row xs={12} md={6} lg={6}>
-                  <Col
+                    <Col
                       style={{
                         justifyContent: "right",
                         alignContent: "right",
                         textAlign: "center",
                       }}
                     >
-                      <h6 style={{fontWeight: "bold",paddingTop:"7px"}}>סימן 3 בז</h6>
+                      <h6 style={{ fontWeight: "bold", paddingTop: "7px" }}>סימן 3 בז</h6>
                     </Col>
                     <Col
                       style={{
@@ -1098,7 +1078,7 @@ export default function NesoaShchikaForm() {
                       }}
                     >
                       <Input
-                        placeholder='כמות כלים'
+                        placeholder="כמות כלים"
                         type="number"
                         min={0}
                         name="c3_bz_tools"
@@ -1114,7 +1094,7 @@ export default function NesoaShchikaForm() {
                       }}
                     >
                       <Input
-                        placeholder='כלים פגועים'
+                        placeholder="כלים פגועים"
                         type="number"
                         min={0}
                         name="c3_bz_tools_damaged"
@@ -1126,14 +1106,14 @@ export default function NesoaShchikaForm() {
                 </FormGroup>
                 <FormGroup>
                   <Row xs={12} md={6} lg={6}>
-                  <Col
+                    <Col
                       style={{
                         justifyContent: "right",
                         alignContent: "right",
                         textAlign: "center",
                       }}
                     >
-                      <h6 style={{fontWeight: "bold",paddingTop:"7px"}}>סימן 3 רמח</h6>
+                      <h6 style={{ fontWeight: "bold", paddingTop: "7px" }}>סימן 3 רמח</h6>
                     </Col>
                     <Col
                       style={{
@@ -1143,7 +1123,7 @@ export default function NesoaShchikaForm() {
                       }}
                     >
                       <Input
-                        placeholder='כמות כלים'
+                        placeholder="כמות כלים"
                         type="number"
                         min={0}
                         name="c3_rmh_tools"
@@ -1159,7 +1139,7 @@ export default function NesoaShchikaForm() {
                       }}
                     >
                       <Input
-                        placeholder='כלים פגועים'
+                        placeholder="כלים פגועים"
                         type="number"
                         min={0}
                         name="c3_rmh_tools_damaged"
@@ -1171,14 +1151,14 @@ export default function NesoaShchikaForm() {
                 </FormGroup>
                 <FormGroup>
                   <Row xs={12} md={6} lg={6}>
-                  <Col
+                    <Col
                       style={{
                         justifyContent: "right",
                         alignContent: "right",
                         textAlign: "center",
                       }}
                     >
-                      <h6 style={{fontWeight: "bold",paddingTop:"7px"}}>נמר</h6>
+                      <h6 style={{ fontWeight: "bold", paddingTop: "7px" }}>נמר</h6>
                     </Col>
                     <Col
                       style={{
@@ -1188,7 +1168,7 @@ export default function NesoaShchikaForm() {
                       }}
                     >
                       <Input
-                        placeholder='כמות כלים'
+                        placeholder="כמות כלים"
                         type="number"
                         min={0}
                         name="namer_tools"
@@ -1204,7 +1184,7 @@ export default function NesoaShchikaForm() {
                       }}
                     >
                       <Input
-                        placeholder='כלים פגועים'
+                        placeholder="כלים פגועים"
                         type="number"
                         min={0}
                         name="namer_tools_damaged"
@@ -1216,14 +1196,14 @@ export default function NesoaShchikaForm() {
                 </FormGroup>
                 <FormGroup>
                   <Row xs={12} md={6} lg={6}>
-                  <Col
+                    <Col
                       style={{
                         justifyContent: "right",
                         alignContent: "right",
                         textAlign: "center",
                       }}
                     >
-                      <h6 style={{fontWeight: "bold",paddingTop:"7px"}}>דחפורים</h6>
+                      <h6 style={{ fontWeight: "bold", paddingTop: "7px" }}>דחפורים</h6>
                     </Col>
                     <Col
                       style={{
@@ -1233,7 +1213,7 @@ export default function NesoaShchikaForm() {
                       }}
                     >
                       <Input
-                        placeholder='כמות כלים'
+                        placeholder="כמות כלים"
                         type="number"
                         min={0}
                         name="dahforim_tools"
@@ -1249,7 +1229,7 @@ export default function NesoaShchikaForm() {
                       }}
                     >
                       <Input
-                        placeholder='כלים פגועים'
+                        placeholder="כלים פגועים"
                         type="number"
                         min={0}
                         name="dahforim_tools_damaged"
@@ -1266,15 +1246,15 @@ export default function NesoaShchikaForm() {
                     direction: "rtl",
                     textAlign: "center",
                     fontWeight: "bold",
-                    paddingTop:"20px",
-                    paddingBottom:"10px",
+                    paddingTop: "20px",
+                    paddingBottom: "10px",
                   }}
                 >
-                 <p style={{fontSize:18}}>תקלות טכניות</p> 
+                  <p style={{ fontSize: 18 }}>תקלות טכניות</p>
                 </div>
                 <FormGroup>
                   <Row xs={12} md={6} lg={6}>
-                  <Col
+                    <Col
                       style={{
                         justifyContent: "right",
                         alignContent: "right",
@@ -1288,7 +1268,7 @@ export default function NesoaShchikaForm() {
                         textAlign: "right",
                       }}
                     >
-                      <h6 style={{fontWeight: "bold",}}>שליפות חט"כ</h6>
+                      <h6 style={{ fontWeight: "bold" }}>שליפות חט"כ</h6>
                     </Col>
                     <Col
                       style={{
@@ -1297,7 +1277,7 @@ export default function NesoaShchikaForm() {
                         textAlign: "right",
                       }}
                     >
-                      <h6 style={{fontWeight: "bold",}}>כמות בק"ש</h6>
+                      <h6 style={{ fontWeight: "bold" }}>כמות בק"ש</h6>
                     </Col>
                     <Col
                       style={{
@@ -1306,7 +1286,7 @@ export default function NesoaShchikaForm() {
                         textAlign: "right",
                       }}
                     >
-                      <h6 style={{fontWeight: "bold",}}>מעיל רוח</h6>
+                      <h6 style={{ fontWeight: "bold" }}>מעיל רוח</h6>
                     </Col>
                     <Col
                       style={{
@@ -1315,7 +1295,7 @@ export default function NesoaShchikaForm() {
                         textAlign: "right",
                       }}
                     >
-                      <h6 style={{fontWeight: "bold",}}>הינע סופי</h6>
+                      <h6 style={{ fontWeight: "bold" }}>הינע סופי</h6>
                     </Col>
                     <Col
                       style={{
@@ -1324,20 +1304,20 @@ export default function NesoaShchikaForm() {
                         textAlign: "right",
                       }}
                     >
-                      <h6 style={{fontWeight: "bold",}}>קנים</h6>
+                      <h6 style={{ fontWeight: "bold" }}>קנים</h6>
                     </Col>
                   </Row>
                 </FormGroup>
                 <FormGroup>
                   <Row xs={12} md={6} lg={6}>
-                  <Col
+                    <Col
                       style={{
                         justifyContent: "right",
                         alignContent: "right",
                         textAlign: "center",
                       }}
                     >
-                      <h6 style={{fontWeight: "bold",paddingTop:"7px"}}>סימן 4</h6>
+                      <h6 style={{ fontWeight: "bold", paddingTop: "7px" }}>סימן 4</h6>
                     </Col>
                     <Col
                       style={{
@@ -1379,7 +1359,7 @@ export default function NesoaShchikaForm() {
                       }}
                     >
                       <Input
-                        placeholder='מעיל רוח'
+                        placeholder="מעיל רוח"
                         type="number"
                         min={0}
                         name="c4_coat"
@@ -1395,7 +1375,7 @@ export default function NesoaShchikaForm() {
                       }}
                     >
                       <Input
-                        placeholder='הינע סופי'
+                        placeholder="הינע סופי"
                         type="number"
                         min={0}
                         name="c4_end"
@@ -1411,7 +1391,7 @@ export default function NesoaShchikaForm() {
                       }}
                     >
                       <Input
-                        placeholder='קנים'
+                        placeholder="קנים"
                         type="number"
                         min={0}
                         name="c4_kanim"
@@ -1423,14 +1403,14 @@ export default function NesoaShchikaForm() {
                 </FormGroup>
                 <FormGroup>
                   <Row xs={12} md={6} lg={6}>
-                  <Col
+                    <Col
                       style={{
                         justifyContent: "right",
                         alignContent: "right",
                         textAlign: "center",
                       }}
                     >
-                      <h6 style={{fontWeight: "bold",paddingTop:"7px"}}>סימן 3</h6>
+                      <h6 style={{ fontWeight: "bold", paddingTop: "7px" }}>סימן 3</h6>
                     </Col>
                     <Col
                       style={{
@@ -1472,7 +1452,7 @@ export default function NesoaShchikaForm() {
                       }}
                     >
                       <Input
-                        placeholder='מעיל רוח'
+                        placeholder="מעיל רוח"
                         type="number"
                         min={0}
                         name="c3_coat"
@@ -1488,7 +1468,7 @@ export default function NesoaShchikaForm() {
                       }}
                     >
                       <Input
-                        placeholder='הינע סופי'
+                        placeholder="הינע סופי"
                         type="number"
                         min={0}
                         name="c3_end"
@@ -1504,7 +1484,7 @@ export default function NesoaShchikaForm() {
                       }}
                     >
                       <Input
-                        placeholder='קנים'
+                        placeholder="קנים"
                         type="number"
                         min={0}
                         name="c3_kanim"
@@ -1516,14 +1496,14 @@ export default function NesoaShchikaForm() {
                 </FormGroup>
                 <FormGroup>
                   <Row xs={12} md={6} lg={6}>
-                  <Col
+                    <Col
                       style={{
                         justifyContent: "right",
                         alignContent: "right",
                         textAlign: "center",
                       }}
                     >
-                      <h6 style={{fontWeight: "bold",paddingTop:"7px"}}>נמר</h6>
+                      <h6 style={{ fontWeight: "bold", paddingTop: "7px" }}>נמר</h6>
                     </Col>
                     <Col
                       style={{
@@ -1565,7 +1545,7 @@ export default function NesoaShchikaForm() {
                       }}
                     >
                       <Input
-                        placeholder='מעיל רוח'
+                        placeholder="מעיל רוח"
                         type="number"
                         min={0}
                         name="namer_coat"
@@ -1581,7 +1561,7 @@ export default function NesoaShchikaForm() {
                       }}
                     >
                       <Input
-                        placeholder='הינע סופי'
+                        placeholder="הינע סופי"
                         type="number"
                         min={0}
                         name="namer_end"
@@ -1597,7 +1577,7 @@ export default function NesoaShchikaForm() {
                       }}
                     >
                       <Input
-                        placeholder='קנים'
+                        placeholder="קנים"
                         type="number"
                         min={0}
                         name="namer_kanim"
@@ -1609,14 +1589,14 @@ export default function NesoaShchikaForm() {
                 </FormGroup>
                 <FormGroup>
                   <Row xs={12} md={6} lg={6}>
-                  <Col
+                    <Col
                       style={{
                         justifyContent: "right",
                         alignContent: "right",
                         textAlign: "center",
                       }}
                     >
-                      <h6 style={{fontWeight: "bold",paddingTop:"7px"}}>דחפורים</h6>
+                      <h6 style={{ fontWeight: "bold", paddingTop: "7px" }}>דחפורים</h6>
                     </Col>
                     <Col
                       style={{
@@ -1658,7 +1638,7 @@ export default function NesoaShchikaForm() {
                       }}
                     >
                       <Input
-                        placeholder='מעיל רוח'
+                        placeholder="מעיל רוח"
                         type="number"
                         min={0}
                         name="dahforim_coat"
@@ -1674,7 +1654,7 @@ export default function NesoaShchikaForm() {
                       }}
                     >
                       <Input
-                        placeholder='הינע סופי'
+                        placeholder="הינע סופי"
                         type="number"
                         min={0}
                         name="dahforim_end"
@@ -1690,7 +1670,7 @@ export default function NesoaShchikaForm() {
                       }}
                     >
                       <Input
-                        placeholder='קנים'
+                        placeholder="קנים"
                         type="number"
                         min={0}
                         name="dahforim_kanim"
@@ -1701,35 +1681,35 @@ export default function NesoaShchikaForm() {
                   </Row>
                 </FormGroup>
                 <FormGroup>
-                <Row>
-                  <Col>
-                    <div style={{paddingTop: "20px", paddingRight: "70%" }}>
-                      <MDButton
-                        color="success"
-                        size="large"
-                        onClick={onSubmit}
-                        className="btn-new-blue"
-                        type="submit"
-                        startIcon={<Icon fontSize="small">done</Icon>}
-                      >
-                        שמור שינויים
-                      </MDButton>
-                    </div>
-                  </Col>
-                  <Col>
-                    <div style={{paddingTop: "20px", paddingLeft: "50%" }}>
-                      <MDButton
-                        color="error"
-                        size="large"
-                        className="btn-new-blue"
-                        startIcon={<Icon fontSize="small">clear</Icon>}
-                        onClick={() => navigate(0)}
-                      >
+                  <Row>
+                    <Col>
+                      <div style={{ paddingTop: "20px", paddingRight: "70%" }}>
+                        <MDButton
+                          color="success"
+                          size="large"
+                          onClick={onSubmit}
+                          className="btn-new-blue"
+                          type="submit"
+                          startIcon={<Icon fontSize="small">done</Icon>}
+                        >
+                          שמור שינויים
+                        </MDButton>
+                      </div>
+                    </Col>
+                    <Col>
+                      <div style={{ paddingTop: "20px", paddingLeft: "50%" }}>
+                        <MDButton
+                          color="error"
+                          size="large"
+                          className="btn-new-blue"
+                          startIcon={<Icon fontSize="small">clear</Icon>}
+                          onClick={() => navigate(0)}
+                        >
                           צא ללא שינויים
-                      </MDButton>
-                    </div>
-                  </Col>
-                </Row>
+                        </MDButton>
+                      </div>
+                    </Col>
+                  </Row>
                 </FormGroup>
               </Form>
             </CardBody>

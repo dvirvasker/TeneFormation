@@ -201,8 +201,7 @@ const damagedtoolsDashbord = () => {
               response.data[0].from_timron_dahfor_trained +
               response.data[0].from_timron_hasz_trained
           );
-         setUpdate(response.data[0].updatedAt);
-
+          setUpdate(response.data[0].updatedAt);
         })
         .catch((error) => {
           console.log(error);
@@ -223,8 +222,10 @@ const damagedtoolsDashbord = () => {
     return color;
   };
 
-  const colorMDCircle = (alltrained , alltreatment ,allshutdown ,allrescue) => {
-    let sum = ((alltrained * 100) / (alltrained + alltreatment + allshutdown + allrescue )).toFixed(0);
+  const colorMDCircle = (alltrained, alltreatment, allshutdown, allrescue) => {
+    let sum = ((alltrained * 100) / (alltrained + alltreatment + allshutdown + allrescue)).toFixed(
+      0
+    );
     let color = "";
     if (sum >= 0 && sum <= 59) {
       color = "error";
@@ -235,7 +236,6 @@ const damagedtoolsDashbord = () => {
     }
     return [color];
   };
-
 
   const addFile = () => (
     <Dialog
@@ -252,7 +252,7 @@ const damagedtoolsDashbord = () => {
       </MDBox>
     </Dialog>
   );
-  const dashbord = () => ( 
+  const dashbord = () => (
     <MDBox py={1.5}>
       {/* <MDBox bgColor="mekatnar" opacity={0.95} borderRadius="lg" mb={5}> */}
       <MDBox bgColor="light" borderRadius="lg" variant="gradient" pb={1} mb={5} mt={5}>
@@ -308,11 +308,16 @@ const damagedtoolsDashbord = () => {
             </MDBox>
           </Grid>
           <Grid item xs={12} md={4} lg={1.5}>
-          <MDBox>
-          <h6 style={{textAlign:"center" , fontWeight:"bold" , marginTop:"0rem"}}> אחוז כלים שהוכשרו מתוך סך כלים פגועים</h6>
+            <MDBox>
+              <h6 style={{ textAlign: "center", fontWeight: "bold", marginTop: "0rem" }}>
+                אחוז תיקון
+              </h6>
               <MDCircularProgress
-                value={((alltrained*100) /(alltrained + alltreatment + allshutdown + allrescue)).toFixed(0)}
-              //  color= {colorMDCircle(alltrained , alltreatment ,allshutdown ,allrescue)[0]}
+                value={(
+                  (alltrained * 100) /
+                  (alltrained + alltreatment + allshutdown + allrescue)
+                ).toFixed(0)}
+                //  color= {colorMDCircle(alltrained , alltreatment ,allshutdown ,allrescue)[0]}
                 // color={[ksirotColor(
                 //   alltrained,
                 //   alltrained,
@@ -324,17 +329,15 @@ const damagedtoolsDashbord = () => {
                 variant="gradient"
                 label
               />
-              </MDBox>
-             </Grid>
-          
-
+            </MDBox>
+          </Grid>
         </Grid>
       </MDBox>
       <Grid container sx={{ justifyContent: "space-evenly" }} spacing={2}>
-        <Grid item xs={12} md={4} lg={2} >
-          <MDBox mb={1.5} color="white"  style={{ paddingTop: "0px" }}>
+        <Grid item xs={12} md={4} lg={2}>
+          <MDBox mb={1.5} color="white" style={{ paddingTop: "0px" }}>
             <SimpleInfoCard
-            py={11}
+              py={11}
               // icon="account_balance"
               title="הוכשרו מכלים שנפגעו"
               // description="Belong Interactive"
@@ -361,8 +364,8 @@ const damagedtoolsDashbord = () => {
                         %
                       </h1>
                     </Col>
-                    </Row>
-                    <Row>
+                  </Row>
+                  <Row>
                     <Col style={{ paddingTop: "10px" }}>
                       <h3>
                         {untiltrained}/
@@ -415,7 +418,7 @@ const damagedtoolsDashbord = () => {
         <Grid item xs={12} md={4} lg={2}>
           <MDBox mb={1.5} style={{ paddingTop: "0px" }}>
             <SimpleInfoCard
-            py={11}
+              py={11}
               // icon="account_balance"
               title="הוכשרו מכלים שנפגעו"
               // description="Belong Interactive"
@@ -442,8 +445,8 @@ const damagedtoolsDashbord = () => {
                         %
                       </h1>
                     </Col>
-                    </Row>
-                    <Row>
+                  </Row>
+                  <Row>
                     <Col style={{ paddingTop: "10px" }}>
                       <h3>
                         {fromtrained}/{fromtank + frommalar + fromnamer + fromdahfor + fromhasz}
@@ -628,24 +631,19 @@ const damagedtoolsDashbord = () => {
           </Grid>
         </Grid>
       </Grid>
-      {update  && 
-      <MDTypography variant="h6" textGradient color="dark">
-          עדכון אחרון:{update.slice(0,10)} {update.slice(11,16)}
+      {update && (
+        <MDTypography variant="h6" textGradient color="dark">
+          עדכון אחרון:{update.slice(0, 10)} {update.slice(11, 16)}
         </MDTypography>
-      }
+      )}
     </MDBox>
   );
   return (
     <DashboardLayout>
       <DashboardNavbar />
       {(user.admin === "0" || user.admin === "4") && (
-          <MDButton
-          variant="gradient"
-          onClick={() => setToAddFile(true)}
-          color="mekatnar"
-          iconOnly
-        >
-          <Icon>edit</Icon>    
+        <MDButton variant="gradient" onClick={() => setToAddFile(true)} color="mekatnar" iconOnly>
+          <Icon>edit</Icon>
         </MDButton>
       )}
       {/* <DashboardHeader /> */}

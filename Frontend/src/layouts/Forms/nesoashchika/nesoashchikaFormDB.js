@@ -50,7 +50,7 @@ import DashboardNavbar from "examples/Navbars/DashboardNavbar";
 import axios from "axios";
 import React, { useEffect, useState } from "react";
 import { DragDropContext, Draggable, Droppable } from "react-beautiful-dnd";
-import { Link, Navigate, Outlet, useNavigate} from "react-router-dom";
+import { Link, Navigate, Outlet, useNavigate } from "react-router-dom";
 // import { Upload } from "antd-upload";
 // import { multipleFilesUpload } from "../../data/api";
 
@@ -106,7 +106,7 @@ const { user } = isAuthenticated();
 
 export default function NesoaShchikaFormDB() {
   const navigate = useNavigate();
-  
+
   const [data, setData] = useState({
     error: false,
     successmsg: false,
@@ -208,7 +208,10 @@ export default function NesoaShchikaFormDB() {
 
     console.log(requestData);
     axios
-      .post(`http://localhost:5000/TeneFormationApi/nesoashchika/update/${reportData._id}`, requestData)
+      .post(
+        `http://localhost:5000/TeneFormationApi/nesoashchika/update/${reportData._id}`,
+        requestData
+      )
       .then((response) => {
         setData({
           ...data,
@@ -434,7 +437,7 @@ export default function NesoaShchikaFormDB() {
   const NavigateUser = () => {
     if (data.NavigateToReferrer) {
       window.location.href = window.location.href;
-      return <Navigate to="/nesoaShchika" />
+      return <Navigate to="/nesoaShchika" />;
     }
   };
 
@@ -455,8 +458,10 @@ export default function NesoaShchikaFormDB() {
                 mb={1}
                 textAlign="center"
               >
-           <h3 style={{ fontWeight: "bold", color: "#FFFFFF", marginTop: "5px" }}>   טופס נסועה שחיקה   </h3>
-
+                <h3 style={{ fontWeight: "bold", color: "#FFFFFF", marginTop: "5px" }}>
+                  {" "}
+                  טופס נסועה שחיקה{" "}
+                </h3>
               </MDBox>
               <Form style={{ textAlign: "right" }} role="form">
                 <div
@@ -725,52 +730,6 @@ export default function NesoaShchikaFormDB() {
                     </Col>
                   </Row>
                 </FormGroup>
-                <FormGroup>
-                  <Row xs={12} md={6} lg={6}>
-                  <Col
-                      style={{
-                        justifyContent: "right",
-                        alignContent: "right",
-                        textAlign: "center",
-                      }}
-                    >
-                      <h6 style={{fontWeight: "bold",paddingTop:"7px"}}>דחפורים</h6>
-                    </Col>
-                    <Col
-                      style={{
-                        justifyContent: "right",
-                        alignContent: "right",
-                        textAlign: "right",
-                      }}
-                    >
-                      <Input
-                        placeholder='ק"מ ממוצע ליום'
-                        type="number"
-                        min={0}
-                        name="dahforim_km_day"
-                        value={reportData.dahforim_km_day}
-                        onChange={handleChange}
-                      />
-                    </Col>
-                    {/* <Col
-                      style={{
-                        justifyContent: "right",
-                        alignContent: "right",
-                        textAlign: "right",
-                      }}
-                    >
-                      <Input
-                        placeholder='ממוצע ק"מ לכלי'
-                        type="number"
-                        min={0}
-                        name="dahforim_km_day"
-                        value={data.dahforim_km_day}
-                        onChange={handleChange}
-                      />
-                    </Col> */}
-                  </Row>
-                </FormGroup>
-
 
                 <div
                   tag="h4"
@@ -801,6 +760,15 @@ export default function NesoaShchikaFormDB() {
                       }}
                     >
                       <h6 style={{ fontWeight: "bold" }}>שע"מ ממוצע מתמרן</h6>
+                    </Col>
+                    <Col
+                      style={{
+                        justifyContent: "right",
+                        alignContent: "right",
+                        textAlign: "right",
+                      }}
+                    >
+                      <h6 style={{ fontWeight: "bold" }}>ממוצע שע"מ לכלי ליום</h6>
                     </Col>
                   </Row>
                 </FormGroup>
@@ -944,6 +912,22 @@ export default function NesoaShchikaFormDB() {
                         min={0}
                         name="dahforim_sham_avg"
                         value={reportData.dahforim_sham_avg}
+                        onChange={handleChange}
+                      />
+                    </Col>
+                    <Col
+                      style={{
+                        justifyContent: "right",
+                        alignContent: "right",
+                        textAlign: "right",
+                      }}
+                    >
+                      <Input
+                        placeholder='ק"מ ממוצע ליום'
+                        type="number"
+                        min={0}
+                        name="dahforim_km_day"
+                        value={reportData.dahforim_km_day}
                         onChange={handleChange}
                       />
                     </Col>
@@ -1658,35 +1642,35 @@ export default function NesoaShchikaFormDB() {
                   </Row>
                 </FormGroup>
                 <FormGroup>
-                <Row>
-                  <Col>
-                    <div style={{paddingTop: "20px", paddingRight: "70%" }}>
-                      <MDButton
-                        color="success"
-                        size="large"
-                        onClick={onSubmit}
-                        className="btn-new-blue"
-                        type="submit"
-                        startIcon={<Icon fontSize="small">done</Icon>}
-                      >
-                        שמור שינויים
-                      </MDButton>
-                    </div>
-                  </Col>
-                  <Col>
-                    <div style={{paddingTop: "20px", paddingLeft: "50%" }}>
-                      <MDButton
-                        color="error"
-                        size="large"
-                        className="btn-new-blue"
-                        startIcon={<Icon fontSize="small">clear</Icon>}
-                        onClick={() => navigate(0)}
-                      >
+                  <Row>
+                    <Col>
+                      <div style={{ paddingTop: "20px", paddingRight: "70%" }}>
+                        <MDButton
+                          color="success"
+                          size="large"
+                          onClick={onSubmit}
+                          className="btn-new-blue"
+                          type="submit"
+                          startIcon={<Icon fontSize="small">done</Icon>}
+                        >
+                          שמור שינויים
+                        </MDButton>
+                      </div>
+                    </Col>
+                    <Col>
+                      <div style={{ paddingTop: "20px", paddingLeft: "50%" }}>
+                        <MDButton
+                          color="error"
+                          size="large"
+                          className="btn-new-blue"
+                          startIcon={<Icon fontSize="small">clear</Icon>}
+                          onClick={() => navigate(0)}
+                        >
                           צא ללא שינויים
-                      </MDButton>
-                    </div>
-                  </Col>
-                </Row>
+                        </MDButton>
+                      </div>
+                    </Col>
+                  </Row>
                 </FormGroup>
               </Form>
             </CardBody>
